@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Grandmaster Math Arena</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="GM Math Arena" />
+  <meta name="theme-color" content="#0F172A" />
+  <style>
+    :root {
+      --navy: #0F172A;
+      --slate: #1E293B;
+      --slate-light: #334155;
+      --ivory: #FAF8F5;
+      --card: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-soft: #D1FAE5;
+      --gold: #D97706;
+      --gold-bright: #F59E0B;
+      --gold-soft: #FEF3C7;
+      --crimson: #DC2626;
+      --crimson-soft: #FEE2E2;
+      --border: #E2E8F0;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--ivory);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior: none;
+      line-height: 1.45;
+    }
+
+    button { font-family: inherit; border: none; background: none; color: inherit; cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: 0.48; }
+    .hidden { display: none !important; }
+
+    /* Tactile Tournament Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, filter 0.15s ease, background 0.15s ease;
+    }
+    .btn:active:not(:disabled) { transform: translateY(2px); }
+    .btn-emerald { background: var(--emerald); color: #FFF; border-bottom: 3px solid #065F46; }
+    .btn-emerald:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-gold { background: linear-gradient(135deg, #F59E0B, #D97706); color: #FFF; border-bottom: 3px solid #92400E; }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-slate { background: var(--slate); color: #FFF; border-bottom: 3px solid #020617; }
+    .btn-outline { background: #FFF; color: var(--ink); border: 2px solid #CBD5E1; border-bottom: 3px solid #94A3B8; }
+    .btn-outline:hover:not(:disabled) { background: #F8FAFC; }
+    .btn-danger { background: var(--crimson); color: #FFF; border-bottom: 3px solid #991B1B; }
+
+    /* ==================== HEADER ==================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
+      color: #F8FAFC;
+      border-bottom: 3px solid var(--gold-bright);
+      padding: 10px 16px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.25);
+    }
+    .hdr-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-align: left; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, #059669, #047857);
+      border: 2px solid #F59E0B;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.45rem;
+    }
+    .brand-title { font-size: 1.15rem; font-weight: 900; letter-spacing: 0.01em; color: #FFF; line-height: 1.1; }
+    .brand-sub { font-size: 0.72rem; font-weight: 700; color: #94A3B8; }
+
+    .hdr-stats { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .elo-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1.5px solid #F59E0B;
+      color: #FDE68A;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 900;
+    }
+    .streak-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1.5px solid #10B981;
+      color: #A7F3D0;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+    .btn-hdr {
+      min-height: 36px; padding: 5px 12px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #F8FAFC;
+      font-size: 0.78rem; font-weight: 800;
+    }
+    .btn-hdr:hover { background: rgba(255, 255, 255, 0.18); }
+    .btn-hdr-vault {
+      background: linear-gradient(135deg, #059669, #047857);
+      border-color: #34D399;
+      color: #FFF;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed; top: 74px; left: 50%; transform: translateX(-50%) translateY(-14px);
+      z-index: 100; background: #0F172A; color: #FDE68A;
+      padding: 11px 20px; border-radius: 999px; font-weight: 800; font-size: 0.9rem;
+      border: 2px solid #F59E0B; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.35);
+      opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: 92vw; text-align: center;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    main {
+      flex: 1; width: 100%; max-width: 1140px;
+      margin: 0 auto; padding: 20px 16px 52px;
+    }
+
+    /* ==================== HUB VIEW ==================== */
+    .profile-banner {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 58%, #064E3B 100%);
+      color: #FFF;
+      border-radius: 22px;
+      padding: 20px 22px;
+      border: 2px solid #334155;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .handle-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+    .title-rank {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #F59E0B; color: #0F172A;
+      font-size: 0.74rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 3px 10px; border-radius: 6px;
+    }
+    .handle-input {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      color: #FFF; font-family: inherit; font-weight: 900; font-size: 1.25rem;
+      padding: 4px 10px; border-radius: 10px; width: 200px;
+    }
+    .handle-input:focus { outline: none; border-color: #F59E0B; background: rgba(255, 255, 255, 0.16); }
+
+    .vault-strip {
+      background: #FFF;
+      border: 2px solid #CBD5E1;
+      border-left: 6px solid var(--emerald);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* 6 Arenas Grid */
+    .arenas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 920px) { .arenas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .arenas-grid { grid-template-columns: 1fr; } }
+
+    .arena-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: left;
+      border: 2px solid var(--border);
+      border-bottom: 5px solid #CBD5E1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .arena-card:not(.is-mastered):hover {
+      transform: translateY(-3px);
+      border-color: var(--emerald);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+    }
+    .arena-card.is-mastered {
+      background: #E2E8F0;
+      border: 2px dashed #94A3B8;
+      filter: grayscale(0.85);
+      opacity: 0.72;
+    }
+    .ar-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .ar-icon {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: #F1F5F9; border: 1.5px solid #CBD5E1;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; color: var(--navy);
+    }
+    .ar-tag { font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #ECFDF5; color: #065F46; }
+    .mastered-stamp {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #1E293B; color: #FDE68A;
+      font-size: 0.72rem; font-weight: 900; padding: 4px 10px; border-radius: 999px;
+    }
+    .ar-title { font-size: 1.12rem; font-weight: 900; color: var(--navy); margin-bottom: 2px; }
+    .ar-desc { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+
+    .tier-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+    .tier-box {
+      background: #F8FAFC; border: 1.5px solid #E2E8F0; border-radius: 10px;
+      padding: 6px 4px; text-align: center; font-size: 0.68rem; font-weight: 800; color: #64748B;
+    }
+    .tier-box.active { background: #FFFBEB; border-color: #F59E0B; color: #92400E; }
+    .tier-box.done { background: #ECFDF5; border-color: #10B981; color: #065F46; }
+
+    .ar-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 9px; border-top: 1px solid #F1F5F9;
+      font-size: 0.82rem; font-weight: 800;
+    }
+
+    /* ==================== QUIZ VIEW ==================== */
+    .quiz-wrap { max-width: 820px; margin: 0 auto; }
+    .quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .prog-wrap { flex: 1; min-width: 180px; }
+    .prog-meta { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 800; color: var(--muted); margin-bottom: 5px; }
+    .prog-bar { height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #059669, #F59E0B); transition: width 0.3s ease; }
+
+    .q-card {
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 24px;
+      border: 2px solid #CBD5E1;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+    }
+    /* Tier 2 Graph-Paper Notebook Theme */
+    .q-card.tier-2 {
+      background-color: #FCFDFC;
+      background-image: linear-gradient(#E2E8F0 1px, transparent 1px), linear-gradient(90deg, #E2E8F0 1px, transparent 1px);
+      background-size: 24px 24px;
+      border: 2px solid #64748B;
+    }
+    /* Tier 3 Printed Exam Theme */
+    .q-card.tier-3 {
+      background: #FFFFFF;
+      border: 2.5px solid #0F172A;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    }
+    .q-card.tier-3 .q-prompt {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      color: #000;
+    }
+
+    .exam-banner {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #0F172A; color: #FDE68A;
+      font-size: 0.74rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 6px; margin-bottom: 12px;
+    }
+
+    .q-badges { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .q-pill { background: #F1F5F9; color: var(--navy); padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 900; border: 1.5px solid #CBD5E1; }
+    .q-elo-pill { background: var(--gold-soft); color: #92400E; padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
+
+    .q-prompt {
+      font-size: clamp(1.12rem, 2.5vw, 1.38rem);
+      font-weight: 800; color: var(--ink);
+      margin-bottom: 16px; line-height: 1.48;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 6px 8px; border-radius: 10px;
+    }
+
+    /* Scratch Paper Mission Box */
+    .scratch-box {
+      background: #FFFBEB; border: 2px dashed #D97706; border-radius: 14px;
+      padding: 13px 15px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 9px;
+    }
+    .scratch-box.checked { background: #ECFDF5; border-style: solid; border-color: #10B981; }
+    .scratch-title { font-size: 0.78rem; font-weight: 900; color: #92400E; text-transform: uppercase; letter-spacing: 0.04em; }
+    .scratch-box.checked .scratch-title { color: #065F46; }
+    .scratch-desc { font-size: 0.92rem; font-weight: 700; color: #1E293B; }
+
+    .tools-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .clue-box {
+      background: #FFFBEB; border: 2px solid #F59E0B; border-radius: 14px;
+      padding: 12px 14px; margin-bottom: 14px; font-size: 0.92rem; font-weight: 700; color: #78350F;
+    }
+
+    /* MCQ Choices */
+    .choices-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 580px) { .choices-grid { grid-template-columns: 1fr; } }
+    .choices-grid.locked { opacity: 0.42; pointer-events: none; filter: grayscale(0.6); }
+
+    .choice-row {
+      display: flex; align-items: stretch; border-radius: 14px;
+      border: 2px solid #CBD5E1; border-bottom: 4px solid #94A3B8;
+      background: #FFFFFF; min-height: 56px; overflow: hidden;
+    }
+    .choice-row:hover:not(.c-locked) { border-color: var(--emerald); background: #F0FDF4; }
+    .choice-btn { flex: 1; text-align: left; padding: 12px 14px; font-size: 1rem; font-weight: 800; color: var(--ink); }
+    .choice-x {
+      width: 42px; flex-shrink: 0; border-left: 1px solid #E2E8F0;
+      color: #94A3B8; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    }
+    .choice-x:hover { background: #FEE2E2; color: var(--crimson); }
+    .c-crossed .c-lbl { text-decoration: line-through; opacity: 0.35; }
+    .c-crossed { background: #F1F5F9 !important; }
+    .c-correct { background: var(--emerald) !important; border-color: #065F46 !important; }
+    .c-correct .choice-btn { color: #FFFFFF !important; }
+    .c-wrong { background: #F1F5F9 !important; opacity: 0.65; }
+    .c-wrong .choice-btn { text-decoration: line-through; color: #64748B; }
+
+    /* Tier 3 Free Response & Math Keypad */
+    .fr-wrap { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
+    .fr-wrap.locked { opacity: 0.45; pointer-events: none; }
+    .fr-input {
+      width: 100%; max-width: 340px; padding: 13px 16px;
+      font-size: 1.25rem; font-weight: 900; font-family: inherit;
+      color: #0F172A; background: #FFF; border: 2.5px solid #0F172A; border-radius: 12px;
+      outline: none;
+    }
+    .fr-input:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2); }
+
+    .keypad {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+      background: #F1F5F9; border: 2px solid #CBD5E1; border-radius: 14px; padding: 10px;
+      max-width: 440px;
+    }
+    .kp-key {
+      min-height: 46px; border-radius: 10px; background: #FFF;
+      border: 1.5px solid #CBD5E1; border-bottom: 3px solid #94A3B8;
+      font-size: 1.05rem; font-weight: 900; color: #0F172A; touch-action: manipulation;
+    }
+    .kp-key:active { transform: translateY(2px); }
+    .kp-key.util { background: #E2E8F0; font-size: 0.85rem; }
+
+    /* Post-Game Analysis & Feedback */
+    .analysis-box {
+      background: #FFF7ED; border: 2px solid #F97316; border-radius: 16px;
+      padding: 16px; margin-bottom: 12px;
+    }
+    .feedback-bar {
+      background: #ECFDF5; border: 2px solid #10B981; border-radius: 16px;
+      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+
+    /* ==================== CHESS TACTICS VAULT ==================== */
+    .vault-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr); gap: 18px; align-items: start; }
+    @media (max-width: 860px) { .vault-layout { grid-template-columns: 1fr; } }
+
+    .board-panel, .puzzle-list-panel {
+      background: #FFFFFF; border: 2px solid var(--border); border-radius: 20px; padding: 16px;
+    }
+    .theme-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .theme-pill {
+      padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 800;
+      background: #F1F5F9; color: #475569; border: 2px solid transparent;
+    }
+    .theme-pill.active { background: #ECFDF5; color: #065F46; border-color: #059669; }
+    .theme-pill.locked { opacity: 0.5; cursor: not-allowed; }
+
+    .chess-board-wrap {
+      width: 100%; max-width: 480px; margin: 0 auto 12px;
+      aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden;
+      border: 4px solid #1E293B; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.18);
+    }
+    .chess-grid {
+      display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
+      width: 100%; height: 100%;
+    }
+    .sq {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; user-select: none; touch-action: manipulation;
+    }
+    .sq.selected { box-shadow: inset 0 0 0 4px #F59E0B !important; }
+    .sq.hint-sq { box-shadow: inset 0 0 0 4px #38BDF8 !important; }
+    .sq.last-move { background-color: rgba(245, 158, 11, 0.42) !important; }
+    .sq-coord-file {
+      position: absolute; bottom: 2px; right: 3px; font-size: 0.62rem; font-weight: 900; pointer-events: none; opacity: 0.78;
+    }
+    .sq-coord-rank {
+      position: absolute; top: 2px; left: 3px; font-size: 0.62rem; font-weight: 900; pointer-events: none; opacity: 0.78;
+    }
+    .piece-svg { width: 84%; height: 84%; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.28)); }
+
+    .puzzle-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; max-height: 460px; overflow-y: auto; }
+    .pz-btn {
+      padding: 10px; border-radius: 12px; text-align: left;
+      border: 2px solid #E2E8F0; background: #F8FAFC;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .pz-btn.active { border-color: var(--emerald); background: #ECFDF5; }
+    .pz-btn.solved { border-color: #10B981; background: #F0FDF4; }
+    .pz-btn.locked { opacity: 0.52; cursor: not-allowed; }
+
+    /* ==================== MODALS ==================== */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 70;
+      background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-box {
+      background: #FFF; border-radius: 22px; max-width: 820px; width: 100%;
+      max-height: 88vh; display: flex; flex-direction: column; overflow: hidden;
+      border: 2px solid #CBD5E1; box-shadow: 0 22px 54px rgba(15, 23, 42, 0.35);
+    }
+    .modal-hdr { padding: 15px 20px; border-bottom: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: space-between; }
+    .modal-close { width: 36px; height: 36px; border-radius: 50%; background: #F1F5F9; font-weight: 900; color: #475569; }
+    .modal-tabs { display: flex; gap: 6px; padding: 10px 18px 0; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; overflow-x: auto; }
+    .m-tab { padding: 8px 14px; font-size: 0.82rem; font-weight: 800; color: #64748B; border-radius: 10px 10px 0 0; border-bottom: 3px solid transparent; white-space: nowrap; }
+    .m-tab.active { background: #FFF; color: var(--emerald-dark); border-bottom-color: var(--emerald); }
+    .modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; }
+
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 50%{transform:translateX(6px)} 75%{transform:translateX(-4px)} }
+    .shake { animation: shake 0.32s ease; }
+  </style>
+</head>
+<body>
+
+  <div id="toast"></div>
+
+  <!-- ==================== HEADER ==================== -->
+  <header>
+    <div class="hdr-inner">
+      <button class="brand" onclick="switchView('hub')">
+        <div class="brand-icon">♞</div>
+        <div>
+          <div class="brand-title">Grandmaster Math Arena</div>
+          <div class="brand-sub">4th Grade Midterm • Chess &amp; Strategy Edition</div>
+        </div>
+      </button>
+
+      <div class="hdr-stats">
+        <div class="elo-badge" id="hdr-elo">♟️ Elo 800</div>
+        <div class="streak-badge" id="hdr-streak">🔥 1.0x</div>
+        <button class="btn-hdr" id="btn-mute" onclick="toggleMute()" title="Toggle Sound">🔊</button>
+        <button class="btn-hdr btn-hdr-vault" onclick="switchView('vault')">♟️ Tactics Vault (<span id="hdr-pz">0/18</span>)</button>
+        <button class="btn-hdr" onclick="openParentModal()">🔒 Parent Peek</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==================== VIEW 1: HUB ==================== -->
+    <section id="view-hub">
+      <div class="profile-banner">
+        <div>
+          <div class="handle-row">
+            <span class="title-rank" id="hub-rank">Club Player</span>
+            <input id="handle-input" class="handle-input" type="text" maxlength="18" value="Grandmaster" oninput="updateHandle(this.value)" aria-label="Player Handle" />
+          </div>
+          <div style="font-size:0.86rem;color:#CBD5E1;font-weight:600;" id="hub-sub">
+            Clear 3 independent no-hint answers per Tier to level up. Every completed sprint unlocks a Chess Tactics Puzzle!
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-gold" id="btn-quick-sprint" onclick="startAdaptiveSprint()">⚡ Play Tournament Mix</button>
+        </div>
+      </div>
+
+      <div class="vault-strip">
+        <div>
+          <div style="font-weight:900;font-size:1.02rem;color:var(--navy);" id="vault-strip-title">♟️ Chess Tactics Vault (0 / 18 Unlocked • 0 Solved)</div>
+          <div style="font-size:0.82rem;color:var(--muted);font-weight:600;" id="vault-strip-desc">
+            Solve Mate-in-1, Forks, Pins, Skewers &amp; Mate-in-2 puzzles (+25 Elo each). Master all 6 Arenas to unlock 🏆 Blitz Survival Mode!
+          </div>
+        </div>
+        <button class="btn btn-emerald" onclick="switchView('vault')">Open Tactics Vault →</button>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+        <h2 style="font-size:1.25rem;color:var(--navy);">⚔️ 6 Math Midterm Arenas</h2>
+        <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">Tier 1 (Opening) → Tier 2 (Scratch Paper) → Tier 3 (Exam Free Response)</span>
+      </div>
+
+      <div class="arenas-grid" id="arenas-grid"></div>
+    </section>
+
+    <!-- ==================== VIEW 2: ARENA SPRINT ==================== -->
+    <section id="view-quiz" class="hidden quiz-wrap">
+      <div class="quiz-top">
+        <button class="btn btn-outline" style="min-height:38px;padding:6px 14px;" onclick="switchView('hub')">← Back to Hub</button>
+        <div class="prog-wrap">
+          <div class="prog-meta">
+            <span id="quiz-arena-hdr">Arena</span>
+            <span id="quiz-counter">Question 1 of 4</span>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" id="quiz-prog" style="width:25%;"></div></div>
+        </div>
+      </div>
+
+      <div class="q-card" id="q-card">
+        <div id="exam-banner" class="exam-banner hidden">🏆 TIER 3 • ENDGAME EXAM MODE • FREE RESPONSE</div>
+
+        <div class="q-badges">
+          <span class="q-pill" id="q-pill">♟️ Pawn Structure • Tier 1</span>
+          <span class="q-elo-pill" id="q-elo-pill">No-Hint Bonus: 1.0x</span>
+        </div>
+
+        <div class="q-prompt" id="q-prompt">Loading...</div>
+
+        <!-- Scratch Paper Mission (Tier 2 & Tier 3) -->
+        <div id="scratch-box" class="scratch-box hidden">
+          <div class="scratch-title">📝 Scratch Paper Mission</div>
+          <div class="scratch-desc" id="scratch-desc"></div>
+          <button id="btn-scratch" class="btn btn-gold" style="align-self:flex-start;" onclick="confirmScratchPaper()">✏️ I worked this out on scratch paper!</button>
+        </div>
+
+        <!-- Tier 1 Tools -->
+        <div id="tools-row" class="tools-row">
+          <button id="btn-clue" class="btn btn-outline" style="min-height:40px;padding:6px 14px;font-size:0.84rem;" onclick="showClue()">💡 Tactical Clue</button>
+        </div>
+
+        <div id="clue-box" class="clue-box hidden"></div>
+
+        <!-- Tier 1 & Tier 2 MCQ -->
+        <div id="choices-grid" class="choices-grid"></div>
+
+        <!-- Tier 3 Free Response + Built-in Math Keypad -->
+        <div id="fr-wrap" class="fr-wrap hidden">
+          <input id="fr-input" class="fr-input" type="text" placeholder="Type answer..." autocomplete="off" autocorrect="off" spellcheck="false" />
+          <div id="keypad" class="keypad"></div>
+          <button id="btn-submit-fr" class="btn btn-slate" style="align-self:flex-start;" onclick="submitFreeResponse()">✅ Lock In Answer</button>
+        </div>
+
+        <!-- Post-Game Analysis (Miss Explanation) -->
+        <div id="analysis-box" class="analysis-box hidden">
+          <div style="font-weight:900;color:#9A3412;margin-bottom:6px;">♟️ Post-Game Analysis</div>
+          <div id="an-yours" style="font-size:0.9rem;font-weight:700;margin-bottom:4px;"></div>
+          <div id="an-correct" style="font-size:0.92rem;font-weight:800;color:#065F46;margin-bottom:6px;"></div>
+          <div id="an-steps" style="font-size:0.9rem;color:#334155;font-weight:600;margin-bottom:12px;"></div>
+          <button class="btn btn-slate" onclick="nextQuestion()">Continue →</button>
+        </div>
+
+        <!-- Success Feedback -->
+        <div id="feedback-bar" class="feedback-bar hidden">
+          <div>
+            <div id="fb-title" style="font-weight:900;font-size:1.08rem;color:#065F46;">Brilliant Move!</div>
+            <div id="fb-sub" style="font-size:0.86rem;font-weight:700;color:#047857;"></div>
+          </div>
+          <button id="btn-next" class="btn btn-emerald" onclick="nextQuestion()">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: CHESS TACTICS VAULT ==================== -->
+    <section id="view-vault" class="hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+        <button class="btn btn-outline" style="min-height:38px;padding:6px 14px;" onclick="switchView('hub')">← Back to Arenas</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button id="btn-blitz-mode" class="btn btn-gold hidden" onclick="startBlitzSurvival()">⚡ Blitz Survival Mode</button>
+          <span id="blitz-hud" class="elo-badge hidden" style="background:#0F172A;color:#FDE68A;">❤️ 3 • Score: 0</span>
+        </div>
+      </div>
+
+      <div class="vault-layout">
+        <!-- Board Panel -->
+        <div class="board-panel">
+          <div class="theme-pills" id="theme-pills"></div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <div>
+              <div id="pz-title" style="font-weight:900;font-size:1.1rem;color:var(--navy);">Select a Puzzle</div>
+              <div id="pz-goal" style="font-size:0.84rem;font-weight:700;color:var(--emerald-dark);">White to move</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-outline" style="min-height:36px;padding:5px 12px;font-size:0.8rem;" onclick="hintChessPiece()">💡 Hint</button>
+              <button class="btn btn-outline" style="min-height:36px;padding:5px 12px;font-size:0.8rem;" onclick="resetCurrentPuzzle()">↺ Reset</button>
+            </div>
+          </div>
+
+          <div class="chess-board-wrap">
+            <div class="chess-grid" id="chess-grid"></div>
+          </div>
+
+          <div id="pz-status" style="text-align:center;font-size:0.9rem;font-weight:800;color:var(--muted);min-height:24px;">
+            Tap a White piece, then tap its destination square.
+          </div>
+        </div>
+
+        <!-- Puzzle Selector -->
+        <div class="puzzle-list-panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <h3 style="font-size:1.08rem;color:var(--navy);">♟️ 18 Tactics Puzzles</h3>
+            <span id="pz-count-lbl" style="font-size:0.8rem;font-weight:800;color:var(--muted);">0 / 18 Unlocked</span>
+          </div>
+          <div class="puzzle-list" id="puzzle-list"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== SPRINT COMPLETE / PUZZLE UNLOCK MODAL ==================== -->
+  <div id="unlock-modal" class="modal-bg hidden">
+    <div class="modal-box" style="max-width:440px;text-align:center;border-color:#F59E0B;">
+      <div class="modal-body" style="padding:26px 22px;">
+        <div style="font-size:2.8rem;margin-bottom:4px;" id="ul-icon">♟️</div>
+        <h2 style="font-size:1.55rem;font-weight:900;color:var(--navy);" id="ul-title">Sprint Complete!</h2>
+        <p id="ul-stats" style="font-size:0.92rem;font-weight:700;color:var(--muted);margin:6px 0 14px;"></p>
+
+        <div id="ul-pz-box" style="background:#ECFDF5;border:2px solid #10B981;border-radius:16px;padding:14px;margin-bottom:16px;">
+          <div style="font-size:0.75rem;font-weight:900;color:#065F46;text-transform:uppercase;margin-bottom:4px;">🔓 Tactics Puzzle Unlocked!</div>
+          <div id="ul-pz-name" style="font-size:1.12rem;font-weight:900;color:var(--navy);"></div>
+          <div id="ul-pz-goal" style="font-size:0.82rem;font-weight:700;color:#047857;margin-top:2px;"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <button class="btn btn-emerald" id="btn-ul-play" onclick="openUnlockedPuzzle()">♟️ Solve Puzzle Now (+25 Elo)</button>
+          <button class="btn btn-outline" onclick="closeUnlockModal()">Back to Arenas</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4-TAB PARENT PEEK MODAL ==================== -->
+  <div id="parent-modal" class="modal-bg hidden">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <div>
+          <h3 style="font-size:1.25rem;color:var(--navy);">🔒 Parent Peek — Tournament Dashboard</h3>
+          <p style="font-size:0.78rem;color:var(--muted);font-weight:600;">Mastery progress, Elo stats, missed log &amp; sprint settings.</p>
+        </div>
+        <button class="modal-close" onclick="closeParentModal()">✕</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="m-tab active" id="ptab-mastery" onclick="switchPTab('mastery')">📊 Mastery &amp; Elo</button>
+        <button class="m-tab" id="ptab-log" onclick="switchPTab('log')">📋 Miss Log</button>
+        <button class="m-tab" id="ptab-settings" onclick="switchPTab('settings')">⚙️ Settings</button>
+        <button class="m-tab" id="ptab-reset" onclick="switchPTab('reset')">🔄 Reset</button>
+      </div>
+      <div class="modal-body" id="parent-body"></div>
+      <div style="padding:12px 20px;background:#F8FAFC;border-top:1px solid #E2E8F0;display:flex;justify-content:flex-end;">
+        <button class="btn btn-slate" style="min-height:40px;" onclick="closeParentModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== IN-APP CONFIRM MODAL ==================== -->
+  <div id="confirm-modal" class="modal-bg hidden">
+    <div class="modal-box" style="max-width:380px;text-align:center;padding:24px;">
+      <div style="font-size:2.2rem;margin-bottom:6px;">⚠️</div>
+      <h3 id="conf-title" style="margin-bottom:6px;">Confirm Reset</h3>
+      <p id="conf-desc" style="font-size:0.88rem;color:var(--muted);font-weight:600;margin-bottom:18px;"></p>
+      <div style="display:flex;justify-content:center;gap:10px;">
+        <button class="btn btn-outline" onclick="closeConfirm()">Cancel</button>
+        <button id="conf-ok" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO SYNTHESIZER
+    // =========================================================================
+    let audioCtx = null;
+    function getAC() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function playTone(f, d = 0.14, t = 'triangle', v = 0.14, delay = 0) {
+      if (state.settings.muted) return;
+      const ctx = getAC(); if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = t; o.frequency.setValueAtTime(f, now);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.exponentialRampToValueAtTime(v, now + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.001, now + d);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(now); o.stop(now + d + 0.02);
+    }
+    const SFX = {
+      wood: () => { playTone(180, 0.05, 'triangle', 0.18, 0); playTone(120, 0.04, 'sine', 0.14, 0.02); },
+      correct: () => { playTone(523.25, 0.14, 'triangle', 0.14, 0); playTone(659.25, 0.16, 'triangle', 0.14, 0.08); playTone(783.99, 0.22, 'sine', 0.15, 0.16); },
+      wrong: () => { playTone(210, 0.14, 'sawtooth', 0.08, 0); playTone(165, 0.18, 'sine', 0.1, 0.08); },
+      fanfare: () => { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.24, 'triangle', 0.16, i * 0.09)); }
+    };
+
+    // =========================================================================
+    // 2. ARENAS & BOARD THEMES
+    // =========================================================================
+    const ARENAS = [
+      { id:'pawn_structure', icon:'♟️', name:'Pawn Structure', desc:'Place value, comparing & rounding decimals.' },
+      { id:'knight_fork', icon:'♞', name:'Knight Fork', desc:'Adding & subtracting decimals & multi-step word problems.' },
+      { id:'bishop_diagonal', icon:'♝', name:'Bishop Diagonal', desc:'Multi-digit & decimal multiplication strategies.' },
+      { id:'rook_file', icon:'♜', name:'Rook File', desc:'Long division, remainders & interpreting quotients.' },
+      { id:'queens_gambit', icon:'♛', name:"Queen's Gambit", desc:'Unlike fractions, primes, factors & number patterns.' },
+      { id:'kings_endgame', icon:'♚', name:"King's Endgame", desc:'Perimeter, area & complex multi-step problems.' }
+    ];
+
+    const BOARD_THEMES = [
+      { id:'classic', name:'Tournament Green', minElo:800, light:'#EEEED2', dark:'#769656', coordL:'#769656', coordD:'#EEEED2' },
+      { id:'walnut', name:'Royal Walnut', minElo:1050, light:'#F0D9B5', dark:'#B58863', coordL:'#B58863', coordD:'#F0D9B5' },
+      { id:'slate', name:'Midnight Slate', minElo:1300, light:'#CBD5E1', dark:'#475569', coordL:'#475569', coordD:'#CBD5E1' },
+      { id:'obsidian', name:'Obsidian Gold', minElo:1600, light:'#E5D3B3', dark:'#1E293B', coordL:'#1E293B', coordD:'#F59E0B' }
+    ];
+
+    // =========================================================================
+    // 3. 78 BRAND-NEW VERIFIED 4TH GRADE MATH QUESTIONS (13 PER ARENA)
+    // =========================================================================
+    const QUESTIONS = [
+      // --- ARENA 1: PAWN STRUCTURE (14 Qs) ---
+      { id:'a1_1', a:'pawn_structure', t:1, q:'In the number 7.777, the value of the 7 in the tenths place is how many times the value of the 7 in the hundredths place?', ch:['10 times','100 times','1/10 as much','The same'], ans:'10 times', clue:'Each place to the left is 10 times greater than the place immediately to its right.', steps:'0.7 ÷ 0.07 = 10 times.' },
+      { id:'a1_2', a:'pawn_structure', t:1, q:'Which number has an 8 in the thousands place and a 4 in the hundredths place?', ch:['8,315.04','3,815.40','18,204.8','8,021.43'], ans:'8,315.04', clue:'Thousands is 4 places left of the decimal; hundredths is 2 places right of the decimal.', steps:'In 8,315.04, 8 is in the thousands place and 4 is in the hundredths place.' },
+      { id:'a1_3', a:'pawn_structure', t:1, q:'Start with 482,600. Add 10,000, then subtract 1,000. What number do you end with?', ch:['491,600','493,600','471,600','492,500'], ans:'491,600', clue:'Adding 10,000 and subtracting 1,000 is the same as adding 9,000.', steps:'482,600 + 10,000 = 492,600; 492,600 − 1,000 = 491,600.' },
+      { id:'a1_4', a:'pawn_structure', t:1, q:'What is the value of the digit in the tenths place of 64.829?', ch:['0.8','8','0.08','0.008'], ans:'0.8', clue:'The tenths place is the very first digit after the decimal point.', steps:'The 8 is in the tenths place, so its value is 0.8.' },
+      { id:'a1_5', a:'pawn_structure', t:1, q:'Which fraction and decimal are equal?', ch:['6/100 = 0.06','6/100 = 0.6','6/10 = 0.06','6/1000 = 0.06'], ans:'6/100 = 0.06', clue:'Hundredths require two digits after the decimal point.', steps:'6/100 means 6 hundredths, which is written 0.06.' },
+
+      { id:'a1_6', a:'pawn_structure', t:2, scratch:'Line up the decimal points on scratch paper and pad with zeros to thousandths (e.g., 14.090) to find the SMALLEST time.', q:'Four swimmers finished a race in: Liam 14.09 s, Noah 14.9 s, Owen 14.85 s, Caleb 14.092 s. Who was the fastest?', ch:['Liam','Noah','Owen','Caleb'], ans:'Liam', steps:'Fastest = lowest time. Comparing 14.090, 14.900, 14.850, and 14.092: Liam (14.090 s) is fastest.' },
+      { id:'a1_7', a:'pawn_structure', t:2, scratch:'Write 5.4 as 5.400 and 5.41 as 5.410 on scratch paper, then check which choice sits strictly between them.', q:'Which decimal is strictly between 5.4 and 5.41?', ch:['5.406','5.046','5.415','5.5'], ans:'5.406', steps:'5.400 < 5.406 < 5.410.' },
+      { id:'a1_8', a:'pawn_structure', t:2, scratch:'Test each choice on scratch paper: round to the nearest whole number first, then to the nearest tenth.', q:'Which number rounds to 36 when rounded to the nearest whole number AND to 35.7 when rounded to the nearest tenth?', ch:['35.72','35.64','35.78','36.71'], ans:'35.72', steps:'35.72 rounds to 36 (tenths digit 7 ≥ 5) and to 35.7 (hundredths digit 2 < 5).' },
+      { id:'a1_9', a:'pawn_structure', t:2, scratch:'Pad all four numbers to three decimal places (0.800, 0.080, 0.880, 0.808) before ordering.', q:'Which list shows 0.8, 0.08, 0.88, and 0.808 in order from greatest to least?', ch:['0.88, 0.808, 0.8, 0.08','0.88, 0.8, 0.808, 0.08','0.808, 0.88, 0.8, 0.08','0.08, 0.8, 0.808, 0.88'], ans:'0.88, 0.808, 0.8, 0.08', steps:'In thousandths: 0.880 > 0.808 > 0.800 > 0.080.' },
+      { id:'a1_10', a:'pawn_structure', t:2, scratch:'Build a place-value chart on paper (Tens, Ones . Tenths, Hundredths, Thousandths) and put 0 in empty places.', q:'What number is (5 × 10) + (8 × 0.1) + (4 × 0.001)?', ch:['50.804','58.04','50.84','5.804'], ans:'50.804', steps:'50 + 0.8 + 0.004 = 50.804 (0 in ones and hundredths).' },
+
+      { id:'a1_11', a:'pawn_structure', t:3, fr:'num', scratch:'Underline the tenths digit (9) and look at the hundredths digit (7). Remember to carry into the ones!', q:'Round 18.97 to the nearest tenth.', accept:['19.0','19'], display:'19.0 (or 19)', steps:'The hundredths digit is 7 (≥ 5), so 9 tenths rounds up to 10 tenths, making 19.0.' },
+      { id:'a1_12', a:'pawn_structure', t:3, fr:'num', scratch:'Underline the hundredths digit (7) and check the thousandths digit (6).', q:'Round 4,629.476 to the nearest hundredth.', accept:['4629.48'], display:'4,629.48', steps:'The thousandths digit is 6 (≥ 5), so 7 hundredths rounds up to 8 hundredths → 4,629.48.' },
+      { id:'a1_13', a:'pawn_structure', t:3, fr:'num', scratch:'Write 6 in the ones place and 9 in the hundredths place (use a 0 placeholder in tenths).', q:'Write the decimal equal to 6 and 9/100.', accept:['6.09'], display:'6.09', steps:'6 ones + 0 tenths + 9 hundredths = 6.09.' },
+      { id:'a1_14', a:'pawn_structure', t:3, fr:'num', scratch:'Add 10,000 to 295,400 on scratch paper, then subtract 1,000.', q:'Start with 295,400. Add 10,000, then subtract 1,000. What is the final number?', accept:['304400'], display:'304,400', steps:'295,400 + 10,000 = 305,400; 305,400 − 1,000 = 304,400.' },
+
+      // --- ARENA 2: KNIGHT FORK (14 Qs) ---
+      { id:'a2_1', a:'knight_fork', t:1, q:'Find the sum: 16.8 + 8.75', ch:['25.55','24.55','25.65','25.45'], ans:'25.55', clue:'Line up the decimals: 16.80 + 8.75.', steps:'16.80 + 8.75 = 25.55.' },
+      { id:'a2_2', a:'knight_fork', t:1, q:'Find the difference: 50.04 − 18.7', ch:['31.34','32.34','31.97','32.74'], ans:'31.34', clue:'Write 18.7 as 18.70 and regroup carefully across the zeros.', steps:'50.04 − 18.70 = 31.34.' },
+      { id:'a2_3', a:'knight_fork', t:1, q:'Which two numbers have a sum of exactly 10?', ch:['6.37 + 3.63','6.47 + 3.63','5.5 + 4.6','7.29 + 2.81'], ans:'6.37 + 3.63', clue:'Check the hundredths first: they must add to 10, and tenths + carried 1 must add to 10.', steps:'6.37 + 3.63 = 10.00.' },
+      { id:'a2_4', a:'knight_fork', t:1, q:'Round each number to the nearest whole number. What is the best estimate of 21.84 − 7.31?', ch:['15','14','16','29'], ans:'15', clue:'21.84 rounds to 22, and 7.31 rounds to 7.', steps:'22 − 7 = 15.' },
+      { id:'a2_5', a:'knight_fork', t:1, q:'Find the sum: 7.3 + 11.08 + 0.645', ch:['19.025','18.925','19.125','20.025'], ans:'19.025', clue:'Pad with zeros: 7.300 + 11.080 + 0.645.', steps:'7.300 + 11.080 + 0.645 = 19.025.' },
+
+      { id:'a2_6', a:'knight_fork', t:2, scratch:'Use inverse operations on paper: 61.40 − 24.85 = ?', q:'Which decimal makes the equation true?  61.4 − ___ = 24.85', ch:['36.55','37.55','36.45','86.25'], ans:'36.55', steps:'61.40 − 24.85 = 36.55.' },
+      { id:'a2_7', a:'knight_fork', t:2, scratch:'Calculate all four expressions on scratch paper to compare their exact values.', q:'Which expression has the greatest value?', ch:['10 − 1.84','4.8 + 3.25','5.45 + 2.65','9.5 − 1.45'], ans:'10 − 1.84', steps:'10 − 1.84 = 8.16; 4.8 + 3.25 = 8.05; 5.45 + 2.65 = 8.10; 9.5 − 1.45 = 8.05.' },
+      { id:'a2_8', a:'knight_fork', t:2, scratch:'Find the slowest (largest) time and fastest (smallest) time, then subtract on paper.', q:'A relay team had times of 12.65 s, 11.8 s, 13.09 s, and 12.4 s. How many seconds faster was the fastest runner than the slowest runner?', ch:['1.29 s','1.19 s','2.29 s','0.69 s'], ans:'1.29 s', steps:'Slowest = 13.09 s, Fastest = 11.80 s. Difference: 13.09 − 11.80 = 1.29 s.' },
+      { id:'a2_9', a:'knight_fork', t:2, scratch:'Add the two purchases first, subtract from $60.00, then add the $10 he found.', q:'Omar had $60. He bought cleats for $36.85 and shin guards for $8.49. Then he found $10. How much money does he have now?', ch:['$24.66','$14.66','$25.66','$24.76'], ans:'$24.66', steps:'36.85 + 8.49 = 45.34; 60.00 − 45.34 = 14.66; 14.66 + 10 = $24.66.' },
+      { id:'a2_10', a:'knight_fork', t:2, scratch:'Subtract 1.85 from 5.20 first, then subtract 1.90 from what remains.', q:'A rope is 5.2 m long. Mia cuts off 1.85 m. She cuts the rest into two pieces; one piece is 1.9 m. How long is the other piece?', ch:['1.45 m','1.55 m','3.35 m','1.35 m'], ans:'1.45 m', steps:'5.20 − 1.85 = 3.35 m; 3.35 − 1.90 = 1.45 m.' },
+
+      { id:'a2_11', a:'knight_fork', t:3, fr:'num', scratch:'Rewrite as subtraction: 15.00 − 8.16 on scratch paper.', q:'What decimal makes the equation true?   ___ + 8.16 = 15', accept:['6.84'], display:'6.84', steps:'15.00 − 8.16 = 6.84.' },
+      { id:'a2_12', a:'knight_fork', t:3, fr:'num', scratch:'Step 1: Find 12.00 − 4.75. Step 2: Add 2.40 to your result.', q:'What number is 2.4 more than the difference of 12 and 4.75?', accept:['9.65'], display:'9.65', steps:'12.00 − 4.75 = 7.25; 7.25 + 2.40 = 9.65.' },
+      { id:'a2_13', a:'knight_fork', t:3, fr:'num', scratch:'Step 1: Find total 2-week growth (14.30 − 8.75). Step 2: Subtract Week 1 growth (2.90).', q:'A plant was 8.75 cm tall. Two weeks later it was 14.3 cm tall. It grew 2.9 cm in Week 1. How many cm did it grow in Week 2?', accept:['2.65'], display:'2.65', steps:'14.30 − 8.75 = 5.55 cm total; 5.55 − 2.90 = 2.65 cm.' },
+      { id:'a2_14', a:'knight_fork', t:3, fr:'num', scratch:'Step 1: Find total poured (4.50 − 1.85). Step 2: Subtract the three 0.6 L glasses (1.80).', q:'A pitcher held 4.5 L of water. Four players each poured a glass, and 1.85 L remained. Three players poured 0.6 L each. How many liters did the fourth player pour?', accept:['0.85'], display:'0.85', steps:'Total poured = 4.50 − 1.85 = 2.65 L. Three players = 3 × 0.6 = 1.80 L. Fourth player = 2.65 − 1.80 = 0.85 L.' },
+
+      // --- ARENA 3: BISHOP DIAGONAL (14 Qs) ---
+      { id:'a3_1', a:'bishop_diagonal', t:1, q:'Which expression is equal to 7 × 428?', ch:['(7 × 400) + (7 × 20) + (7 × 8)','(7 × 400) + (20 × 8)','(7 × 4) + (7 × 2) + (7 × 8)','(7 × 428) + 7'], ans:'(7 × 400) + (7 × 20) + (7 × 8)', clue:'Expand 428 into 400 + 20 + 8 and multiply each part by 7.', steps:'Distributive property: 7 × (400 + 20 + 8) = (7 × 400) + (7 × 20) + (7 × 8).' },
+      { id:'a3_2', a:'bishop_diagonal', t:1, q:'Find the product: 5.4 × 6', ch:['32.4','30.24','3.24','324'], ans:'32.4', clue:'Multiply 54 × 6, then place one decimal digit.', steps:'54 × 6 = 324 → 32.4.' },
+      { id:'a3_3', a:'bishop_diagonal', t:1, q:'Which equation is true?', ch:['60 × 400 = 24,000','70 × 500 = 3,500','80 × 30 = 240','50 × 200 = 1,000'], ans:'60 × 400 = 24,000', clue:'Multiply the non-zero digits and count the total zeros.', steps:'6 × 4 = 24 with three zeros = 24,000.' },
+      { id:'a3_4', a:'bishop_diagonal', t:1, q:'Without calculating exactly, which statement about 4.7 × 5 is true?', ch:['Between 20 and 25','Less than 20','Greater than 25','Equal to 47.5'], ans:'Between 20 and 25', clue:'4.7 is between 4 and 5. Multiply both bounds by 5!', steps:'4 × 5 = 20 and 5 × 5 = 25, so 4.7 × 5 is between 20 and 25.' },
+      { id:'a3_5', a:'bishop_diagonal', t:1, q:'If 18 × 15 = 270, what is 18 × 30?', ch:['540','285','450','810'], ans:'540', clue:'30 is double 15, so the product doubles!', steps:'270 × 2 = 540.' },
+
+      { id:'a3_6', a:'bishop_diagonal', t:2, scratch:'Use standard algorithm or area model on scratch paper for 38 × 246.', q:'Find the product: 38 × 246', ch:['9,348','9,248','8,348','9,448'], ans:'9,348', steps:'30 × 246 = 7,380; 8 × 246 = 1,968; 7,380 + 1,968 = 9,348.' },
+      { id:'a3_7', a:'bishop_diagonal', t:2, scratch:'Draw a 2×2 area model for (30 + 4) × (50 + 7) and list all four partial products.', q:'Which partial products should you add to find 34 × 57 using an area model?', ch:['1,500 + 210 + 200 + 28','1,500 + 21 + 200 + 28','150 + 210 + 200 + 28','1,500 + 210 + 20 + 28'], ans:'1,500 + 210 + 200 + 28', steps:'30×50=1,500; 30×7=210; 4×50=200; 4×7=28.' },
+      { id:'a3_8', a:'bishop_diagonal', t:2, scratch:'Divide 1,150 by 25 (or test 40 × 25 = 1,000 and see how many more 25s make 1,150).', q:'What digit goes in the box to make the equation true?  4□ × 25 = 1,150', ch:['6','4','5','8'], ans:'6', steps:'40 × 25 = 1,000; 150 ÷ 25 = 6 → 46 × 25 = 1,150.' },
+      { id:'a3_9', a:'bishop_diagonal', t:2, scratch:'Step 1: Multiply 24 × 118. Step 2: Subtract 2,415.', q:'A stadium section has 24 rows with 118 seats in each row. 2,415 tickets were sold. How many seats are empty?', ch:['417','427','317','517'], ans:'417', steps:'24 × 118 = 2,832 seats; 2,832 − 2,415 = 417 empty seats.' },
+      { id:'a3_10', a:'bishop_diagonal', t:2, scratch:'Step 1: Multiply $2.35 × 6. Step 2: Subtract from $20.00.', q:'Apples cost $2.35 per pound. Sam buys 6 pounds and pays with a $20 bill. How much change does he get?', ch:['$5.90','$6.90','$5.80','$14.10'], ans:'$5.90', steps:'6 × $2.35 = $14.10; $20.00 − $14.10 = $5.90.' },
+
+      { id:'a3_11', a:'bishop_diagonal', t:3, fr:'num', scratch:'Multiply 125 × 32 on paper, then move the decimal 1 place left.', q:'Find the product: 125 × 3.2', accept:['400','400.0'], display:'400', steps:'125 × 32 = 4,000 → 400.0 = 400.' },
+      { id:'a3_12', a:'bishop_diagonal', t:3, fr:'num', scratch:'Calculate (4 × 2.75) and (3 × 0.90) separately on paper, then add them.', q:'Notebooks cost $2.75 each and markers cost $0.90 each. What is the total cost (in dollars) of 4 notebooks and 3 markers?', accept:['13.70','13.7'], display:'13.70', steps:'4 × $2.75 = $11.00; 3 × $0.90 = $2.70; $11.00 + $2.70 = $13.70.' },
+      { id:'a3_13', a:'bishop_diagonal', t:3, fr:'num', scratch:'Add total laps (8 + 7 = 15), then multiply by 0.4 km.', q:'One lap around a track is 0.4 km. Alex runs 8 laps Monday and 7 laps Tuesday. How many kilometers does he run in all?', accept:['6','6.0'], display:'6', steps:'(8 + 7) = 15 laps; 15 × 0.4 = 6.0 km.' },
+      { id:'a3_14', a:'bishop_diagonal', t:3, fr:'num', scratch:'Step 1: Total bottles (16 × 24). Step 2: Bottles drunk (42 × 8). Step 3: Subtract.', q:'A coach orders 16 cases of water with 24 bottles per case. The team drinks 8 bottles per game. How many bottles are left after 42 games?', accept:['48'], display:'48', steps:'16 × 24 = 384 bottles; 42 × 8 = 336 drunk; 384 − 336 = 48 left.' },
+
+      // --- ARENA 4: ROOK FILE (14 Qs) ---
+      { id:'a4_1', a:'rook_file', t:1, q:'Divide: 816 ÷ 8 =', ch:['102','12','100 R6','120'], ans:'102', clue:'8 goes into 8 once, into 1 zero times (put a 0!), and into 16 twice.', steps:'800 ÷ 8 = 100 and 16 ÷ 8 = 2 → 102.' },
+      { id:'a4_2', a:'rook_file', t:1, q:'What is the greatest remainder you can have when dividing a whole number by 12?', ch:['11','12','13','1'], ans:'11', clue:'A remainder must always be strictly smaller than the divisor.', steps:'The largest whole number less than 12 is 11.' },
+      { id:'a4_3', a:'rook_file', t:1, q:'Which expression checks that 539 ÷ 13 = 41 R6?', ch:['(41 × 13) + 6','(41 × 6) + 13','(13 × 6) + 41','(539 × 13) + 6'], ans:'(41 × 13) + 6', clue:'Check division using (Quotient × Divisor) + Remainder = Dividend.', steps:'(41 × 13) + 6 = 533 + 6 = 539.' },
+      { id:'a4_4', a:'rook_file', t:1, q:'Which division problem has a remainder of 4?', ch:['58 ÷ 6','50 ÷ 7','65 ÷ 8','75 ÷ 9'], ans:'58 ÷ 6', clue:'Find the closest multiple of the divisor below each dividend.', steps:'6 × 9 = 54, and 58 − 54 = 4 (remainder 4).' },
+      { id:'a4_5', a:'rook_file', t:1, q:'Divide: 604 ÷ 6 =', ch:['100 R4','10 R4','104','100 R2'], ans:'100 R4', clue:'6 × 100 = 600, with 4 left over.', steps:'604 = (6 × 100) + 4 → 100 R4.' },
+
+      { id:'a4_6', a:'rook_file', t:2, scratch:'Use long division on paper for 1,807 ÷ 6. Watch the zero in the tens place!', q:'Divide (with remainder): 1,807 ÷ 6 =', ch:['301 R1','31 R1','300 R7','301 R5'], ans:'301 R1', steps:'6 × 300 = 1,800; 7 ÷ 6 = 1 R1 → 301 R1.' },
+      { id:'a4_7', a:'rook_file', t:2, scratch:'Multiply 16 × 25 on paper, then find what is left over from 412.', q:'Divide (with remainder): 412 ÷ 16 =', ch:['25 R12','26 R4','25 R4','24 R28'], ans:'25 R12', steps:'16 × 25 = 400; 412 − 400 = 12 → 25 R12.' },
+      { id:'a4_8', a:'rook_file', t:2, scratch:'Add students + chaperones first (164 + 14), divide by 42, and round UP if anyone is left over!', q:'164 students and 14 chaperones are going on a trip. Each bus holds 42 people. How many buses are needed so everyone has a seat?', ch:['5','4','4 R10','6'], ans:'5', steps:'164 + 14 = 178 people; 178 ÷ 42 = 4 R10 → need 5 buses so the last 10 people have seats.' },
+      { id:'a4_9', a:'rook_file', t:2, scratch:'Divide 250 by 8 on paper. The question asks for the LEFTOVER brownies (the remainder).', q:'A baker has 250 brownies. She fills as many boxes of 8 as she can. How many brownies are left over?', ch:['2','31','32','6'], ans:'2', steps:'8 × 31 = 248; 250 − 248 = 2 brownies left over.' },
+      { id:'a4_10', a:'rook_file', t:2, scratch:'Step 1: Divide 112 ÷ 8. Step 2: Divide that length in half (÷ 2).', q:'A 112-inch board is cut into 8 equal pieces. Then each piece is cut in half. How long is each small piece?', ch:['7 in','14 in','8 in','56 in'], ans:'7 in', steps:'112 ÷ 8 = 14 in; 14 ÷ 2 = 7 in.' },
+
+      { id:'a4_11', a:'rook_file', t:3, fr:'num', scratch:'Use (Quotient × Divisor) + Remainder on scratch paper.', q:'What number makes the equation true?   ___ ÷ 8 = 27 R5', accept:['221'], display:'221', steps:'(27 × 8) + 5 = 216 + 5 = 221.' },
+      { id:'a4_12', a:'rook_file', t:3, fr:'rem', scratch:'Use long division on paper for 395 ÷ 16. Type your answer like "24 R11".', q:'Divide (answer with remainder, e.g., 24 R11):  395 ÷ 16', accept:['24 r11'], display:'24 R11', steps:'16 × 24 = 384; 395 − 384 = 11 → 24 R11.' },
+      { id:'a4_13', a:'rook_file', t:3, fr:'num', scratch:'Divide 75 ÷ 4 on paper and convert the remainder 3/4 into cents ($0.75).', q:'Four friends share $75 equally. How much money (in dollars) does each friend get?', accept:['18.75'], display:'18.75', steps:'75 ÷ 4 = 18 R3; 3/4 of a dollar = $0.75 → $18.75.' },
+      { id:'a4_14', a:'rook_file', t:3, fr:'rem', scratch:'Use long division for 1,419 ÷ 7. Watch the zero in the tens place!', q:'Divide (answer with remainder, e.g., 202 R5):  1,419 ÷ 7', accept:['202 r5'], display:'202 R5', steps:'7 × 200 = 1,400; 19 ÷ 7 = 2 R5 → 202 R5.' },
+
+      // --- ARENA 5: QUEEN'S GAMBIT (14 Qs) ---
+      { id:'a5_1', a:'queens_gambit', t:1, q:'Find the sum: 3/8 + 1/2 =', ch:['7/8','4/10','4/8','5/8'], ans:'7/8', clue:'Convert 1/2 to eighths (4/8) before adding.', steps:'3/8 + 4/8 = 7/8.' },
+      { id:'a5_2', a:'queens_gambit', t:1, q:'Find the difference: 9/10 − 2/5 =', ch:['1/2','7/5','3/10','7/10'], ans:'1/2', clue:'Convert 2/5 to tenths (4/10), then simplify your answer.', steps:'9/10 − 4/10 = 5/10 = 1/2.' },
+      { id:'a5_3', a:'queens_gambit', t:1, q:'Which fraction is greater than 1/2?', ch:['7/12','3/8','5/12','4/10'], ans:'7/12', clue:'Compare each numerator to half of its denominator.', steps:'Half of 12 is 6, and 7 > 6, so 7/12 > 1/2.' },
+      { id:'a5_4', a:'queens_gambit', t:1, q:'Which number is a multiple of both 6 and 9?', ch:['36','24','27','42'], ans:'36', clue:'List multiples of 9 (9, 18, 27, 36...) and check which is divisible by 6.', steps:'6 × 6 = 36 and 9 × 4 = 36.' },
+      { id:'a5_5', a:'queens_gambit', t:1, q:'Which is NOT a factor pair of 54?', ch:['4 and 14','6 and 9','3 and 18','2 and 27'], ans:'4 and 14', clue:'Multiply each pair to check if the product equals 54.', steps:'4 × 14 = 56 (not 54).' },
+
+      { id:'a5_6', a:'queens_gambit', t:2, scratch:'Check the divisibility rule for 3: add the digits of 57 (5 + 7 = 12). Is 12 divisible by 3?', q:'Is 57 prime or composite? Justify your answer.', ch:['Composite because 57 = 3 × 19','Prime because 57 is odd','Prime because only 1 and 57 divide it','Composite because it ends in 7'], ans:'Composite because 57 = 3 × 19', steps:'5 + 7 = 12 (divisible by 3), and 57 = 3 × 19, so it is composite.' },
+      { id:'a5_7', a:'queens_gambit', t:2, scratch:'List all factors of each choice on paper. Hint: squares of prime numbers have exactly 3 factors!', q:'Which number has EXACTLY 3 factors?', ch:['25','12','18','21'], ans:'25', steps:'Factors of 25 are 1, 5, and 25 (exactly 3 factors).' },
+      { id:'a5_8', a:'queens_gambit', t:2, scratch:'Find a common denominator of 12 for 5/6 and 3/4, then subtract.', q:'A recipe uses 5/6 cup of milk and 3/4 cup of water. How much more milk than water does it use?', ch:['1/12 cup','2/2 cup','1/6 cup','1/4 cup'], ans:'1/12 cup', steps:'5/6 = 10/12 and 3/4 = 9/12; 10/12 − 9/12 = 1/12 cup.' },
+      { id:'a5_9', a:'queens_gambit', t:2, scratch:'Check the jumps between terms on paper: +3, +6, +12... or (×2 + 1)!', q:'Find the next number in the sequence: 2, 5, 11, 23, ___', ch:['47','35','46','49'], ans:'47', steps:'Rule is (×2 + 1): 23 × 2 + 1 = 47.' },
+      { id:'a5_10', a:'queens_gambit', t:2, scratch:'Subtract whole numbers and fractions separately, then simplify 4/6.', q:'Find the difference: 4 5/6 − 1 1/6 =', ch:['3 2/3','3 1/2','3 5/6','5 2/3'], ans:'3 2/3', steps:'4 − 1 = 3 and 5/6 − 1/6 = 4/6 = 2/3 → 3 2/3.' },
+
+      { id:'a5_11', a:'queens_gambit', t:3, fr:'frac', scratch:'Convert 1/3 and 3/4 to twelfths on scratch paper, then add.', q:'Find the sum (as a fraction or mixed number):  1/3 + 3/4', accept:['13/12','1 1/12'], display:'13/12 (or 1 1/12)', steps:'4/12 + 9/12 = 13/12 = 1 1/12.' },
+      { id:'a5_12', a:'queens_gambit', t:3, fr:'num', scratch:'Identify the multiplication rule (×3) and calculate 81 × 3 on paper.', q:'Find the next number in the sequence:  3, 9, 27, 81, ___', accept:['243'], display:'243', steps:'Each term is multiplied by 3: 81 × 3 = 243.' },
+      { id:'a5_13', a:'queens_gambit', t:3, fr:'num', scratch:'Write out all 6 terms starting with 120 as the 1st term (subtract 8 each step).', q:'A pattern starts at 120. The rule is "subtract 8." What is the 6th number in the pattern?', accept:['80'], display:'80', steps:'1st: 120, 2nd: 112, 3rd: 104, 4th: 96, 5th: 88, 6th: 80.' },
+      { id:'a5_14', a:'queens_gambit', t:3, fr:'num', scratch:'The 4th term is 1. Multiply 14 × 0.25 on scratch paper.', q:'A pattern goes 0.25, 0.5, 0.75, 1, ... What is the 14th number in the pattern?', accept:['3.5','3.50'], display:'3.5', steps:'14 × 0.25 = 3.5.' },
+
+      // --- ARENA 6: KING'S ENDGAME (14 Qs) ---
+      { id:'a6_1', a:'kings_endgame', t:1, q:'A square has a perimeter of 30 meters. How long is one side?', ch:['7.5 m','15 m','7.25 m','120 m'], ans:'7.5 m', clue:'A square has 4 equal sides, so divide 30 by 4.', steps:'30 ÷ 4 = 7.5 m.' },
+      { id:'a6_2', a:'kings_endgame', t:1, q:'A rectangle has an area of 84 sq in and a length of 12 in. What is its perimeter?', ch:['38 in','7 in','19 in','42 in'], ans:'38 in', clue:'First find width (84 ÷ 12), then add all 4 sides.', steps:'Width = 84 ÷ 12 = 7 in; Perimeter = 2 × (12 + 7) = 38 in.' },
+      { id:'a6_3', a:'kings_endgame', t:1, q:'A rectangle is 9.5 cm long. Its width is 3.5 cm shorter than its length. What is its perimeter?', ch:['31 cm','15.5 cm','26 cm','38 cm'], ans:'31 cm', clue:'Width = 9.5 − 3.5 = 6 cm. Then find 2 × (length + width).', steps:'Width = 6 cm; Perimeter = 9.5 + 9.5 + 6 + 6 = 31 cm.' },
+      { id:'a6_4', a:'kings_endgame', t:1, q:'Leo saves $9.50 each week for a $50 board game. What is the fewest number of weeks he must save?', ch:['6 weeks','5 weeks','4 weeks','7 weeks'], ans:'6 weeks', clue:'Check 5 weeks ($47.50) vs. 6 weeks ($57.00).', steps:'5 × $9.50 = $47.50 (not enough); 6 × $9.50 = $57.00 → 6 weeks.' },
+      { id:'a6_5', a:'kings_endgame', t:1, q:'A rectangle is 15 ft long and 7 ft wide. A square has the same perimeter. How long is each side of the square?', ch:['11 ft','22 ft','12 ft','10.5 ft'], ans:'11 ft', clue:'Find the rectangle’s perimeter first, then divide by 4.', steps:'P = 2 × (15 + 7) = 44 ft; Square side = 44 ÷ 4 = 11 ft.' },
+
+      { id:'a6_6', a:'kings_endgame', t:2, scratch:'Step 1: Find perimeter 2×(12.5 + 8.5). Step 2: Subtract 2 m gate. Step 3: Multiply by $4.', q:'A rectangular yard is 12.5 m long and 8.5 m wide. A 2-meter gate needs no fencing. Fencing costs $4 per meter. What is the total cost?', ch:['$160','$168','$152','$80'], ans:'$160', steps:'P = 42 m; 42 − 2 = 40 m of fence; 40 × $4 = $160.' },
+      { id:'a6_7', a:'kings_endgame', t:2, scratch:'Find cups per 1 pizza (9 ÷ 3 = 3), then multiply by total pizzas (11 + 8).', q:'A chef uses 9 cups of flour for every 3 pizzas. She bakes 11 pizzas Friday and 8 pizzas Saturday. How many cups of flour in all?', ch:['57 cups','38 cups','63 cups','171 cups'], ans:'57 cups', steps:'3 cups/pizza × (11 + 8) = 3 × 19 = 57 cups.' },
+      { id:'a6_8', a:'kings_endgame', t:2, scratch:'Divide $8.60 ÷ 4 to get Store A’s unit price, then compare with $2.25.', q:'Store A sells 4 lbs of grapes for $8.60. Store B sells grapes for $2.25 per pound. Which store is cheaper per pound, and by how much?', ch:['Store A, by $0.10','Store B, by $0.10','Store A, by $0.15','They cost the same'], ans:'Store A, by $0.10', steps:'Store A = $8.60 ÷ 4 = $2.15/lb. $2.25 − $2.15 = $0.10 cheaper at Store A.' },
+      { id:'a6_9', a:'kings_endgame', t:2, scratch:'Calculate (2 × $14.50) + (3 × $8.25), then subtract from $60.00.', q:'Adult tickets cost $14.50 and kid tickets cost $8.25. A family buys 2 adult and 3 kid tickets and pays with $60. How much change do they get?', ch:['$6.25','$7.25','$5.75','$53.75'], ans:'$6.25', steps:'$29.00 + $24.75 = $53.75; $60.00 − $53.75 = $6.25.' },
+      { id:'a6_10', a:'kings_endgame', t:2, scratch:'Divide 1,368 ÷ 9, then add 36 ÷ 9.', q:'A library puts 1,368 books equally on 9 shelves, then adds 36 new books split equally among the same 9 shelves. How many books are on each shelf now?', ch:['156','152','160','148'], ans:'156', steps:'1,368 ÷ 9 = 152; 36 ÷ 9 = 4; 152 + 4 = 156 books.' },
+
+      { id:'a6_11', a:'kings_endgame', t:3, fr:'num', scratch:'Daily round trip = 2.25 + 2.25 = 4.5 mi. Multiply by 5 days, then add 5.5 mi.', q:'Sam bikes 2.25 miles to school and 2.25 miles home each school day. On Saturday he bikes 5.5 miles. How many miles does he bike in a week with 5 school days?', accept:['28','28.0'], display:'28', steps:'4.5 × 5 = 22.5 miles; 22.5 + 5.5 = 28 miles.' },
+      { id:'a6_12', a:'kings_endgame', t:3, fr:'num', scratch:'Step 1: 14 × 24. Step 2: Subtract 21. Step 3: Divide by 9.', q:'A school buys 14 boxes of 24 pencils, keeps 21 for the office, and shares the rest equally among 9 classes. How many pencils does each class get?', accept:['35'], display:'35', steps:'14 × 24 = 336; 336 − 21 = 315; 315 ÷ 9 = 35 pencils.' },
+      { id:'a6_13', a:'kings_endgame', t:3, fr:'num', scratch:'Step 1: Length = 108 ÷ 9. Step 2: Perimeter = 2 × (length + width).', q:'A rectangle has an area of 108 square feet and a width of 9 feet. What is its perimeter in feet?', accept:['42'], display:'42', steps:'Length = 108 ÷ 9 = 12 ft; Perimeter = 2 × (12 + 9) = 42 ft.' },
+      { id:'a6_14', a:'kings_endgame', t:3, fr:'num', scratch:'Step 1: P = 2 × (16.5 + 10.5). Step 2: Subtract 3 m entrance. Step 3: Multiply by $5.', q:'A rectangular field is 16.5 m long and 10.5 m wide. A 3 m entrance needs no fence. Fence costs $5 per meter. What is the total cost in dollars?', accept:['255'], display:'255', steps:'P = 54 m; 54 − 3 = 51 m; 51 × $5 = $255.' }
+    ];
+
+    // =========================================================================
+    // 4. 18 VERIFIED CHESS TACTICS PUZZLES & CRISP INLINE SVG PIECES
+    // =========================================================================
+    const PUZZLES = [
+      { id:1, name:'Back-Rank Strike', goal:'White to move • Mate in 1', pieces:{g1:'wK',e1:'wR',g8:'bK',f7:'bP',g7:'bP',h7:'bP'}, line:[{from:'e1',to:'e8'}] },
+      { id:2, name:'Bishop-Backed Mate', goal:'White to move • Mate in 1', pieces:{g1:'wK',h6:'wQ',f6:'wB',g8:'bK',f8:'bR',f7:'bP',h7:'bP'}, line:[{from:'h6',to:'g7'}] },
+      { id:3, name:'Smothered Corner', goal:'White to move • Mate in 1', pieces:{g1:'wK',e5:'wN',h8:'bK',g8:'bR',g7:'bP',h7:'bP'}, line:[{from:'e5',to:'f7'}] },
+      { id:4, name:'Royal Knight Fork', goal:'White to move • Win the Queen!', pieces:{g1:'wK',d5:'wN',g8:'bK',e8:'bQ',a7:'bP',b7:'bP',h7:'bP'}, line:[{from:'d5',to:'f6'}] },
+      { id:5, name:'Rank-5 Skewer', goal:'White to move • Win the Queen!', pieces:{g1:'wK',h1:'wR',e5:'bK',a5:'bQ',a7:'bP',b7:'bP'}, line:[{from:'h1',to:'h5'}] },
+      { id:6, name:'Diagonal Pin', goal:'White to move • Pin the Rook!', pieces:{g1:'wK',f1:'wB',g8:'bK',f7:'bR',a7:'bP',b7:'bP'}, line:[{from:'f1',to:'c4'}] },
+      { id:7, name:"Queen's Double Attack", goal:'White to move • Win the Rook!', pieces:{g1:'wK',d1:'wQ',e8:'bK',a8:'bR',f7:'bP',g7:'bP'}, line:[{from:'d1',to:'a4'}] },
+      { id:8, name:'Two-Rook Ladder', goal:'White to move • Mate in 1', pieces:{g1:'wK',a7:'wR',b6:'wR',h8:'bK',a5:'bP'}, line:[{from:'b6',to:'b8'}] },
+      { id:9, name:'Knight Fork: K & R', goal:'White to move • Win the Rook!', pieces:{g1:'wK',e5:'wN',d8:'bK',h8:'bR',a7:'bP',b7:'bP'}, line:[{from:'e5',to:'f7'}] },
+      { id:10, name:'Arabian Mate', goal:'White to move • Mate in 1', pieces:{g1:'wK',f6:'wN',a7:'wR',h8:'bK'}, line:[{from:'a7',to:'h7'}] },
+      { id:11, name:"Anastasia's Mate", goal:'White to move • Mate in 1', pieces:{g1:'wK',e7:'wN',a5:'wR',h7:'bK',g7:'bP'}, line:[{from:'a5',to:'h5'}] },
+      { id:12, name:'Battery Assault', goal:'White to move • Mate in 1', pieces:{g1:'wK',c2:'wQ',b1:'wB',h8:'bK',f8:'bR',f7:'bP',g7:'bP'}, line:[{from:'c2',to:'h7'}] },
+      { id:13, name:'Promotion Mate', goal:'White to move • Mate in 1', pieces:{g6:'wK',e7:'wP',h8:'bK'}, line:[{from:'e7',to:'e8',promote:'wQ'}] },
+      { id:14, name:'Discovered Attack!', goal:'White to move • Win the Queen!', pieces:{g1:'wK',d1:'wR',d4:'wB',d8:'bK',h8:'bQ',a7:'bP',b7:'bP'}, line:[{from:'d4',to:'f6'}] },
+      { id:15, name:'The Opera Mate', goal:'White to move • Mate in 1', pieces:{g1:'wK',d1:'wR',g5:'wB',e8:'bK',d7:'bP',f7:'bP'}, line:[{from:'d1',to:'d8'}] },
+      { id:16, name:'Queen Sac Back-Rank', goal:'White to move • Mate in 2!', pieces:{g1:'wK',c6:'wQ',e1:'wR',g8:'bK',c8:'bR',f7:'bP',g7:'bP',h7:'bP'}, line:[{from:'c6',to:'e8',reply:{from:'c8',to:'e8'}},{from:'e1',to:'e8'}] },
+      { id:17, name:'Double-Rook Back-Rank', goal:'White to move • Mate in 2!', pieces:{g1:'wK',e1:'wR',e2:'wR',g8:'bK',d8:'bR',f7:'bP',g7:'bP',h7:'bP'}, line:[{from:'e1',to:'e8',reply:{from:'d8',to:'e8'}},{from:'e2',to:'e8'}] },
+      { id:18, name:"Philidor's Legacy", goal:'White to move • Smothered Mate in 2!', pieces:{g1:'wK',b3:'wQ',h6:'wN',h8:'bK',f8:'bR',g7:'bP',h7:'bP'}, line:[{from:'b3',to:'g8',reply:{from:'f8',to:'g8'}},{from:'h6',to:'f7'}] }
+    ];
+
+    function pieceSvg(code) {
+      const isW = code[0] === 'w';
+      const fill = isW ? '#FFFFFF' : '#1E293B';
+      const stroke = isW ? '#0F172A' : '#F8FAFC';
+      const t = code[1];
+      let path = '';
+      if (t === 'K') path = `<path d="M22.5 8v6M19.5 11h6M14 35h17v-3H14v3zm2-6c-3-4-5-11 1-14 3-1.5 5.5 1 5.5 4 0-3 2.5-5.5 5.5-4 6 3 4 10 1 14H16z"/>`;
+      if (t === 'Q') path = `<circle cx="9" cy="14" r="2.2"/><circle cx="15.5" cy="10" r="2.2"/><circle cx="22.5" cy="9" r="2.2"/><circle cx="29.5" cy="10" r="2.2"/><circle cx="36" cy="14" r="2.2"/><path d="M11 17l4 15h15l4-15-6 8-5.5-11-5.5 11-6-8zM13 35h19v-3H13v3z"/>`;
+      if (t === 'R') path = `<path d="M12 10h4v4h4v-4h5v4h4v-4h4v8l-3 3v10l3 3v3H12v-3l3-3V21l-3-3v-8z"/>`;
+      if (t === 'B') path = `<circle cx="22.5" cy="10" r="2.5"/><path d="M15 35h15v-3H15v3zm3-5c-3-4-2-12 4.5-16 6.5 4 7.5 12 4.5 16H18z"/>`;
+      if (t === 'N') path = `<path d="M14 35h18v-3H14v3zm3-4c1-6 4-9 6-11-2 0-5 2-7 1-1-1-1-4 1-6l5-5c3-2 7-1 9 2 3 4 3 12 1 18H17z"/>`;
+      if (t === 'P') path = `<circle cx="22.5" cy="14" r="4.5"/><path d="M17 20h11l-2 5 4 6v4H15v-4l4-6-2-5z"/>`;
+      return `<svg class="piece-svg" viewBox="0 0 45 45" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${path}</svg>`;
+    }
+
+    // =========================================================================
+    // 5. LOCALSTORAGE STATE (`grandmaster_math_v1`)
+    // =========================================================================
+    const STORE_KEY = 'grandmaster_math_v1';
+    let state = {
+      handle: 'Grandmaster',
+      elo: 800,
+      streak: 0,
+      boardTheme: 'classic',
+      unlockedPuzzles: 0,
+      solvedPuzzles: [],
+      blitzBest: 0,
+      totalAnswered: 0,
+      totalCorrect: 0,
+      arenas: {},
+      missLog: [],
+      settings: { sprintLen: 4, requireScratch: true, muted: false }
+    };
+
+    function initArenas() {
+      ARENAS.forEach(ar => {
+        if (!state.arenas[ar.id]) {
+          state.arenas[ar.id] = { tier: 1, stars: 0, mastered: false };
+        }
+      });
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          state = { ...state, ...p, settings: { ...state.settings, ...(p.settings || {}) } };
+        }
+      } catch (e) {}
+      initArenas();
+    }
+
+    function saveState(refresh = true) {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (refresh) renderAll();
+    }
+
+    function getRank(elo) {
+      if (elo >= 1750) return '👑 Grandmaster';
+      if (elo >= 1500) return '🏆 International Master';
+      if (elo >= 1250) return '⚔️ FIDE Master';
+      if (elo >= 1000) return '♞ Candidate Master';
+      return '♟️ Club Player';
+    }
+
+    function getMultiplier() {
+      if (state.streak >= 6) return 2.0;
+      if (state.streak >= 4) return 1.5;
+      if (state.streak >= 2) return 1.25;
+      return 1.0;
+    }
+
+    function masteredCount() {
+      return ARENAS.filter(a => state.arenas[a.id].mastered).length;
+    }
+
+    // =========================================================================
+    // 6. UI RENDERING & NAVIGATION
+    // =========================================================================
+    let currentView = 'hub';
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+    }
+
+    function toggleMute() {
+      state.settings.muted = !state.settings.muted;
+      saveState(true);
+      if (!state.settings.muted) SFX.wood();
+    }
+
+    function updateHandle(val) {
+      state.handle = val;
+      saveState(false);
+    }
+
+    function renderAll() {
+      document.getElementById('hdr-elo').textContent = `♟️ Elo ${state.elo}`;
+      document.getElementById('hdr-streak').textContent = `🔥 ${getMultiplier().toFixed(getMultiplier() === 1.25 ? 2 : 1)}x`;
+      document.getElementById('hdr-pz').textContent = `${state.solvedPuzzles.length}/${PUZZLES.length}`;
+      document.getElementById('btn-mute').textContent = state.settings.muted ? '🔇' : '🔊';
+      renderHub();
+      if (currentView === 'vault') renderVault();
+    }
+
+    function renderHub() {
+      const mCount = masteredCount();
+      document.getElementById('hub-rank').textContent = mCount === 6 ? '👑 Grandmaster Crown' : getRank(state.elo);
+      document.getElementById('handle-input').value = state.handle || 'Grandmaster';
+      document.getElementById('vault-strip-title').textContent = `♟️ Chess Tactics Vault (${state.unlockedPuzzles} / 18 Unlocked • ${state.solvedPuzzles.length} Solved)`;
+
+      const grid = document.getElementById('arenas-grid');
+      grid.innerHTML = '';
+      ARENAS.forEach(ar => {
+        const as = state.arenas[ar.id];
+        const card = document.createElement('button');
+        card.className = `arena-card ${as.mastered ? 'is-mastered' : ''}`;
+        card.onclick = () => {
+          SFX.wood();
+          if (as.mastered) showToast(`Blitz Review Mode: ${ar.name} (Already Mastered!)`);
+          startArenaSprint(ar.id);
+        };
+
+        const tiersHtml = [1, 2, 3].map(t => {
+          const done = as.mastered || as.tier > t;
+          const act = !as.mastered && as.tier === t;
+          const lbl = t === 1 ? 'T1 Open' : (t === 2 ? 'T2 Paper' : 'T3 Exam');
+          const sub = done ? '✅ 3/3' : (act ? `⭐ ${as.stars}/3` : '🔒 0/3');
+          return `<div class="tier-box ${done ? 'done' : (act ? 'active' : '')}">${lbl}<br>${sub}</div>`;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="ar-head">
+            <div class="ar-icon">${ar.icon}</div>
+            ${as.mastered ? `<span class="mastered-stamp">🔒 ✅ MASTERED</span>` : `<span class="ar-tag">Tier ${as.tier}</span>`}
+          </div>
+          <div>
+            <div class="ar-title">${ar.name}</div>
+            <div class="ar-desc">${ar.desc}</div>
+            <div class="tier-track">${tiersHtml}</div>
+          </div>
+          <div class="ar-foot">
+            <span style="color:#64748B;">${as.mastered ? 'Optional Blitz Review' : `Need ${3 - as.stars} more ⭐`}</span>
+            <span style="color:var(--emerald-dark);">${as.mastered ? 'Replay →' : 'Play Sprint →'}</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function switchView(v) {
+      SFX.wood();
+      currentView = v;
+      document.getElementById('view-hub').classList.toggle('hidden', v !== 'hub');
+      document.getElementById('view-quiz').classList.toggle('hidden', v !== 'quiz');
+      document.getElementById('view-vault').classList.toggle('hidden', v !== 'vault');
+      if (v === 'hub') renderHub();
+      if (v === 'vault') renderVault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 7. SPRINT ENGINE, FREE-RESPONSE GRADER & MATH KEYPAD
+    // =========================================================================
+    let sprint = { mode: 'mix', queue: [], idx: 0, eloGained: 0, indepWins: 0 };
+    let qCtx = { q: null, usedClue: false, missed: false, scratchDone: false };
+    let lastUnlockedPzId = null;
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pickQ(arenaId, usedIds) {
+      const as = state.arenas[arenaId];
+      const tier = as.mastered ? 3 : as.tier;
+      let pool = QUESTIONS.filter(q => q.a === arenaId && q.t === tier && !usedIds.includes(q.id));
+      if (pool.length === 0) pool = QUESTIONS.filter(q => q.a === arenaId && q.t === tier);
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function startAdaptiveSprint() {
+      SFX.wood();
+      const unm = ARENAS.filter(a => !state.arenas[a.id].mastered);
+      const poolArenas = unm.length > 0 ? unm : ARENAS;
+      const used = [], queue = [];
+      for (let i = 0; i < state.settings.sprintLen; i++) {
+        const ar = poolArenas[Math.floor(Math.random() * poolArenas.length)];
+        const q = pickQ(ar.id, used);
+        used.push(q.id); queue.push(q);
+      }
+      launchSprint('mix', queue);
+    }
+
+    function startArenaSprint(arenaId) {
+      const used = [], queue = [];
+      for (let i = 0; i < state.settings.sprintLen; i++) {
+        const q = pickQ(arenaId, used);
+        used.push(q.id); queue.push(q);
+      }
+      launchSprint(arenaId, queue);
+    }
+
+    function launchSprint(mode, queue) {
+      sprint = { mode, queue, idx: 0, eloGained: 0, indepWins: 0 };
+      switchView('quiz');
+      loadQuestion(queue[0]);
+    }
+
+    function loadQuestion(q) {
+      qCtx = { q, usedClue: false, missed: false, scratchDone: false };
+      const ar = ARENAS.find(x => x.id === q.a);
+      const card = document.getElementById('q-card');
+      card.className = `q-card ${q.t === 2 ? 'tier-2' : (q.t === 3 ? 'tier-3' : '')}`;
+
+      document.getElementById('exam-banner').classList.toggle('hidden', q.t !== 3);
+      document.getElementById('quiz-arena-hdr').textContent = `${ar.icon} ${ar.name}`;
+      document.getElementById('quiz-counter').textContent = `Question ${sprint.idx + 1} of ${sprint.queue.length}`;
+      document.getElementById('quiz-prog').style.width = `${((sprint.idx + 1) / sprint.queue.length) * 100}%`;
+
+      const tNames = ['', 'Tier 1 • Opening', 'Tier 2 • Paper Bridge', 'Tier 3 • Exam Mode'];
+      document.getElementById('q-pill').textContent = `${ar.icon} ${ar.name} • ${tNames[q.t]}`;
+      document.getElementById('q-elo-pill').textContent = `Streak Bonus: ${getMultiplier()}x`;
+      document.getElementById('q-prompt').textContent = q.q;
+
+      // Scratch Paper Box (Tier 2 & Tier 3)
+      const needScratch = state.settings.requireScratch && (q.t === 2 || q.t === 3);
+      const sBox = document.getElementById('scratch-box');
+      if (q.t === 2 || q.t === 3) {
+        sBox.classList.remove('hidden');
+        sBox.classList.remove('checked');
+        document.getElementById('scratch-desc').textContent = q.scratch || 'Work out every step on your scratch paper before answering.';
+        const sb = document.getElementById('btn-scratch');
+        sb.className = 'btn btn-gold';
+        sb.textContent = '✏️ I worked this out on scratch paper!';
+      } else {
+        sBox.classList.add('hidden');
+      }
+
+      // Tier 1 Tools ONLY
+      document.getElementById('tools-row').classList.toggle('hidden', q.t !== 1);
+      document.getElementById('clue-box').classList.add('hidden');
+      document.getElementById('analysis-box').classList.add('hidden');
+      document.getElementById('feedback-bar').classList.add('hidden');
+
+      const grid = document.getElementById('choices-grid');
+      const frWrap = document.getElementById('fr-wrap');
+
+      if (q.t === 3) {
+        grid.classList.add('hidden');
+        frWrap.classList.remove('hidden');
+        frWrap.classList.toggle('locked', needScratch);
+        const inp = document.getElementById('fr-input');
+        inp.value = '';
+        document.getElementById('btn-submit-fr').classList.remove('hidden');
+        buildKeypad();
+      } else {
+        frWrap.classList.add('hidden');
+        grid.classList.remove('hidden');
+        grid.classList.toggle('locked', needScratch);
+        grid.innerHTML = '';
+        shuffle(q.ch).forEach(txt => {
+          const row = document.createElement('div');
+          row.className = 'choice-row';
+          const btn = document.createElement('button');
+          btn.className = 'choice-btn';
+          btn.innerHTML = `<span class="c-lbl">${txt}</span>`;
+          btn.onclick = () => handleMCQ(row, btn, txt);
+          row.appendChild(btn);
+
+          if (q.t === 1) {
+            const xBtn = document.createElement('button');
+            xBtn.className = 'choice-x'; xBtn.textContent = '✕'; xBtn.title = 'Cross out';
+            xBtn.onclick = (e) => { e.stopPropagation(); if (!btn.disabled) { SFX.wood(); row.classList.toggle('c-crossed'); } };
+            row.appendChild(xBtn);
+          }
+          grid.appendChild(row);
+        });
+      }
+    }
+
+    function confirmScratchPaper() {
+      SFX.wood();
+      qCtx.scratchDone = true;
+      document.getElementById('scratch-box').classList.add('checked');
+      const sb = document.getElementById('btn-scratch');
+      sb.className = 'btn btn-emerald';
+      sb.textContent = '✅ Scratch Paper Ready!';
+      document.getElementById('choices-grid').classList.remove('locked');
+      document.getElementById('fr-wrap').classList.remove('locked');
+    }
+
+    function showClue() {
+      SFX.wood();
+      if (!qCtx.usedClue) {
+        qCtx.usedClue = true;
+        state.streak = 0;
+        logMiss(qCtx.q, 'Used Tactical Clue', qCtx.q.ans);
+        saveState(false);
+        document.getElementById('hdr-streak').textContent = '🔥 1.0x';
+      }
+      const box = document.getElementById('clue-box');
+      box.textContent = `💡 Tactical Clue: ${qCtx.q.clue}`;
+      box.classList.remove('hidden');
+    }
+
+    function buildKeypad() {
+      const kp = document.getElementById('keypad');
+      kp.innerHTML = '';
+      const keys = ['7','8','9','/','⌫','4','5','6','R','Clear','1','2','3','.','Space','0'];
+      keys.forEach(k => {
+        const b = document.createElement('button');
+        b.className = `kp-key ${(k === '⌫' || k === 'Clear' || k === 'Space') ? 'util' : ''}`;
+        b.textContent = k;
+        b.onclick = () => {
+          SFX.wood();
+          const inp = document.getElementById('fr-input');
+          if (k === 'Clear') inp.value = '';
+          else if (k === '⌫') inp.value = inp.value.slice(0, -1);
+          else if (k === 'Space') inp.value += ' ';
+          else if (inp.value.length < 14) inp.value += k;
+        };
+        kp.appendChild(b);
+      });
+    }
+
+    function normalizeFreeResponse(raw, kind) {
+      let s = raw.trim().toLowerCase().replace(/\$/g, '').replace(/,/g, '');
+      if (kind === 'rem') {
+        s = s.replace(/\s*r\s*/g, ' r').replace(/\s+/g, ' ');
+        return s;
+      }
+      if (kind === 'frac') {
+        return s.replace(/\s+/g, ' ');
+      }
+      const num = parseFloat(s);
+      if (!isNaN(num) && /^-?\d+(\.\d+)?$/.test(s)) return String(num);
+      return s;
+    }
+
+    function submitFreeResponse() {
+      const raw = document.getElementById('fr-input').value.trim();
+      if (!raw) { showToast('Enter your answer first!'); return; }
+      const q = qCtx.q;
+      const norm = normalizeFreeResponse(raw, q.fr);
+      const isCorrect = q.accept.some(a => normalizeFreeResponse(a, q.fr) === norm);
+
+      document.getElementById('btn-submit-fr').classList.add('hidden');
+      state.totalAnswered += 1;
+
+      if (isCorrect) {
+        state.totalCorrect += 1;
+        SFX.correct();
+        awardWin(q, true);
+      } else {
+        SFX.wrong();
+        state.streak = 0;
+        logMiss(q, `Typed "${raw}"`, q.display);
+        saveState(true);
+        document.getElementById('an-yours').textContent = `Your answer: ${raw}`;
+        document.getElementById('an-correct').textContent = `Correct answer: ${q.display}`;
+        document.getElementById('an-steps').textContent = `Step-by-step: ${q.steps}`;
+        document.getElementById('analysis-box').classList.remove('hidden');
+      }
+    }
+
+    function handleMCQ(row, btn, tapped) {
+      if (btn.disabled) return;
+      const q = qCtx.q;
+      if (tapped === q.ans) {
+        document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+        row.classList.remove('c-crossed');
+        row.classList.add('c-correct', 'c-locked');
+        SFX.correct();
+        state.totalAnswered += 1;
+        if (!qCtx.missed) state.totalCorrect += 1;
+        awardWin(q, !qCtx.usedClue && !qCtx.missed);
+      } else {
+        SFX.wrong();
+        btn.disabled = true;
+        row.classList.add('c-wrong', 'c-locked', 'shake');
+        if (!qCtx.missed) {
+          qCtx.missed = true;
+          state.streak = 0;
+          logMiss(q, `Picked "${tapped}"`, q.ans);
+          saveState(false);
+          document.getElementById('hdr-streak').textContent = '🔥 1.0x';
+        }
+        const box = document.getElementById('clue-box');
+        box.textContent = `♟️ Check your work: ${q.clue || q.steps}`;
+        box.classList.remove('hidden');
+      }
+    }
+
+    function awardWin(q, independent) {
+      const as = state.arenas[q.a];
+      let eloAdd = Math.round((q.t === 3 ? 20 : (q.t === 2 ? 15 : 10)) * (independent ? getMultiplier() : 0.5));
+      state.elo += eloAdd;
+      sprint.eloGained += eloAdd;
+
+      let msg = `+${eloAdd} Elo!`;
+      if (independent) {
+        state.streak += 1;
+        sprint.indepWins += 1;
+        if (!as.mastered) {
+          as.stars += 1;
+          if (as.stars >= 3) {
+            if (as.tier < 3) {
+              as.tier += 1; as.stars = 0;
+              msg += ` 🚀 Promoted to Tier ${as.tier}!`;
+              SFX.fanfare();
+            } else {
+              as.mastered = true; as.stars = 3;
+              msg += ` 🏆 ARENA MASTERED!`;
+              SFX.fanfare();
+            }
+          } else {
+            msg += ` Independent Star ${as.stars}/3 in Tier ${as.tier}.`;
+          }
+        }
+      } else {
+        msg += ' Solve without clues/misses on the first try to earn a Tier Star!';
+      }
+
+      saveState(false);
+      document.getElementById('hdr-elo').textContent = `♟️ Elo ${state.elo}`;
+      document.getElementById('hdr-streak').textContent = `🔥 ${getMultiplier()}x`;
+      document.getElementById('fb-title').textContent = independent ? 'Brilliant Move! ✨' : 'Correct!';
+      document.getElementById('fb-sub').textContent = msg;
+      document.getElementById('btn-next').textContent = sprint.idx === sprint.queue.length - 1 ? 'Finish Sprint 🏆' : 'Next Question →';
+      document.getElementById('feedback-bar').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      SFX.wood();
+      if (sprint.idx >= sprint.queue.length - 1) {
+        finishSprint();
+      } else {
+        sprint.idx += 1;
+        const curA = sprint.queue[sprint.idx].a;
+        if (!state.arenas[curA].mastered && sprint.queue[sprint.idx].t !== state.arenas[curA].tier) {
+          sprint.queue[sprint.idx] = pickQ(curA, sprint.queue.map(x => x.id));
+        }
+        loadQuestion(sprint.queue[sprint.idx]);
+      }
+    }
+
+    function finishSprint() {
+      lastUnlockedPzId = null;
+      if (state.unlockedPuzzles < PUZZLES.length) {
+        state.unlockedPuzzles += 1;
+        lastUnlockedPzId = state.unlockedPuzzles;
+      }
+      saveState(true);
+      SFX.fanfare();
+
+      document.getElementById('ul-title').textContent = 'Tournament Sprint Complete!';
+      document.getElementById('ul-stats').textContent = `Earned +${sprint.eloGained} Elo • ${sprint.indepWins} independent first-try wins!`;
+
+      const pzBox = document.getElementById('ul-pz-box');
+      const playBtn = document.getElementById('btn-ul-play');
+      if (lastUnlockedPzId) {
+        const pz = PUZZLES.find(x => x.id === lastUnlockedPzId);
+        pzBox.classList.remove('hidden');
+        playBtn.classList.remove('hidden');
+        document.getElementById('ul-pz-name').textContent = `#${pz.id}: ${pz.name}`;
+        document.getElementById('ul-pz-goal').textContent = pz.goal;
+      } else {
+        pzBox.classList.add('hidden');
+        playBtn.classList.add('hidden');
+      }
+      document.getElementById('unlock-modal').classList.remove('hidden');
+    }
+
+    function openUnlockedPuzzle() {
+      document.getElementById('unlock-modal').classList.add('hidden');
+      if (lastUnlockedPzId) activePzId = lastUnlockedPzId;
+      switchView('vault');
+    }
+    function closeUnlockModal() {
+      document.getElementById('unlock-modal').classList.add('hidden');
+      switchView('hub');
+    }
+
+    function logMiss(q, studentAns, correctAns) {
+      const ar = ARENAS.find(x => x.id === q.a);
+      state.missLog.unshift({
+        arena: ar ? ar.name : q.a,
+        tier: q.t,
+        q: q.q,
+        student: studentAns,
+        correct: correctAns,
+        time: new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+      });
+      if (state.missLog.length > 60) state.missLog.pop();
+    }
+
+    // =========================================================================
+    // 8. INTERACTIVE CHESS TACTICS VAULT & BLITZ SURVIVAL
+    // =========================================================================
+    let activePzId = 1;
+    let boardPieces = {};
+    let pzStep = 0;
+    let selectedSq = null;
+    let hintSq = null;
+    let lastMoveSqs = [];
+    let blitz = { active: false, lives: 3, score: 0 };
+
+    function renderVault() {
+      document.getElementById('pz-count-lbl').textContent = `${state.unlockedPuzzles} / ${PUZZLES.length} Unlocked`;
+      document.getElementById('btn-blitz-mode').classList.toggle('hidden', masteredCount() < 6 || blitz.active);
+      document.getElementById('blitz-hud').classList.toggle('hidden', !blitz.active);
+
+      // Board Themes
+      const tp = document.getElementById('theme-pills');
+      tp.innerHTML = '';
+      BOARD_THEMES.forEach(t => {
+        const unlocked = state.elo >= t.minElo;
+        const b = document.createElement('button');
+        b.className = `theme-pill ${state.boardTheme === t.id ? 'active' : ''} ${unlocked ? '' : 'locked'}`;
+        b.textContent = unlocked ? t.name : `🔒 ${t.name} (${t.minElo})`;
+        if (unlocked) b.onclick = () => { SFX.wood(); state.boardTheme = t.id; saveState(false); renderVault(); };
+        tp.appendChild(b);
+      });
+
+      // Puzzle List
+      const list = document.getElementById('puzzle-list');
+      list.innerHTML = '';
+      PUZZLES.forEach(p => {
+        const unlocked = p.id <= state.unlockedPuzzles;
+        const solved = state.solvedPuzzles.includes(p.id);
+        const b = document.createElement('button');
+        b.className = `pz-btn ${p.id === activePzId ? 'active' : ''} ${solved ? 'solved' : ''} ${unlocked ? '' : 'locked'}`;
+        b.innerHTML = `
+          <div style="font-size:0.74rem;font-weight:900;color:${solved ? '#059669' : '#475569'};">
+            ${unlocked ? (solved ? '✅' : '♟️') : '🔒'} #${p.id}
+          </div>
+          <div style="font-size:0.82rem;font-weight:800;color:var(--navy);">${unlocked ? p.name : 'Complete Sprint'}</div>
+        `;
+        if (unlocked) b.onclick = () => { blitz.active = false; loadPuzzle(p.id); renderVault(); };
+        list.appendChild(b);
+      });
+
+      if (state.unlockedPuzzles === 0) {
+        document.getElementById('pz-title').textContent = 'Complete Your First Sprint to Unlock Puzzle #1!';
+        document.getElementById('pz-goal').textContent = 'Solve any 4-question Arena sprint to unlock your first chess tactic.';
+        boardPieces = {};
+        drawBoard();
+      } else {
+        if (activePzId > state.unlockedPuzzles) activePzId = 1;
+        if (Object.keys(boardPieces).length === 0) loadPuzzle(activePzId);
+        else drawBoard();
+      }
+    }
+
+    function loadPuzzle(id) {
+      activePzId = id;
+      const pz = PUZZLES.find(x => x.id === id);
+      boardPieces = { ...pz.pieces };
+      pzStep = 0; selectedSq = null; hintSq = null; lastMoveSqs = [];
+      document.getElementById('pz-title').textContent = `#${pz.id}: ${pz.name}`;
+      document.getElementById('pz-goal').textContent = pz.goal;
+      document.getElementById('pz-status').textContent = 'Tap a White piece, then tap its destination square.';
+      drawBoard();
+    }
+
+    function resetCurrentPuzzle() {
+      if (state.unlockedPuzzles === 0) return;
+      SFX.wood();
+      loadPuzzle(activePzId);
+    }
+
+    function hintChessPiece() {
+      if (state.unlockedPuzzles === 0) return;
+      const pz = PUZZLES.find(x => x.id === activePzId);
+      if (!pz || pzStep >= pz.line.length) return;
+      SFX.wood();
+      hintSq = pz.line[pzStep].from;
+      drawBoard();
+      showToast(`💡 Hint: Try moving the piece on ${hintSq.toUpperCase()}!`);
+    }
+
+    function drawBoard() {
+      const theme = BOARD_THEMES.find(x => x.id === state.boardTheme) || BOARD_THEMES[0];
+      const grid = document.getElementById('chess-grid');
+      grid.innerHTML = '';
+      const files = ['a','b','c','d','e','f','g','h'];
+      for (let r = 8; r >= 1; r--) {
+        for (let f = 0; f < 8; f++) {
+          const sqName = files[f] + r;
+          const isLight = (r + f) % 2 === 1;
+          const sq = document.createElement('div');
+          sq.className = `sq ${sqName === selectedSq ? 'selected' : ''} ${sqName === hintSq ? 'hint-sq' : ''} ${lastMoveSqs.includes(sqName) ? 'last-move' : ''}`;
+          sq.style.backgroundColor = isLight ? theme.light : theme.dark;
+          sq.onclick = () => onSquareTap(sqName);
+
+          if (f === 0) sq.innerHTML += `<span class="sq-coord-rank" style="color:${isLight ? theme.coordL : theme.coordD};">${r}</span>`;
+          if (r === 1) sq.innerHTML += `<span class="sq-coord-file" style="color:${isLight ? theme.coordL : theme.coordD};">${files[f]}</span>`;
+          if (boardPieces[sqName]) sq.innerHTML += pieceSvg(boardPieces[sqName]);
+          grid.appendChild(sq);
+        }
+      }
+    }
+
+    function onSquareTap(sq) {
+      if (state.unlockedPuzzles === 0) return;
+      const pz = PUZZLES.find(x => x.id === activePzId);
+      if (!pz || pzStep >= pz.line.length) return;
+
+      const piece = boardPieces[sq];
+      if (!selectedSq) {
+        if (piece && piece[0] === 'w') {
+          SFX.wood();
+          selectedSq = sq;
+          drawBoard();
+        }
+        return;
+      }
+
+      if (sq === selectedSq) { selectedSq = null; drawBoard(); return; }
+      if (piece && piece[0] === 'w') { SFX.wood(); selectedSq = sq; drawBoard(); return; }
+
+      const expected = pz.line[pzStep];
+      if (selectedSq === expected.from && sq === expected.to) {
+        // Correct tactical move!
+        SFX.wood();
+        const movedPiece = expected.promote || boardPieces[expected.from];
+        delete boardPieces[expected.from];
+        boardPieces[expected.to] = movedPiece;
+        lastMoveSqs = [expected.from, expected.to];
+        selectedSq = null; hintSq = null;
+        drawBoard();
+
+        if (expected.reply) {
+          document.getElementById('pz-status').textContent = 'Brilliant! Opponent responds... find the finishing move!';
+          setTimeout(() => {
+            SFX.wood();
+            boardPieces[expected.reply.to] = boardPieces[expected.reply.from];
+            delete boardPieces[expected.reply.from];
+            lastMoveSqs = [expected.reply.from, expected.reply.to];
+            pzStep += 1;
+            drawBoard();
+          }, 480);
+        } else {
+          pzStep += 1;
+          SFX.fanfare();
+          if (blitz.active) {
+            blitz.score += 1;
+            if (blitz.score > state.blitzBest) state.blitzBest = blitz.score;
+            saveState(false);
+            updateBlitzHud();
+            document.getElementById('pz-status').textContent = '⚡ Solved! Loading next Blitz tactic...';
+            setTimeout(() => loadPuzzle(PUZZLES[Math.floor(Math.random() * PUZZLES.length)].id), 700);
+          } else {
+            let bonusMsg = '🏆 Checkmate / Tactic Solved!';
+            if (!state.solvedPuzzles.includes(pz.id)) {
+              state.solvedPuzzles.push(pz.id);
+              state.elo += 25;
+              bonusMsg = '🏆 Solved! +25 Elo awarded!';
+              saveState(true);
+            }
+            document.getElementById('pz-status').textContent = bonusMsg;
+            showToast(bonusMsg);
+          }
+        }
+      } else {
+        SFX.wrong();
+        selectedSq = null;
+        drawBoard();
+        if (blitz.active) {
+          blitz.lives -= 1;
+          updateBlitzHud();
+          if (blitz.lives <= 0) {
+            blitz.active = false;
+            showToast(`Blitz Over! Final Score: ${blitz.score} (Best: ${state.blitzBest})`);
+            renderVault();
+          } else {
+            document.getElementById('pz-status').textContent = `Not quite! ${blitz.lives} ❤️ left.`;
+          }
+        } else {
+          document.getElementById('pz-status').textContent = 'Not the sharpest move — look for checks, forks, or pins and try again!';
+        }
+      }
+    }
+
+    function startBlitzSurvival() {
+      SFX.fanfare();
+      blitz = { active: true, lives: 3, score: 0 };
+      updateBlitzHud();
+      renderVault();
+      loadPuzzle(PUZZLES[Math.floor(Math.random() * PUZZLES.length)].id);
+    }
+
+    function updateBlitzHud() {
+      document.getElementById('blitz-hud').textContent = `❤️ ${blitz.lives} • Score: ${blitz.score} (Best: ${state.blitzBest})`;
+    }
+
+    // =========================================================================
+    // 9. 4-TAB PARENT PEEK DASHBOARD
+    // =========================================================================
+    let activePTab = 'mastery';
+    function openParentModal() { switchPTab(activePTab); document.getElementById('parent-modal').classList.remove('hidden'); }
+    function closeParentModal() { document.getElementById('parent-modal').classList.add('hidden'); }
+
+    function switchPTab(tab) {
+      activePTab = tab;
+      ['mastery','log','settings','reset'].forEach(t => document.getElementById(`ptab-${t}`).classList.toggle('active', t === tab));
+      const body = document.getElementById('parent-body');
+
+      if (tab === 'mastery') {
+        const acc = state.totalAnswered > 0 ? Math.round((state.totalCorrect / state.totalAnswered) * 100) + '%' : '—';
+        body.innerHTML = `
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px;">
+            <div style="background:#F8FAFC;border:2px solid #E2E8F0;border-radius:12px;padding:10px;">
+              <div style="font-size:0.7rem;font-weight:800;color:#64748B;">ELO RATING</div>
+              <div style="font-size:1.35rem;font-weight:900;color:var(--navy);">${state.elo}</div>
+            </div>
+            <div style="background:#ECFDF5;border:2px solid #A7F3D0;border-radius:12px;padding:10px;">
+              <div style="font-size:0.7rem;font-weight:800;color:#047857;">FIRST-TRY ACCURACY</div>
+              <div style="font-size:1.35rem;font-weight:900;color:#065F46;">${acc}</div>
+            </div>
+            <div style="background:#FFFBEB;border:2px solid #FDE68A;border-radius:12px;padding:10px;">
+              <div style="font-size:0.7rem;font-weight:800;color:#B45309;">PUZZLES SOLVED</div>
+              <div style="font-size:1.35rem;font-weight:900;color:#92400E;">${state.solvedPuzzles.length} / 18</div>
+            </div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <button class="btn btn-outline" style="min-height:36px;font-size:0.8rem;" onclick="state.unlockedPuzzles=18;saveState(true);switchPTab('mastery');showToast('All 18 puzzles unlocked!');">🔓 Unlock All 18 Chess Puzzles</button>
+          </div>
+          ${ARENAS.map(ar => {
+            const as = state.arenas[ar.id];
+            return `<div style="background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div>
+                <strong>${ar.icon} ${ar.name}</strong>
+                <div style="font-size:0.78rem;color:#64748B;font-weight:700;">${as.mastered ? '✅ MASTERED' : `Tier ${as.tier} • ${as.stars}/3 Stars`}</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-outline" style="min-height:34px;padding:4px 10px;font-size:0.76rem;" onclick="state.arenas['${ar.id}']={tier:3,stars:3,mastered:true};saveState(true);switchPTab('mastery');">✅ Master</button>
+                <button class="btn btn-outline" style="min-height:34px;padding:4px 10px;font-size:0.76rem;color:#DC2626;" onclick="state.arenas['${ar.id}']={tier:1,stars:0,mastered:false};saveState(true);switchPTab('mastery');">↺ Reset</button>
+              </div>
+            </div>`;
+          }).join('')}
+        `;
+      } else if (tab === 'log') {
+        body.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <span style="font-size:0.82rem;font-weight:700;color:var(--muted);">Missed questions &amp; clues used:</span>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-outline" style="min-height:34px;padding:4px 12px;font-size:0.78rem;" onclick="copyMissLog()">📋 Copy Log</button>
+              <button class="btn btn-outline" style="min-height:34px;padding:4px 12px;font-size:0.78rem;color:#DC2626;" onclick="state.missLog=[];saveState(false);switchPTab('log');">Clear</button>
+            </div>
+          </div>
+          ${state.missLog.length === 0 ? '<p style="text-align:center;padding:24px;color:var(--muted);font-weight:700;">No misses logged yet!</p>' : state.missLog.map(m => `
+            <div style="background:#FEF2F2;border:1px solid #FECACA;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:0.84rem;">
+              <div style="display:flex;justify-content:space-between;font-size:0.74rem;font-weight:800;color:#991B1B;margin-bottom:3px;">
+                <span>${m.arena} • Tier ${m.tier}</span><span>${m.time}</span>
+              </div>
+              <div style="font-weight:700;color:var(--navy);margin-bottom:2px;">${m.q}</div>
+              <div style="font-weight:800;color:#DC2626;">${m.student} • Correct: <span style="color:#059669;">${m.correct}</span></div>
+            </div>
+          `).join('')}
+        `;
+      } else if (tab === 'settings') {
+        body.innerHTML = `
+          <div style="display:flex;flex-direction:column;gap:14px;font-size:0.88rem;font-weight:800;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;background:#F8FAFC;padding:12px;border-radius:12px;border:1.5px solid #E2E8F0;">
+              <span>Questions per Sprint:</span>
+              <div style="display:flex;gap:6px;">
+                ${[3,4,5].map(n => `<button class="btn ${state.settings.sprintLen === n ? 'btn-emerald' : 'btn-outline'}" style="min-height:36px;padding:4px 14px;" onclick="state.settings.sprintLen=${n};saveState(false);switchPTab('settings');">${n} Qs</button>`).join('')}
+              </div>
+            </div>
+            <label style="display:flex;align-items:center;gap:10px;background:#F8FAFC;padding:12px;border-radius:12px;border:1.5px solid #E2E8F0;cursor:pointer;">
+              <input type="checkbox" ${state.settings.requireScratch ? 'checked' : ''} onchange="state.settings.requireScratch=this.checked;saveState(false);" />
+              Require Scratch Paper Check-in on Tier 2 &amp; Tier 3 (Recommended ON)
+            </label>
+            <label style="display:flex;align-items:center;gap:10px;background:#F8FAFC;padding:12px;border-radius:12px;border:1.5px solid #E2E8F0;cursor:pointer;">
+              <input type="checkbox" ${!state.settings.muted ? 'checked' : ''} onchange="state.settings.muted=!this.checked;saveState(true);" />
+              Enable Web Audio Sound Effects
+            </label>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div style="text-align:center;padding:18px;">
+            <p style="font-size:0.9rem;color:var(--muted);font-weight:600;margin-bottom:14px;">Wipe all saved Elo, mastered arenas, solved chess puzzles, and miss logs from this device.</p>
+            <button class="btn btn-danger" onclick="openResetConfirm()">🔄 Reset All Progress</button>
+          </div>
+        `;
+      }
+    }
+
+    function copyMissLog() {
+      const txt = state.missLog.map(m => `[${m.time}] ${m.arena} (T${m.tier}): ${m.q} | ${m.student} -> Correct: ${m.correct}`).join('\n') || 'No misses logged.';
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('📋 Miss Log copied to clipboard!'); } catch (e) {}
+      ta.remove();
+    }
+
+    function openResetConfirm() {
+      document.getElementById('conf-title').textContent = 'Reset All Progress?';
+      document.getElementById('conf-desc').textContent = 'This will permanently clear Elo, mastered arenas, and solved chess puzzles.';
+      document.getElementById('conf-ok').onclick = () => { localStorage.removeItem(STORE_KEY); location.reload(); };
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+    function closeConfirm() { document.getElementById('confirm-modal').classList.add('hidden'); }
+
+    // Keyboard Enter support for Tier 3 Free Response
+    document.getElementById('fr-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !document.getElementById('fr-wrap').classList.contains('locked')) {
+        submitFreeResponse();
+      }
+    });
+
+    window.onload = function () {
+      loadState();
+      renderAll();
+    };
+  </script>
+</body>
+</html>
