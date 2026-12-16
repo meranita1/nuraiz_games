@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Striker Science FC • 4th Grade Science Midterm</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Striker Science" />
+  <meta name="theme-color" content="#0b141a" />
+  <style>
+    :root {
+      --bg: #0b141a;
+      --panel: #112029;
+      --panel-2: #162a36;
+      --border: #233c4b;
+      --turf: #15803d;
+      --turf-bright: #22c55e;
+      --lime: #a3e635;
+      --gold: #facc15;
+      --gold-dark: #ca8a04;
+      --crimson: #ef4444;
+      --sky: #38bdf8;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(34, 197, 94, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(250, 204, 21, 0.08) 0%, transparent 40%),
+        linear-gradient(rgba(35, 60, 75, 0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(35, 60, 75, 0.22) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior: none;
+      line-height: 1.45;
+    }
+
+    button { font-family: inherit; border: none; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+    button:disabled { cursor: not-allowed; opacity: 0.45; }
+    .hidden { display: none !important; }
+    .mono { font-family: var(--mono); }
+
+    /* Tactile Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      user-select: none;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .btn:active:not(:disabled) { transform: translateY(2px); }
+    .btn-turf { background: linear-gradient(135deg, #22c55e, #15803d); color: #052e16; border-bottom: 3px solid #14532d; }
+    .btn-turf:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-gold { background: linear-gradient(135deg, #facc15, #eab308); color: #1c1917; border-bottom: 3px solid #a16207; }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-dark { background: #1e293b; color: #f8fafc; border: 1.5px solid #334155; border-bottom: 3px solid #0f172a; }
+    .btn-dark:hover:not(:disabled) { background: #273549; }
+    .btn-light { background: #ffffff; color: #0f172a; border: 2px solid #cbd5e1; border-bottom: 3px solid #94a3b8; }
+    .btn-danger { background: #ef4444; color: #fff; border-bottom: 3px solid #991b1b; }
+
+    /* ==================== PERSISTENT TOP HUD ==================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: rgba(11, 20, 26, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--turf);
+      padding: 10px 14px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    }
+    .hdr-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hdr-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hub-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 12px; border-radius: 10px;
+      background: #162a36; border: 1px solid #2b495b;
+      color: #cbd5e1; text-decoration: none;
+      font-size: 0.78rem; font-weight: 800; min-height: 36px;
+    }
+    .hub-link:hover { background: #1d3646; color: #fff; }
+    .club-brand { display: flex; align-items: center; gap: 9px; }
+    .club-crest {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #15803d, #052e16);
+      border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
+    }
+    .club-name { font-size: 1.08rem; font-weight: 900; letter-spacing: 0.04em; color: #fff; line-height: 1.1; }
+    .club-sub { font-size: 0.7rem; font-weight: 700; color: var(--lime); }
+
+    .hdr-stats { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .hud-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 10px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 800; font-family: var(--mono);
+      background: #162a36; border: 1px solid #2b495b; color: #e2e8f0;
+    }
+    .hud-pill.rating { border-color: var(--gold); color: var(--gold); background: rgba(250, 204, 21, 0.12); }
+    .hud-pill.streak { border-color: var(--lime); color: var(--lime); background: rgba(163, 230, 53, 0.12); }
+    .btn-icon {
+      min-height: 36px; min-width: 36px; padding: 5px 10px; border-radius: 10px;
+      background: #162a36; border: 1px solid #2b495b; color: #f1f5f9;
+      font-size: 0.8rem; font-weight: 800;
+    }
+    .btn-icon:hover { background: #1e3848; }
+
+    /* ==================== MAIN NAV TABS ==================== */
+    .nav-bar {
+      max-width: 1180px; width: 100%; margin: 14px auto 0; padding: 0 14px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    }
+    @media (max-width: 720px) { .nav-bar { grid-template-columns: repeat(2, 1fr); } }
+    .nav-tab {
+      min-height: 46px; padding: 8px 12px; border-radius: 14px;
+      background: var(--panel); border: 1.5px solid var(--border);
+      color: var(--muted); font-weight: 800; font-size: 0.86rem;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover { background: var(--panel-2); color: #fff; }
+    .nav-tab.active {
+      background: linear-gradient(135deg, #15803d, #166534);
+      border-color: var(--lime); color: #fff;
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.25);
+    }
+
+    main {
+      flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 16px 14px 48px;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed; top: 74px; left: 50%; transform: translateX(-50%) translateY(-14px);
+      z-index: 100; background: #0f172a; color: var(--gold);
+      border: 2px solid var(--turf-bright); padding: 10px 20px; border-radius: 999px;
+      font-weight: 800; font-size: 0.88rem; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: 92vw; text-align: center;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ==================== VIEW 1: TRAINING PITCH (6 ZONES) ==================== */
+    .hero-banner {
+      background: linear-gradient(135deg, #112029 0%, #14532d 100%);
+      border: 2px solid #22c55e; border-radius: 20px; padding: 18px 20px;
+      margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .zones-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px;
+    }
+    @media (max-width: 920px) { .zones-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .zones-grid { grid-template-columns: 1fr; } }
+
+    .zone-card {
+      background: var(--panel); border: 2px solid var(--border); border-bottom: 5px solid #1e3645;
+      border-radius: 18px; padding: 16px; text-align: left;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 11px;
+      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .zone-card:not(.is-mastered):hover {
+      transform: translateY(-3px); border-color: var(--turf-bright);
+      box-shadow: 0 10px 24px rgba(34, 197, 94, 0.16);
+    }
+    .zone-card.is-mastered {
+      background: #141c22; border: 2px dashed #475569; opacity: 0.72; filter: grayscale(0.75);
+    }
+    .z-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .z-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(34, 197, 94, 0.14); border: 1.5px solid rgba(34, 197, 94, 0.4);
+      display: flex; align-items: center; justify-content: center; font-size: 1.45rem;
+    }
+    .z-tag {
+      font-size: 0.7rem; font-weight: 900; padding: 4px 10px; border-radius: 999px;
+      background: rgba(163, 230, 53, 0.14); color: var(--lime); border: 1px solid rgba(163, 230, 53, 0.35);
+    }
+    .mastered-badge {
+      font-size: 0.7rem; font-weight: 900; padding: 4px 10px; border-radius: 999px;
+      background: #1e293b; color: var(--gold); border: 1px solid var(--gold);
+    }
+    .z-title { font-size: 1.06rem; font-weight: 900; color: #fff; margin-bottom: 3px; }
+    .z-desc { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .tier-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 4px; }
+    .tier-cell {
+      background: #0b141a; border: 1px solid #233c4b; border-radius: 9px;
+      padding: 5px 4px; text-align: center; font-size: 0.67rem; font-weight: 800; color: #64748b;
+    }
+    .tier-cell.active { border-color: var(--gold); color: var(--gold); background: rgba(250, 204, 21, 0.08); }
+    .tier-cell.done { border-color: var(--turf-bright); color: #86efac; background: rgba(34, 197, 94, 0.12); }
+    .z-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem; font-weight: 800;
+    }
+
+    /* ==================== QUIZ ARENA (3-TIER SCAFFOLD FADING) ==================== */
+    .quiz-wrap { max-width: 820px; margin: 0 auto; }
+    .quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .prog-wrap { flex: 1; min-width: 180px; }
+    .prog-meta { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+    .prog-bar { height: 10px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--turf-bright), var(--gold)); transition: width 0.3s ease; }
+
+    /* Tier 1: Dark-Slate Card */
+    .q-card {
+      background: var(--panel); border: 2px solid #2b495b; border-radius: 22px; padding: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38); color: var(--text);
+    }
+    /* Tier 2: Graph-Paper Lab-Notebook Card */
+    .q-card.tier-2 {
+      background-color: #fbfdf9;
+      background-image: linear-gradient(#e2e8f0 1px, transparent 1px), linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+      background-size: 24px 24px;
+      border: 2.5px solid #64748b; color: #0f172a;
+    }
+    /* Tier 3: Crisp Black-and-White Printed Exam Card */
+    .q-card.tier-3 {
+      background: #ffffff; border: 3px solid #0f172a; border-radius: 14px; color: #000000;
+    }
+    .q-card.tier-3 .q-prompt { font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+
+    .exam-ribbon {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #0f172a; color: #facc15; padding: 5px 12px; border-radius: 6px;
+      font-size: 0.72rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .q-badges { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .q-pill {
+      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 900;
+      background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+    .tier-2 .q-pill, .tier-3 .q-pill { background: #f1f5f9; color: #0f172a; border-color: #cbd5e1; }
+    .q-mult-pill {
+      padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; font-family: var(--mono);
+      background: rgba(250, 204, 21, 0.16); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.4);
+    }
+    .tier-2 .q-mult-pill, .tier-3 .q-mult-pill { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+
+    .q-diagram { display: flex; justify-content: center; margin-bottom: 14px; }
+    .q-prompt {
+      font-size: clamp(1.1rem, 2.4vw, 1.34rem); font-weight: 800; line-height: 1.48;
+      margin-bottom: 16px; padding: 6px 8px; border-radius: 10px;
+    }
+    .tier-2 .q-prompt { background: rgba(255, 255, 255, 0.88); }
+
+    /* Scratch Paper Box (Tier 2 & 3) */
+    .scratch-box {
+      background: #fffbeb; border: 2px dashed #d97706; border-radius: 14px;
+      padding: 13px 15px; margin-bottom: 15px; display: flex; flex-direction: column; gap: 8px; color: #1e293b;
+    }
+    .scratch-box.checked { background: #ecfdf5; border-style: solid; border-color: #10b981; }
+    .scratch-hdr { font-size: 0.76rem; font-weight: 900; color: #92400e; text-transform: uppercase; letter-spacing: 0.04em; }
+    .scratch-box.checked .scratch-hdr { color: #065f46; }
+
+    .tools-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .clue-box {
+      background: rgba(250, 204, 21, 0.14); border: 1.5px solid var(--gold); color: #fef08a;
+      border-radius: 12px; padding: 11px 14px; margin-bottom: 14px; font-size: 0.9rem; font-weight: 700;
+    }
+
+    /* Choices */
+    .choices-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 580px) { .choices-grid { grid-template-columns: 1fr; } }
+    .choices-grid.locked { opacity: 0.42; pointer-events: none; filter: grayscale(0.6); }
+
+    .choice-row {
+      display: flex; align-items: stretch; border-radius: 14px;
+      border: 2px solid #2b495b; border-bottom: 4px solid #162a36;
+      background: #162a36; min-height: 56px; overflow: hidden;
+    }
+    .tier-2 .choice-row { background: #ffffff; border-color: #cbd5e1; border-bottom-color: #94a3b8; color: #0f172a; }
+    .choice-row:hover:not(.c-locked) { border-color: var(--turf-bright); }
+    .choice-btn { flex: 1; text-align: left; padding: 11px 14px; font-size: 0.98rem; font-weight: 800; }
+    .choice-x {
+      width: 42px; flex-shrink: 0; border-left: 1px solid rgba(148, 163, 184, 0.25);
+      color: #94a3b8; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    }
+    .choice-x:hover { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    .c-crossed .c-lbl { text-decoration: line-through; opacity: 0.35; }
+    .c-correct { background: #15803d !important; border-color: #22c55e !important; color: #ffffff !important; }
+    .c-wrong { opacity: 0.55; }
+    .c-wrong .choice-btn { text-decoration: line-through; }
+
+    /* Tier 3 Free Response */
+    .fr-wrap { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
+    .fr-wrap.locked { opacity: 0.45; pointer-events: none; }
+    .fr-input {
+      width: 100%; max-width: 420px; padding: 13px 15px;
+      font-size: 1.12rem; font-weight: 800; font-family: inherit;
+      color: #0f172a; background: #fff; border: 2.5px solid #0f172a; border-radius: 12px; outline: none;
+    }
+    .fr-input:focus { border-color: #15803d; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22); }
+    .keypad {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 14px; padding: 10px; max-width: 340px;
+    }
+    .kp-key {
+      min-height: 46px; border-radius: 10px; background: #fff;
+      border: 1.5px solid #cbd5e1; border-bottom: 3px solid #94a3b8;
+      font-size: 1.1rem; font-weight: 900; color: #0f172a;
+    }
+    .kp-key.util { background: #e2e8f0; font-size: 0.86rem; }
+    .dual-toggle { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-fs {
+      min-height: 46px; padding: 8px 22px; border-radius: 12px;
+      border: 2px solid #64748b; background: #f8fafc; color: #0f172a; font-weight: 900; font-size: 0.96rem;
+    }
+    .btn-fs.active { background: #0f172a; color: #facc15; border-color: #0f172a; }
+
+    /* Film Review & Feedback */
+    .film-review {
+      background: #fff7ed; border: 2px solid #f97316; border-radius: 16px;
+      padding: 15px; margin-bottom: 12px; color: #1e293b;
+    }
+    .feedback-bar {
+      background: #ecfdf5; border: 2px solid #10b981; border-radius: 16px;
+      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; color: #064e3b;
+    }
+
+    /* ==================== VIEW 2: TACTICAL BOARD (SQUAD) ==================== */
+    .board-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr); gap: 16px; align-items: start; }
+    @media (max-width: 880px) { .board-layout { grid-template-columns: 1fr; } }
+    .panel-box { background: var(--panel); border: 2px solid var(--border); border-radius: 20px; padding: 16px; }
+    .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .sm-pill {
+      padding: 6px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 800;
+      background: #0b141a; border: 1.5px solid #233c4b; color: #94a3b8;
+    }
+    .sm-pill.active { background: rgba(34, 197, 94, 0.2); border-color: var(--turf-bright); color: #fff; }
+    .sm-pill.locked { opacity: 0.48; cursor: not-allowed; }
+
+    .team-stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+    }
+    @media (max-width: 500px) { .team-stats { grid-template-columns: repeat(2, 1fr); } }
+    .stat-tile {
+      background: #0b141a; border: 1px solid #233c4b; border-radius: 12px;
+      padding: 8px; text-align: center;
+    }
+    .stat-lbl { font-size: 0.66rem; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .stat-val { font-size: 1.2rem; font-weight: 900; font-family: var(--mono); color: var(--lime); }
+
+    .pitch-wrap {
+      position: relative; width: 100%; aspect-ratio: 4 / 3; min-height: 300px;
+      border-radius: 16px; overflow: hidden; border: 3px solid #22c55e;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+    }
+    .pitch-slot {
+      position: absolute; transform: translate(-50%, -50%);
+      width: 78px; min-height: 74px; border-radius: 14px;
+      background: rgba(11, 20, 26, 0.76); border: 2px dashed rgba(255, 255, 255, 0.45);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 4px; text-align: center; cursor: pointer; transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .pitch-slot:hover, .pitch-slot.drag-over { border-color: var(--gold); transform: translate(-50%, -50%) scale(1.06); }
+    .pitch-slot.filled { border-style: solid; border-color: var(--lime); background: rgba(11, 20, 26, 0.9); }
+    .slot-role { font-size: 0.62rem; font-weight: 900; color: var(--gold); letter-spacing: 0.04em; }
+    .slot-name { font-size: 0.64rem; font-weight: 800; color: #fff; line-height: 1.1; margin-top: 2px; }
+
+    .squad-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 8px; max-height: 460px; overflow-y: auto;
+    }
+    .player-card {
+      background: #0b141a; border: 2px solid #233c4b; border-radius: 12px;
+      padding: 9px 8px; text-align: left; display: flex; flex-direction: column; gap: 4px;
+      cursor: grab;
+    }
+    .player-card.selected { border-color: var(--gold); background: rgba(250, 204, 21, 0.12); }
+    .player-card.locked { opacity: 0.45; cursor: not-allowed; }
+    .player-card.assigned { border-color: var(--turf-bright); }
+
+    /* ==================== VIEW 3: SET-PIECE PUZZLES ==================== */
+    .sp-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr); gap: 16px; align-items: start; }
+    @media (max-width: 860px) { .sp-layout { grid-template-columns: 1fr; } }
+
+    .sp-grid {
+      display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(5, 1fr);
+      gap: 4px; background: #0f3d21; padding: 8px; border-radius: 16px;
+      border: 3px solid #22c55e; aspect-ratio: 6 / 5; max-width: 540px; margin: 0 auto 12px;
+    }
+    .sp-cell {
+      position: relative; border-radius: 8px;
+      background: rgba(34, 197, 94, 0.18); border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; user-select: none; font-weight: 900;
+    }
+    .sp-cell.goal-zone { background: rgba(250, 204, 21, 0.16); border: 2px dashed rgba(250, 204, 21, 0.7); }
+    .sp-cell.legal-target { box-shadow: inset 0 0 0 3px var(--lime); background: rgba(163, 230, 53, 0.25); }
+    .sp-cell.hint-target { box-shadow: inset 0 0 0 3px var(--sky); }
+    .sp-cell.has-ball { box-shadow: inset 0 0 0 3px var(--gold); background: rgba(250, 204, 21, 0.25); }
+    .sp-token { font-size: 1.35rem; line-height: 1; }
+    .sp-lbl { font-size: 0.58rem; font-weight: 900; color: #f8fafc; margin-top: 2px; text-transform: uppercase; }
+    .lob-badge {
+      position: absolute; top: 2px; right: 3px; font-size: 0.62rem;
+      background: var(--gold); color: #000; border-radius: 4px; padding: 0 3px; font-weight: 900;
+    }
+
+    .sp-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; max-height: 440px; overflow-y: auto; }
+    .sp-btn {
+      padding: 9px 10px; border-radius: 12px; text-align: left;
+      background: #0b141a; border: 2px solid #233c4b; color: #e2e8f0;
+    }
+    .sp-btn.active { border-color: var(--lime); background: rgba(34, 197, 94, 0.15); }
+    .sp-btn.solved { border-color: #22c55e; }
+    .sp-btn.locked { opacity: 0.45; cursor: not-allowed; }
+
+    /* ==================== VIEW 4: PENALTY SHOOTOUT ==================== */
+    .cup-hero {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 2px solid var(--gold); border-radius: 22px; padding: 26px 20px; text-align: center;
+      max-width: 720px; margin: 0 auto;
+    }
+
+    /* ==================== MODALS ==================== */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 75;
+      background: rgba(5, 10, 14, 0.78); backdrop-filter: blur(5px);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-box {
+      background: #112029; color: var(--text); border-radius: 22px;
+      max-width: 840px; width: 100%; max-height: 88vh;
+      display: flex; flex-direction: column; overflow: hidden;
+      border: 2px solid #2b495b; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.6);
+    }
+    .modal-hdr { padding: 15px 20px; border-bottom: 1px solid #233c4b; display: flex; align-items: center; justify-content: space-between; }
+    .modal-close { width: 36px; height: 36px; border-radius: 50%; background: #1e3848; color: #fff; font-weight: 900; }
+    .modal-tabs { display: flex; gap: 6px; padding: 10px 18px 0; background: #0b141a; border-bottom: 1px solid #233c4b; overflow-x: auto; }
+    .m-tab { padding: 8px 14px; font-size: 0.8rem; font-weight: 800; color: var(--muted); border-radius: 10px 10px 0 0; border-bottom: 3px solid transparent; white-space: nowrap; }
+    .m-tab.active { background: #112029; color: var(--lime); border-bottom-color: var(--turf-bright); }
+    .modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; }
+
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 50%{transform:translateX(6px)} 75%{transform:translateX(-4px)} }
+    .shake { animation: shake 0.32s ease; }
+  </style>
+</head>
+<body>
+
+  <div id="toast"></div>
+
+  <!-- ==================== PERSISTENT TOP HUD ==================== -->
+  <header>
+    <div class="hdr-inner">
+      <div class="hdr-left">
+        <a class="hub-link" href="./index.html">← Arcade Hub</a>
+        <div class="club-brand">
+          <div class="club-crest">⚽</div>
+          <div>
+            <div class="club-name">STRIKER SCIENCE FC</div>
+            <div class="club-sub">4th Grade Science Midterm • Tactical Lab</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hdr-stats">
+        <div class="hud-pill rating" id="hud-rating">⭐ 800</div>
+        <div class="hud-pill streak" id="hud-streak">🔥 1.0x</div>
+        <div class="hud-pill" id="hud-squad">👕 2/18</div>
+        <div class="hud-pill" id="hud-puzzles">⚽ 0/16</div>
+        <button class="btn-icon" id="btn-sound" onclick="toggleSound()" title="Toggle Sound">🔊</button>
+        <button class="btn-icon" onclick="openParentModal()" title="Parent Peek">🛡️ Parent</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN NAV TABS ==================== -->
+  <nav class="nav-bar" id="main-nav">
+    <button class="nav-tab active" id="tab-train" onclick="switchTab('train')">🏟️ Training Pitch</button>
+    <button class="nav-tab" id="tab-board" onclick="switchTab('board')">📋 Tactical Board</button>
+    <button class="nav-tab" id="tab-puzzles" onclick="switchTab('puzzles')">⚽ Set-Piece Puzzles</button>
+    <button class="nav-tab" id="tab-shootout" onclick="switchTab('shootout')">⚡ Penalty Shootout</button>
+  </nav>
+
+  <main>
+
+    <!-- ==================== VIEW 1: TRAINING PITCH (6 SCIENCE ZONES) ==================== -->
+    <section id="view-train">
+      <div class="hero-banner">
+        <div>
+          <div style="font-size:0.76rem;font-weight:900;color:var(--lime);text-transform:uppercase;letter-spacing:0.05em;" id="hero-sub">
+            Unit 1 • Unit 2 • Unit 3 Midterm Prep
+          </div>
+          <h2 style="font-size:1.38rem;font-weight:900;color:#fff;margin:2px 0 4px;">Matchday Training Pitch</h2>
+          <p style="font-size:0.84rem;color:#cbd5e1;font-weight:600;max-width:600px;">
+            Earn 2 independent no-hint stars per Tier (Tier 1 → Tier 2 Paper Bridge → Tier 3 Exam Mode). Every completed sprint drafts a new player and unlocks a Set-Piece Puzzle!
+          </p>
+        </div>
+        <button class="btn btn-gold" onclick="startMixedSprint()">⚡ Play Mixed Training Sprint</button>
+      </div>
+
+      <div class="zones-grid" id="zones-grid"></div>
+    </section>
+
+    <!-- ==================== QUIZ ARENA (SHARED BY SPRINT & SHOOTOUT) ==================== -->
+    <section id="view-quiz" class="hidden quiz-wrap">
+      <div class="quiz-top">
+        <button class="btn btn-dark" style="min-height:38px;padding:6px 14px;" onclick="exitQuiz()">← Exit Match</button>
+        <div class="prog-wrap">
+          <div class="prog-meta">
+            <span id="quiz-hdr">Zone</span>
+            <span id="quiz-count">Question 1 of 4</span>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" id="quiz-prog" style="width:25%;"></div></div>
+        </div>
+      </div>
+
+      <div class="q-card" id="q-card">
+        <div id="exam-ribbon" class="exam-ribbon hidden">🏆 TIER 3 • CHAMPIONSHIP EXAM MODE • FREE RESPONSE</div>
+
+        <div class="q-badges">
+          <span class="q-pill" id="q-pill">Zone 1 • Tier 1</span>
+          <span class="q-mult-pill" id="q-mult-pill">Multiplier: 1.0x</span>
+        </div>
+
+        <div id="q-diagram" class="q-diagram hidden"></div>
+        <div class="q-prompt" id="q-prompt">Loading...</div>
+
+        <!-- Lab Paper Mission (Tier 2 & Tier 3) -->
+        <div id="scratch-box" class="scratch-box hidden">
+          <div class="scratch-hdr">📝 Lab Paper Mission</div>
+          <div id="scratch-text" style="font-size:0.9rem;font-weight:700;"></div>
+          <button id="btn-scratch" class="btn btn-gold" style="align-self:flex-start;" onclick="confirmScratch()">✏️ I worked this out on scratch paper!</button>
+        </div>
+
+        <!-- Tier 1 Tactical Clue -->
+        <div id="tools-row" class="tools-row">
+          <button class="btn btn-dark" style="min-height:38px;padding:6px 14px;font-size:0.82rem;" onclick="showClue()">💡 Tactical Clue</button>
+        </div>
+        <div id="clue-box" class="clue-box hidden"></div>
+
+        <!-- Tier 1 & Tier 2 MCQ -->
+        <div id="choices-grid" class="choices-grid"></div>
+
+        <!-- Tier 3 Free Response -->
+        <div id="fr-wrap" class="fr-wrap hidden">
+          <div id="fr-input-host"></div>
+          <div id="fr-keypad" class="keypad hidden"></div>
+          <button id="btn-fr-submit" class="btn btn-turf" style="align-self:flex-start;" onclick="submitFreeResponse()">✅ Lock In Answer</button>
+        </div>
+
+        <!-- Tactical Film Review (On Miss) -->
+        <div id="film-review" class="film-review hidden">
+          <div style="font-weight:900;color:#9a3412;margin-bottom:5px;">⚽ Tactical Film Review</div>
+          <div id="fr-yours" style="font-size:0.88rem;font-weight:700;margin-bottom:3px;"></div>
+          <div id="fr-correct" style="font-size:0.9rem;font-weight:900;color:#065f46;margin-bottom:6px;"></div>
+          <div id="fr-why" style="font-size:0.88rem;font-weight:600;color:#334155;margin-bottom:12px;"></div>
+          <button class="btn btn-dark" onclick="nextQuizQuestion()">Continue →</button>
+        </div>
+
+        <!-- Success Feedback -->
+        <div id="feedback-bar" class="feedback-bar hidden">
+          <div>
+            <div id="fb-title" style="font-weight:900;font-size:1.05rem;">GOAL! Brilliant Play!</div>
+            <div id="fb-sub" style="font-size:0.85rem;font-weight:700;"></div>
+          </div>
+          <button id="btn-next" class="btn btn-turf" onclick="nextQuizQuestion()">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: TACTICAL BOARD (SQUAD) ==================== -->
+    <section id="view-board" class="hidden">
+      <div class="board-layout">
+        <div class="panel-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <h3 style="font-size:1.06rem;font-weight:900;">🏟️ 7-a-Side Tactical Pitch</h3>
+            <button class="btn btn-dark" style="min-height:34px;padding:4px 12px;font-size:0.76rem;" onclick="clearPitch()">Clear Pitch</button>
+          </div>
+
+          <div class="pill-row" id="formation-pills"></div>
+          <div class="pill-row" id="theme-pills"></div>
+
+          <div class="team-stats">
+            <div class="stat-tile"><div class="stat-lbl">Attack</div><div class="stat-val" id="st-atk">0</div></div>
+            <div class="stat-tile"><div class="stat-lbl">Defense</div><div class="stat-val" id="st-def">0</div></div>
+            <div class="stat-tile"><div class="stat-lbl">Tactical IQ</div><div class="stat-val" id="st-iq">0</div></div>
+            <div class="stat-tile"><div class="stat-lbl">Chemistry</div><div class="stat-val" style="color:var(--gold);" id="st-chem">+0</div></div>
+          </div>
+
+          <div class="pitch-wrap" id="pitch-wrap">
+            <svg id="pitch-svg" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;pointer-events:none;"></svg>
+            <div id="pitch-slots" style="position:absolute;inset:0;"></div>
+          </div>
+          <p style="font-size:0.76rem;color:var(--muted);font-weight:700;margin-top:8px;">
+            Tip: Drag a player onto a pitch slot, or tap a player card then tap a slot. Match a player's role (GK/DEF/MID/FWD) for +5 Chemistry!
+          </p>
+        </div>
+
+        <div class="panel-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <h3 style="font-size:1.06rem;font-weight:900;">👕 Club Squad Roster</h3>
+            <span class="mono" style="font-size:0.8rem;color:var(--lime);" id="roster-count">2 / 18</span>
+          </div>
+          <div class="squad-grid" id="squad-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SET-PIECE LOGIC PUZZLES ==================== -->
+    <section id="view-puzzles" class="hidden">
+      <div class="sp-layout">
+        <div class="panel-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <div>
+              <div id="sp-title" style="font-size:1.08rem;font-weight:900;color:#fff;">#1: Clean Through-Ball</div>
+              <div id="sp-sub" style="font-size:0.8rem;font-weight:700;color:var(--lime);">Par: 2 moves • Pass in straight/diagonal lines (or L-jump if Lob Specialist!)</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-dark" style="min-height:36px;padding:5px 12px;font-size:0.78rem;" onclick="hintSetPiece()">💡 Hint</button>
+              <button class="btn btn-dark" style="min-height:36px;padding:5px 12px;font-size:0.78rem;" onclick="resetSetPiece()">↺ Reset Play</button>
+            </div>
+          </div>
+
+          <div class="sp-grid" id="sp-grid"></div>
+
+          <div id="sp-status" style="text-align:center;font-size:0.88rem;font-weight:800;color:var(--gold);min-height:24px;">
+            Tap a highlighted teammate to pass, or an open Goal tile to shoot!
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <h3 style="font-size:1.04rem;font-weight:900;">⚽ 16 Set-Piece Playbook</h3>
+            <span class="mono" style="font-size:0.8rem;color:var(--lime);" id="sp-unlocked-lbl">1 / 16</span>
+          </div>
+          <div class="sp-list" id="sp-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: PENALTY SHOOTOUT ==================== -->
+    <section id="view-shootout" class="hidden">
+      <div class="cup-hero" id="shootout-panel"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== SPRINT COMPLETE MODAL ==================== -->
+  <div id="sprint-modal" class="modal-bg hidden">
+    <div class="modal-box" style="max-width:450px;text-align:center;border-color:var(--gold);">
+      <div class="modal-body" style="padding:26px 22px;">
+        <div style="font-size:2.8rem;margin-bottom:4px;">🏆</div>
+        <h2 style="font-size:1.5rem;font-weight:900;color:#fff;" id="sm-title">Training Sprint Complete!</h2>
+        <p id="sm-stats" style="font-size:0.9rem;color:#cbd5e1;font-weight:700;margin:6px 0 14px;"></p>
+
+        <div id="sm-rewards" style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;"></div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button class="btn btn-turf" onclick="closeSprintModal('puzzles')">⚽ Play Set-Piece Puzzle</button>
+          <button class="btn btn-gold" onclick="closeSprintModal('board')">📋 Open Tactical Board</button>
+          <button class="btn btn-dark" onclick="closeSprintModal('train')">Back to Training Pitch</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4-TAB PARENT PEEK MODAL ==================== -->
+  <div id="parent-modal" class="modal-bg hidden">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <div>
+          <h3 style="font-size:1.22rem;color:#fff;">🛡️ Parent Peek — Striker Science FC</h3>
+          <p style="font-size:0.76rem;color:var(--muted);font-weight:600;">Zone mastery, miss log, squad/puzzle progress &amp; exam blueprint.</p>
+        </div>
+        <button class="modal-close" onclick="closeParentModal()">✕</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="m-tab active" id="ptab-overview" onclick="switchPTab('overview')">⚙️ Overview &amp; Controls</button>
+        <button class="m-tab" id="ptab-log" onclick="switchPTab('log')">📋 Miss Log &amp; Review</button>
+        <button class="m-tab" id="ptab-squad" onclick="switchPTab('squad')">👕 Squad &amp; Puzzles</button>
+        <button class="m-tab" id="ptab-blueprint" onclick="switchPTab('blueprint')">📘 Exam Blueprint</button>
+      </div>
+      <div class="modal-body" id="parent-body"></div>
+      <div style="padding:12px 20px;background:#0b141a;border-top:1px solid #233c4b;display:flex;justify-content:flex-end;">
+        <button class="btn btn-turf" style="min-height:38px;" onclick="closeParentModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== IN-APP CONFIRM MODAL ==================== -->
+  <div id="confirm-modal" class="modal-bg hidden">
+    <div class="modal-box" style="max-width:380px;text-align:center;padding:24px;">
+      <div style="font-size:2.2rem;margin-bottom:6px;">⚠️</div>
+      <h3 id="conf-title" style="margin-bottom:6px;">Confirm Action</h3>
+      <p id="conf-desc" style="font-size:0.86rem;color:var(--muted);font-weight:600;margin-bottom:18px;"></p>
+      <div style="display:flex;justify-content:center;gap:10px;">
+        <button class="btn btn-dark" onclick="closeConfirm()">Cancel</button>
+        <button id="conf-ok" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO SYNTHESIZER (Clicks, Whistle, Kick Thud, Crowd Cheer)
+    // =========================================================================
+    let audioCtx = null;
+    function getAC() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function tone(f, d = 0.14, t = 'triangle', v = 0.14, delay = 0) {
+      if (state.settings.muted) return;
+      const ctx = getAC(); if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = t; o.frequency.setValueAtTime(f, now);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.exponentialRampToValueAtTime(v, now + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.001, now + d);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(now); o.stop(now + d + 0.02);
+    }
+    const SFX = {
+      click: () => tone(520, 0.05, 'sine', 0.09, 0),
+      kick: () => { tone(140, 0.08, 'triangle', 0.22, 0); tone(85, 0.07, 'sine', 0.16, 0.02); },
+      whistle: () => { tone(2600, 0.16, 'sine', 0.09, 0); tone(2750, 0.22, 'sine', 0.09, 0.18); },
+      goal: () => { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.24, 'triangle', 0.16, i * 0.09)); },
+      miss: () => { tone(210, 0.15, 'sawtooth', 0.07, 0); tone(160, 0.2, 'sine', 0.1, 0.09); }
+    };
+
+    // =========================================================================
+    // 2. 6 SCIENCE ZONES & INLINE SVG DIAGRAMS (ZERO ANSWER SPOILERS!)
+    // =========================================================================
+    const ZONES = [
+      { id:'z1', icon:'🔬', name:'Zone 1: Inquiry & Observation Lab', unit:'Unit 1: Nature of Science', desc:'Science vs. opinion, testable questions, Jane Goodall, observations vs. inferences & conclusions.' },
+      { id:'z2', icon:'🧪', name:'Zone 2: Fair Tests, Variables & Tools', unit:'Unit 1: Nature of Science', desc:'If...then... hypotheses, fair tests, IV/DV/Constants, metric tools & graph selection.' },
+      { id:'z3', icon:'⚛️', name:'Zone 3: Matter, Atoms & Phase Changes', unit:'Unit 2: Chemistry & Matter', desc:'Matter vs. energy, atoms/molecules/elements, states of matter, phase & chemical changes.' },
+      { id:'z4', icon:'⚖️', name:'Zone 4: Density, Buoyancy & Mixtures', unit:'Unit 2: Chemistry & Matter', desc:'D = M ÷ V calculations, float vs. sink predictions, buoyancy, mixtures & solutions.' },
+      { id:'z5', icon:'🌡️', name:'Zone 5: Atmosphere, Climate & Weather Tools', unit:'Unit 3: Atmosphere & Weather', desc:'Troposphere, Sun energy, weather vs. climate, barometer, anemometer, wind vane & rain gauge.' },
+      { id:'z6', icon:'⛈️', name:'Zone 6: Clouds, Fronts & Storm Defense', unit:'Unit 3: Atmosphere & Weather', desc:'Cumulus clouds, H/L pressure systems, cold fronts, forecasting & severe weather safety.' }
+    ];
+
+    const DIAGRAMS = {
+      meniscus: `<svg viewBox="0 0 220 120" style="width:210px;background:#f8fafc;border:2px solid #cbd5e1;border-radius:12px;">
+        <rect x="70" y="10" width="60" height="100" rx="4" fill="#ffffff" stroke="#334155" stroke-width="2.5"/>
+        <path d="M71 58 Q100 68 129 58 L129 109 L71 109 Z" fill="#38bdf8" opacity="0.65"/>
+        <line x1="70" y1="30" x2="86" y2="30" stroke="#334155" stroke-width="2"/><text x="92" y="34" font-size="11" font-weight="800" fill="#0f172a">50 mL</text>
+        <line x1="70" y1="63" x2="86" y2="63" stroke="#334155" stroke-width="2"/><text x="92" y="67" font-size="11" font-weight="800" fill="#0f172a">40 mL</text>
+        <line x1="70" y1="90" x2="86" y2="90" stroke="#334155" stroke-width="2"/><text x="92" y="94" font-size="11" font-weight="800" fill="#0f172a">30 mL</text>
+        <text x="148" y="66" font-size="12" font-weight="900" fill="#0f172a">👁️ ← Read</text>
+      </svg>`,
+      barometer: `<svg viewBox="0 0 240 115" style="width:230px;background:#f8fafc;border:2px solid #cbd5e1;border-radius:12px;">
+        <circle cx="120" cy="64" r="44" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+        <text x="120" y="32" text-anchor="middle" font-size="10" font-weight="900" fill="#475569">1010</text>
+        <text x="86" y="70" text-anchor="middle" font-size="10" font-weight="900" fill="#dc2626">995</text>
+        <text x="154" y="70" text-anchor="middle" font-size="10" font-weight="900" fill="#15803d">1025</text>
+        <line x1="120" y1="64" x2="146" y2="52" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 2"/>
+        <line x1="120" y1="64" x2="90" y2="66" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="120" cy="64" r="4" fill="#0f172a"/>
+        <text x="120" y="102" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">1020 → 995 mb (Falling)</text>
+      </svg>`,
+      hlmap: `<svg viewBox="0 0 260 115" style="width:250px;background:#e0f2fe;border:2px solid #94a3b8;border-radius:12px;">
+        <circle cx="68" cy="58" r="28" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="68" y="66" text-anchor="middle" font-size="24" font-weight="900" fill="#1d4ed8">H</text>
+        <text x="68" y="102" text-anchor="middle" font-size="10" font-weight="800" fill="#1e293b">City A</text>
+        <circle cx="192" cy="58" r="28" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="192" y="66" text-anchor="middle" font-size="24" font-weight="900" fill="#b91c1c">L</text>
+        <text x="192" y="102" text-anchor="middle" font-size="10" font-weight="800" fill="#1e293b">City B</text>
+      </svg>`
+    };
+
+    // =========================================================================
+    // 3. 84 BRAND-NEW VERIFIED 4TH GRADE SCIENCE QUESTIONS (14 PER ZONE)
+    // =========================================================================
+    const QUESTIONS = [
+      // ==================== ZONE 1: INQUIRY & OBSERVATION LAB (14 Qs) ====================
+      { id:'z1_1', z:'z1', t:1, q:'Which question is a TESTABLE scientific question?', ch:['Does soil type affect how tall a tomato plant grows?','Which planet is the prettiest to look at?','What is the most fun sport to play?','Which dinosaur is the coolest?'], ans:'Does soil type affect how tall a tomato plant grows?', clue:'Testable questions can be measured with data, not answered by opinions.', why:'Plant height can be measured in centimeters across different soil types. "Prettiest," "most fun," and "coolest" are opinions.' },
+      { id:'z1_2', z:'z1', t:1, q:'A student examines a quartz rock and writes: "The rock is white, smooth, and has a mass of 45 grams." This statement is an:', ch:['Observation','Inference','Opinion','Hypothesis'], ans:'Observation', clue:'It uses direct senses and a measurement tool with zero guessing.', why:'Observations record direct facts and measurements gathered with your senses or tools.' },
+      { id:'z1_3', z:'z1', t:1, q:'A student sees muddy footprints leading to a creek and writes: "A raccoon probably walked here to look for food." This is an:', ch:['Inference','Observation','Measurement','Fact'], ans:'Inference', clue:'Notice the word "probably" — it explains WHY using clues plus prior knowledge.', why:'An inference is a logical explanation based on observations plus what you already know.' },
+      { id:'z1_4', z:'z1', t:1, q:'Why is scientist Jane Goodall famous in the field of science?', ch:['She studied wild chimpanzees in Tanzania through years of careful field observation.','She invented the first digital thermometer.','She discovered how to turn lead into gold.','She built the first weather satellite.'], ans:'She studied wild chimpanzees in Tanzania through years of careful field observation.', clue:'Think of the scientist spotlight from Unit 1 who proved how powerful patient observation is.', why:'Jane Goodall spent decades observing wild chimpanzees in Tanzania, showing the power of careful field observation.' },
+      { id:'z1_5', z:'z1', t:1, q:'Before writing a final conclusion at the end of an experiment, what must a scientist do first?', ch:['Carefully analyze the collected data','Vote on the favorite answer','Skip the data table','Change the original question'], ans:'Carefully analyze the collected data', clue:'Conclusions must be backed up by numbers and evidence from the investigation.', why:'Scientists analyze their data first so their conclusion is supported by real evidence.' },
+
+      { id:'z1_6', z:'z1', t:2, scratch:'Check each choice on paper: cross out any choice with opinion words like "best", "nicest", or "tastiest".', q:'Which question can be answered through a scientific investigation?', ch:['Which type of insulation keeps hot cocoa warm the longest?','Which flavor of hot cocoa tastes the best?','Which mug has the coolest design?','Is winter better than summer?'], ans:'Which type of insulation keeps hot cocoa warm the longest?', why:'Temperature over time can be measured in °C with a thermometer; the other choices are personal opinions.' },
+      { id:'z1_7', z:'z1', t:2, scratch:'Look for the statement that reports ONLY measurable facts with zero guessing about WHY.', q:'Which of the following is an OBSERVATION rather than an inference?', ch:['The pond water temperature is 18°C and 4 frogs are on the log.','The frogs are sitting on the log because they are cold.','The pond probably dried up last summer.','A heron must have scared the other frogs away.'], ans:'The pond water temperature is 18°C and 4 frogs are on the log.', why:'18°C and counting 4 frogs are direct measurements/observations; the other choices guess WHY.' },
+      { id:'z1_8', z:'z1', t:2, scratch:'Identify the statement that explains WHY something happened using clues.', q:'A class measures a puddle at 9:00 AM (40 cm wide) and 2:00 PM (12 cm wide). Which statement is an INFERENCE?', ch:['The sun probably warmed the water and caused it to evaporate.','The puddle was 40 cm wide at 9:00 AM.','The puddle was 12 cm wide at 2:00 PM.','The puddle shrank by 28 cm in five hours.'], ans:'The sun probably warmed the water and caused it to evaporate.', why:'Explaining WHY the puddle shrank using prior knowledge is an inference; the measurements are observations.' },
+      { id:'z1_9', z:'z1', t:2, scratch:'Ask: What separates a scientific claim from a personal opinion?', q:'How is a scientific claim different from a personal opinion?', ch:['Scientific claims rely on measurable evidence and repeatable tests.','Scientific claims are always decided by a class vote.','Opinions are proven using metric rulers and balances.','Scientific claims never use numbers or measurements.'], ans:'Scientific claims rely on measurable evidence and repeatable tests.', why:'Science relies on evidence, measurements, and repeatable experiments—not votes or personal feelings.' },
+      { id:'z1_10', z:'z1', t:2, scratch:'Check: What makes a scientific conclusion strong?', q:'A student tests 3 paper towel brands. Brand B absorbs 35 mL, Brand A absorbs 20 mL, and Brand C absorbs 22 mL. What is the strongest conclusion?', ch:['Brand B absorbed the most water (35 mL), outperforming Brands A and C.','Brand B is the prettiest paper towel.','All paper towels are basically the same.','Brand A is better because it costs less.'], ans:'Brand B absorbed the most water (35 mL), outperforming Brands A and C.', why:'A strong conclusion directly answers the question and cites the measured data (35 mL).' },
+
+      { id:'z1_11', z:'z1', t:3, fr:'text', scratch:'Decide on scratch paper: Is this a direct measurement/sense fact, or a guess explaining why?', q:'A student writes: "The cricket has 6 legs and is 3 cm long." Is this an OBSERVATION or an INFERENCE? Type one word:', accept:['observation'], display:'Observation', why:'Counting 6 legs and measuring 3 cm are direct observations with zero guessing.' },
+      { id:'z1_12', z:'z1', t:3, fr:'text', scratch:'Notice the clue word "because" explaining why the soil is damp.', q:'A student writes: "The soil is wet because it probably rained last night." Is this an OBSERVATION or an INFERENCE? Type one word:', accept:['inference'], display:'Inference', why:'Using clues to explain what probably happened is an inference.' },
+      { id:'z1_13', z:'z1', t:3, fr:'text', scratch:'Ask: Can "best" be measured with a scientific tool?', q:'"Soccer is the best sport in the world." Is this a TESTABLE scientific question/claim or an OPINION? Type one word:', accept:['opinion'], display:'Opinion', why:'"Best" is a personal preference that cannot be proven true or false by an experiment.' },
+      { id:'z1_14', z:'z1', t:3, fr:'text', scratch:'What must a scientist carefully analyze BEFORE writing a final conclusion?', q:'Before writing a conclusion, a scientist must carefully analyze the collected ____. Type one word:', accept:['data','evidence','results','measurements'], display:'Data (or Evidence)', why:'Scientists analyze their data/evidence before drawing conclusions.' },
+
+      // ==================== ZONE 2: FAIR TESTS, VARIABLES & TOOLS (14 Qs) ====================
+      { id:'z2_1', z:'z2', t:1, q:'In a fair test, how many independent variables should a scientist change at one time?', ch:['Only 1','At least 3','All of them','Zero'], ans:'Only 1', clue:'If you change more than one thing, you will not know which change caused the result!', why:'A fair test changes ONLY ONE independent variable while keeping all other factors constant.' },
+      { id:'z2_2', z:'z2', t:1, q:'Which tool and metric unit should you use to measure the MASS of a soccer cleat?', ch:['Balance in grams (g)','Graduated cylinder in mL','Thermometer in °C','Meter stick in cm'], ans:'Balance in grams (g)', clue:'Mass is the amount of matter, measured on a balance.', why:'A triple-beam or pan balance measures mass in grams (g) or kilograms (kg).' },
+      { id:'z2_3', z:'z2', t:1, diagram:'meniscus', q:'When reading liquid volume in a graduated cylinder, where should you read the measurement?', ch:['At eye level at the bottom of the curve (meniscus)','From above the cylinder at the top edge','By tilting the cylinder sideways','At the highest splash mark'], ans:'At eye level at the bottom of the curve (meniscus)', clue:'Look at the eye icon in the diagram pointing to the bottom of the curved surface.', why:'Always read a graduated cylinder at eye level at the bottom of the meniscus for accurate milliliters (mL).' },
+      { id:'z2_4', z:'z2', t:1, q:'Which type of graph is BEST for showing how a seedling’s height changes over 14 days?', ch:['Line graph','Pie graph','Bar graph','Map legend'], ans:'Line graph', clue:'Think: which graph tracks continuous change OVER TIME?', why:'Line graphs show how a measurement changes over time; bar graphs compare separate categories.' },
+      { id:'z2_5', z:'z2', t:1, q:'Why do scientists repeat experiments for multiple trials instead of testing just once?', ch:['To make sure results are reliable and not caused by luck or error','To use up extra lab supplies','To change more variables each time','To make the data table longer'], ans:'To make sure results are reliable and not caused by luck or error', clue:'Repeated trials check whether the pattern happens consistently.', why:'Repeated trials confirm that results are dependable and not a one-time fluke.' },
+
+      { id:'z2_6', z:'z2', t:2, scratch:'On scratch paper write: I = Independent (I change it), D = Dependent (Data I measure).', q:'Liam tests whether ramp height affects how far a toy car rolls. What is the INDEPENDENT variable?', ch:['Height of the ramp','Distance the car rolls','Mass of the toy car','Smoothness of the floor'], ans:'Height of the ramp', why:'Liam intentionally changes the ramp height (Independent Variable) and measures the distance rolled (Dependent Variable).' },
+      { id:'z2_7', z:'z2', t:2, scratch:'Identify the factor being MEASURED as the result (D = Data you measure).', q:'Maya tests how water temperature affects how fast an effervescent tablet dissolves. What is the DEPENDENT variable?', ch:['Time it takes the tablet to dissolve','Temperature of the water','Size of the beaker','Brand of the tablet'], ans:'Time it takes the tablet to dissolve', why:'Water temperature is what she changes (IV); the time to dissolve is the data she measures (DV).' },
+      { id:'z2_8', z:'z2', t:2, scratch:'List 2 things that MUST stay identical so the test is fair (Controlled Variables).', q:'In an experiment testing which fertilizer makes bean plants grow tallest, which factor MUST be a controlled variable (constant)?', ch:['Same amount of sunlight and water for every plant','Different pot sizes for each plant','Different types of seeds','Measuring some plants in inches and others in cm'], ans:'Same amount of sunlight and water for every plant', why:'Controlled variables (constants) must stay identical so only the fertilizer type affects plant growth.' },
+      { id:'z2_9', z:'z2', t:2, scratch:'Check what a Bar Graph compares vs. a Line Graph.', q:'A class compares how many milliliters of water 4 different sponge brands absorb. Which graph is BEST to display these results?', ch:['Bar graph','Line graph','Timeline','Weather map'], ans:'Bar graph', why:'Bar graphs are best for comparing separate categories (4 different sponge brands).' },
+      { id:'z2_10', z:'z2', t:2, scratch:'Remember the lab tip for using a triple-beam or pan balance accurately.', q:'What must you do BEFORE placing a mineral sample on a pan balance or triple-beam balance?', ch:['Zero the balance first','Fill it with 50 mL of water','Warm it up with a lamp','Start at the 10-gram mark'], ans:'Zero the balance first', why:'Zeroing the balance first ensures you measure only the object’s true mass.' },
+
+      { id:'z2_11', z:'z2', t:3, fr:'text', scratch:'Remember: I = I change it (Independent), D = Data I measure (Dependent).', q:'In an experiment testing if ball air pressure affects bounce height, what is the INDEPENDENT variable? (Short phrase):', accept:['air pressure','ball air pressure','pressure'], display:'Air pressure (of the ball)', why:'Air pressure is the one factor intentionally changed by the scientist.' },
+      { id:'z2_12', z:'z2', t:3, fr:'text', scratch:'What metric tool measures liquid volume in milliliters (mL)?', q:'Name the scientific tool used to measure liquid volume in milliliters (mL):', accept:['graduated cylinder','beaker','cylinder'], display:'Graduated cylinder (or Beaker)', why:'A graduated cylinder (or beaker) measures liquid volume in mL.' },
+      { id:'z2_13', z:'z2', t:3, fr:'text', scratch:'What metric unit is used on a thermometer in science class?', q:'What scientific tool measures temperature in degrees Celsius (°C)?', accept:['thermometer'], display:'Thermometer', why:'A thermometer measures temperature in °C.' },
+      { id:'z2_14', z:'z2', t:3, fr:'text', scratch:'Think: Line graph (over time), Bar graph (categories), or Pie graph (parts of a whole).', q:'Which type of graph best shows how a plant’s height changes over 10 days? Type the graph name:', accept:['line','line graph'], display:'Line graph', why:'A line graph tracks continuous change over time.' },
+
+      // ==================== ZONE 3: MATTER, ATOMS & PHASE CHANGES (14 Qs) ====================
+      { id:'z3_1', z:'z3', t:1, q:'Which of the following is NOT an example of matter?', ch:['Light from a stadium floodlight','Air inside a soccer ball','Liquid water in a bottle','A steel goal post'], ans:'Light from a stadium floodlight', clue:'Matter must have mass and take up space. Light, heat, and sound are forms of energy!', why:'Light, heat, and sound are energy—they have no mass and take up no space.' },
+      { id:'z3_2', z:'z3', t:1, q:'Which substance is an ELEMENT (made of only one type of atom)?', ch:['Gold','Water (H2O)','Salt water','Air'], ans:'Gold', clue:'Elements are pure substances with just ONE kind of atom (like Carbon, Gold, Oxygen, Helium).', why:'Gold is a pure element; water (H2O), salt water, and air contain multiple kinds of atoms/substances.' },
+      { id:'z3_3', z:'z3', t:1, q:'Which state of matter has NO definite shape, but DOES have a definite volume?', ch:['Liquid','Solid','Gas','Energy'], ans:'Liquid', clue:'It takes the shape of its container, yet takes up the exact same amount of space.', why:'Liquids take the shape of their container while keeping a definite volume.' },
+      { id:'z3_4', z:'z3', t:1, q:'Water droplets forming on the outside of an ice-cold glass is an example of:', ch:['Condensation','Evaporation','Melting','Freezing'], ans:'Condensation', clue:'Invisible water vapor (gas) cools down and turns back into liquid droplets!', why:'Condensation is the phase change from Gas → Liquid when heat is removed.' },
+      { id:'z3_5', z:'z3', t:1, q:'Which example is a CHEMICAL change (creates a brand-new substance)?', ch:['Iron rusting on an old gate','Cutting a wooden board in half','Dissolving sugar in tea','Freezing juice into a popsicle'], ans:'Iron rusting on an old gate', clue:'Physical changes alter look or state; chemical changes create brand-new substances.', why:'Rusting iron creates a brand-new substance (iron oxide) with different properties.' },
+
+      { id:'z3_6', z:'z3', t:2, scratch:'Jot down: Solid = tightly packed vibrating; Liquid = close & sliding; Gas = far apart & fast.', q:'How do the particles in a GAS behave compared to particles in a SOLID?', ch:['Gas particles are spread far apart and move rapidly in all directions.','Gas particles are packed tightly and vibrate in fixed spots.','Gas particles never move at all.','Solid particles expand to fill any room.'], ans:'Gas particles are spread far apart and move rapidly in all directions.', why:'Gases have no definite shape or volume because their particles spread far apart and move rapidly.' },
+      { id:'z3_7', z:'z3', t:2, scratch:'Check on paper: Liquid → Gas. Is heat ADDED or REMOVED?', q:'A rain puddle dries up on a sunny soccer field. Which phase change occurred, and what happened to heat energy?', ch:['Evaporation; heat energy was added','Condensation; heat energy was removed','Freezing; heat energy was removed','Melting; heat energy was added'], ans:'Evaporation; heat energy was added', why:'Evaporation changes Liquid → Gas when heat energy is added.' },
+      { id:'z3_8', z:'z3', t:2, scratch:'Ask: Does melting ice create a new substance, or is it still H2O?', q:'Why is melting an ice cube considered a PHYSICAL change instead of a chemical change?', ch:['It is still water (H2O) and can be reversed by freezing.','It creates a brand-new gas that cannot be reversed.','It destroys the water molecules completely.','It changes oxygen into carbon.'], ans:'It is still water (H2O) and can be reversed by freezing.', why:'All phase changes (melting, freezing, evaporation, condensation) are reversible physical changes.' },
+      { id:'z3_9', z:'z3', t:2, scratch:'Distinguish Atoms vs. Molecules on scratch paper.', q:'What is formed when two or more atoms join together chemically?', ch:['A molecule','An opinion','A meniscus','A barometer'], ans:'A molecule', why:'Atoms are tiny building blocks; when two or more atoms bond chemically, they form a molecule.' },
+      { id:'z3_10', z:'z3', t:2, scratch:'Check each choice: which one forms ash, smoke, or a brand-new substance?', q:'Which pair contains ONLY chemical changes?', ch:['Burning firewood and baking bread','Tearing paper and melting butter','Freezing water and chopping carrots','Dissolving salt and bending wire'], ans:'Burning firewood and baking bread', why:'Burning wood and baking bread both create brand-new substances that cannot be simply reversed.' },
+
+      { id:'z3_11', z:'z3', t:3, fr:'text', scratch:'Gas → Liquid when cooled. Write the exact phase-change name.', q:'What is the name of the phase change when water vapor (gas) cools into liquid water droplets?', accept:['condensation'], display:'Condensation', why:'Condensation changes Gas → Liquid as heat is removed.' },
+      { id:'z3_12', z:'z3', t:3, fr:'text', scratch:'Solid → Liquid when heated. Write the exact phase-change name.', q:'What is the name of the phase change when a solid warms up and turns into a liquid?', accept:['melting'], display:'Melting', why:'Melting changes Solid → Liquid as heat is added.' },
+      { id:'z3_13', z:'z3', t:3, fr:'text', scratch:'Ask: Is it still wood/water/paper (Physical), or a brand-new substance (Chemical)?', q:'A campfire burns wooden logs into ash and smoke. Is this a PHYSICAL or CHEMICAL change? Type one word:', accept:['chemical','chemical change'], display:'Chemical', why:'Burning wood creates new substances (ash and smoke), making it a chemical change.' },
+      { id:'z3_14', z:'z3', t:3, fr:'text', scratch:'Remember: Matter has mass and takes up space; heat/light/sound do not.', q:'Does sound from a referee whistle count as MATTER or ENERGY? Type one word:', accept:['energy'], display:'Energy', why:'Sound has no mass and takes up no space—it is a form of energy, not matter.' },
+
+      // ==================== ZONE 4: DENSITY, BUOYANCY & MIXTURES (14 Qs) ====================
+      { id:'z4_1', z:'z4', t:1, q:'What is the formula for calculating Density?', ch:['Density = Mass ÷ Volume','Density = Mass × Volume','Density = Volume ÷ Mass','Density = Mass + Volume'], ans:'Density = Mass ÷ Volume', clue:'Density measures how much mass is packed into each cubic centimeter (g/cm³).', why:'Density = Mass ÷ Volume (g/cm³).' },
+      { id:'z4_2', z:'z4', t:1, q:'Liquid water has a density of 1 g/cm³. An oak block has a density of 0.7 g/cm³. What will happen when you place the oak block in water?', ch:['It will float because it is less dense than water','It will sink because it is wood','It will sink because 0.7 is greater than 1','It will dissolve into a solution'], ans:'It will float because it is less dense than water', clue:'Compare 0.7 g/cm³ to water’s density of 1 g/cm³.', why:'Objects LESS dense than water (< 1 g/cm³) float!' },
+      { id:'z4_3', z:'z4', t:1, q:'Which of the following is a SOLUTION (a special mixture where one substance dissolves evenly throughout)?', ch:['Salt water','Trail mix','Sand and iron filings','Pebbles in water'], ans:'Salt water', clue:'In a solution, you cannot see the separate dissolved parts.', why:'Salt dissolves evenly in water to form a solution, while trail mix and sand/iron stay visibly separate.' },
+      { id:'z4_4', z:'z4', t:1, q:'What is BUOYANCY?', ch:['The upward push of a fluid on an object','The weight of air in the sky','The speed of wind during a storm','The melting point of ice'], ans:'The upward push of a fluid on an object', clue:'Buoyancy helps less-dense objects stay afloat in water.', why:'Buoyancy is the upward push of a fluid on an object and depends largely on relative density.' },
+      { id:'z4_5', z:'z4', t:1, q:'What happens to the substances in a physical MIXTURE like salad or trail mix?', ch:['They keep most of their original physical properties and can be separated physically.','They turn into a brand-new chemical element.','They can never be separated again.','They lose all of their mass.'], ans:'They keep most of their original physical properties and can be separated physically.', clue:'Mixtures are physically combined, not chemically reacted.', why:'In a mixture, substances keep most of their original properties and can be separated by physical means.' },
+
+      { id:'z4_6', z:'z4', t:2, scratch:'Write D = M ÷ V on your scratch paper: 75 ÷ 25 = ? Then compare to water (1 g/cm³).', q:'A metal bolt has a mass of 75 g and a volume of 25 cm³. What is its density, and will it float or sink in water?', ch:['3 g/cm³; it will sink','3 g/cm³; it will float','0.3 g/cm³; it will float','50 g/cm³; it will sink'], ans:'3 g/cm³; it will sink', why:'D = 75 g ÷ 25 cm³ = 3 g/cm³. Since 3 > 1, it is denser than water and sinks.' },
+      { id:'z4_7', z:'z4', t:2, scratch:'Write D = M ÷ V on scratch paper: 18 ÷ 36 = ? Compare to 1 g/cm³.', q:'A foam ball has a mass of 18 g and a volume of 36 cm³. What is its density, and will it float or sink?', ch:['0.5 g/cm³; it will float','2 g/cm³; it will sink','0.5 g/cm³; it will sink','18 g/cm³; it will float'], ans:'0.5 g/cm³; it will float', why:'D = 18 g ÷ 36 cm³ = 0.5 g/cm³. Since 0.5 < 1, it floats!' },
+      { id:'z4_8', z:'z4', t:2, scratch:'Remember: Sinking or floating depends on DENSITY, not color or size!', q:'A tiny pebble sinks in a pond, while a huge wooden log floats. Why?', ch:['The pebble is denser than water, while the wooden log is less dense than water.','The log is bigger, and bigger objects always float.','The pebble is darker in color.','Water pushes harder on heavy rocks.'], ans:'The pebble is denser than water, while the wooden log is less dense than water.', why:'Floating or sinking depends on relative density compared to water (1 g/cm³), regardless of size or color.' },
+      { id:'z4_9', z:'z4', t:2, scratch:'Think: Which tool physically separates magnetic iron filings from non-magnetic sand?', q:'A student mixes sand and iron filings in a bowl. What type of combination is this, and how can it best be separated?', ch:['A mixture; separate it physically using a magnet','A solution; it cannot be separated','A chemical change; burn the sand','An element; freeze it'], ans:'A mixture; separate it physically using a magnet', why:'Sand and iron filings form a physical mixture; a magnet pulls out the iron filings easily.' },
+      { id:'z4_10', z:'z4', t:2, scratch:'Calculate D = 144 ÷ 36 on scratch paper before choosing!', q:'A brass weight has a mass of 144 g and a volume of 36 cm³. What is its density?', ch:['4 g/cm³','3 g/cm³','108 g/cm³','0.25 g/cm³'], ans:'4 g/cm³', why:'D = 144 g ÷ 36 cm³ = 4 g/cm³.' },
+
+      { id:'z4_11', z:'z4', t:3, fr:'density_fs', scratch:'Calculate D = M ÷ V (60 ÷ 15) on scratch paper, then pick Float or Sink (water = 1 g/cm³)!', q:'A stone has a mass of 60 g and a volume of 15 cm³. Enter its density (in g/cm³) AND choose Float or Sink:', numAns:'4', fsAns:'Sink', display:'4 g/cm³ — Sink', why:'D = 60 ÷ 15 = 4 g/cm³. Because 4 > 1, the stone sinks!' },
+      { id:'z4_12', z:'z4', t:3, fr:'density_fs', scratch:'Calculate D = M ÷ V (20 ÷ 40) on scratch paper, then pick Float or Sink!', q:'A cork block has a mass of 20 g and a volume of 40 cm³. Enter its density (in g/cm³) AND choose Float or Sink:', numAns:'0.5', fsAns:'Float', display:'0.5 g/cm³ — Float', why:'D = 20 ÷ 40 = 0.5 g/cm³. Because 0.5 < 1, the cork floats!' },
+      { id:'z4_13', z:'z4', t:3, fr:'num', scratch:'Reverse formula! Mass = Density × Volume → calculate 2.5 × 20 on scratch paper.', q:'An aluminum bar has a density of 2.5 g/cm³ and a volume of 20 cm³. What is its MASS in grams?', accept:['50'], display:'50 g', why:'Mass = Density × Volume = 2.5 × 20 = 50 grams.' },
+      { id:'z4_14', z:'z4', t:3, fr:'num', scratch:'Reverse formula! Volume = Mass ÷ Density → calculate 90 ÷ 1.5 on scratch paper.', q:'A crystal has a mass of 90 g and a density of 1.5 g/cm³. What is its VOLUME in cm³?', accept:['60'], display:'60 cm³', why:'Volume = Mass ÷ Density = 90 ÷ 1.5 = 60 cm³.' },
+
+      // ==================== ZONE 5: ATMOSPHERE, CLIMATE & WEATHER TOOLS (14 Qs) ====================
+      { id:'z5_1', z:'z5', t:1, q:'In which lowest layer of Earth’s atmosphere do almost all clouds, wind, rain, and weather happen?', ch:['Troposphere','Core','Mantle','Outer Space'], ans:'Troposphere', clue:'It is the lowest layer right where we live!', why:'The troposphere is the lowest layer of the atmosphere where nearly all weather occurs.' },
+      { id:'z5_2', z:'z5', t:1, q:'What is the MAIN source of energy that drives Earth’s weather and climate?', ch:['The Sun','Ocean waves','Wind vanes','The Moon'], ans:'The Sun', clue:'Uneven heating from this energy source causes air to warm, rise, and create wind.', why:'The Sun heats Earth’s surface unevenly, driving air movement, wind, and weather systems.' },
+      { id:'z5_3', z:'z5', t:1, q:'Which weather instrument measures WIND SPEED?', ch:['Anemometer','Wind vane','Barometer','Rain gauge'], ans:'Anemometer', clue:'A wind vane shows direction; this spinning-cup tool measures SPEED.', why:'An anemometer measures wind speed, while a wind vane measures wind direction.' },
+      { id:'z5_4', z:'z5', t:1, q:'Which two gases make up most of Earth’s atmosphere?', ch:['Nitrogen and oxygen','Helium and gold','Carbon and iron','Steam and smoke'], ans:'Nitrogen and oxygen', clue:'Think of the blanket of gases surrounding Earth.', why:'Earth’s atmosphere is mostly nitrogen and oxygen.' },
+      { id:'z5_5', z:'z5', t:1, q:'Which statement describes WEATHER rather than climate?', ch:['Tomorrow afternoon will be 74°F with light rain showers.','This rainforest averages 80 inches of rain per year over 30 years.','Polar regions stay freezing cold over decades.','Coastal cities have mild winters century after century.'], ans:'Tomorrow afternoon will be 74°F with light rain showers.', clue:'Weather is short-term (today/tomorrow); climate is 30+ year averages.', why:'Weather describes short-term atmospheric conditions over hours or days.' },
+
+      { id:'z5_6', z:'z5', t:2, scratch:'Compare short-term (hours/days = Weather) vs. long-term (30+ years = Climate) on paper.', q:'Which statement describes CLIMATE rather than weather?', ch:['Over the past 40 years, this region has averaged hot, dry summers and 12 inches of rain per year.','A cold front will bring gusty winds tonight.','This morning’s temperature dropped to 48°F.','Two inches of rain fell during yesterday’s storm.'], ans:'Over the past 40 years, this region has averaged hot, dry summers and 12 inches of rain per year.', why:'Climate is the long-term average weather pattern measured over 30 years or more.' },
+      { id:'z5_7', z:'z5', t:2, scratch:'Recall the 3 main influences on Climate: Latitude, Elevation, and Proximity to Oceans.', q:'Why does a city near the equator have a much warmer climate than a city near the North Pole?', ch:['Latitude: areas near the equator receive more direct sunlight year-round.','Cities near the equator have more anemometers.','The North Pole has no atmosphere.','Wind vanes blow warm air away from the poles.'], ans:'Latitude: areas near the equator receive more direct sunlight year-round.', why:'Latitude (distance from the equator) controls how directly solar energy hits a region.' },
+      { id:'z5_8', z:'z5', t:2, scratch:'Match each tool: Barometer = air pressure; Wind vane = direction; Rain gauge = precipitation.', q:'A meteorologist wants to know WHICH DIRECTION the wind is blowing from to track an incoming front. Which tool should they check?', ch:['Wind vane','Anemometer','Rain gauge','Barometer'], ans:'Wind vane', why:'A wind vane shows wind direction (N, S, E, W) where the wind is blowing from.' },
+      { id:'z5_9', z:'z5', t:2, scratch:'Think: What does a rain gauge measure?', q:'After a weekend thunderstorm, a student checks a cylindrical tube marked in millimeters outdoors. What tool is this and what does it measure?', ch:['Rain gauge; amount of liquid precipitation','Barometer; air pressure','Anemometer; wind speed','Thermometer; air temperature'], ans:'Rain gauge; amount of liquid precipitation', why:'A rain gauge measures how much liquid precipitation fell (in inches or mm).' },
+      { id:'z5_10', z:'z5', t:2, scratch:'Trace the chain: Sun heats Earth unevenly → warm air rises → air moves = ?', q:'How does uneven heating from the Sun create wind on Earth?', ch:['Warm air rises and cooler air moves in to take its place.','Sunlight freezes all ocean water.','The Sun pulls air into outer space.','Clouds push the Sun across the sky.'], ans:'Warm air rises and cooler air moves in to take its place.', why:'Uneven solar heating causes warm air to rise and cooler air to rush in, creating wind.' },
+
+      { id:'z5_11', z:'z5', t:3, fr:'text', scratch:'Lowest layer of Earth’s atmosphere where weather happens.', q:'What is the name of the lowest layer of Earth’s atmosphere where almost all weather takes place?', accept:['troposphere'], display:'Troposphere', why:'The troposphere is the lowest atmospheric layer where clouds, wind, and rain occur.' },
+      { id:'z5_12', z:'z5', t:3, fr:'text', scratch:'Tool that measures AIR PRESSURE (weight of air pushing down).', q:'Name the weather instrument that measures air pressure:', accept:['barometer'], display:'Barometer', why:'A barometer measures air pressure to help predict storms or clear skies.' },
+      { id:'z5_13', z:'z5', t:3, fr:'text', scratch:'Tool that measures WIND SPEED (not direction!).', q:'Name the weather instrument that measures wind speed:', accept:['anemometer'], display:'Anemometer', why:'An anemometer measures how fast the wind is blowing.' },
+      { id:'z5_14', z:'z5', t:3, fr:'text', scratch:'Short-term (today) = Weather; 30+ year average = Climate.', q:'The average weather pattern of a region measured over 30 years or more is called its ____. Type one word:', accept:['climate'], display:'Climate', why:'Climate is the long-term (30+ year) average weather pattern of an area.' },
+
+      // ==================== ZONE 6: CLOUDS, FRONTS & STORM DEFENSE (14 Qs) ====================
+      { id:'z6_1', z:'z6', t:1, q:'Puffy, white cotton-ball clouds with flat bottoms that usually signal fair, sunny weather are called:', ch:['Cumulus clouds','Tornado funnels','Cold fronts','Barometers'], ans:'Cumulus clouds', clue:'Think of classic puffy white clouds on a pleasant afternoon.', why:'Cumulus clouds are puffy cotton-ball clouds with flat bottoms that usually indicate fair weather.' },
+      { id:'z6_2', z:'z6', t:1, diagram:'hlmap', q:'Look at the weather map. City A is under a High-Pressure System (H). What weather is City A most likely having?', ch:['Calm, clear, sunny skies','A severe thunderstorm','Heavy snow and hail','A tornado'], ans:'Calm, clear, sunny skies', clue:'High pressure (H) = cool, sinking air that prevents clouds from forming.', why:'High-pressure systems bring cool, sinking air and calm, clear, sunny skies.' },
+      { id:'z6_3', z:'z6', t:1, diagram:'barometer', q:'A barometer shows air pressure dropping rapidly from 1020 mb to 995 mb as dark clouds build. What is most likely coming?', ch:['An approaching storm system','A week of clear sunshine','Calm, dry high pressure','No change in weather'], ans:'An approaching storm system', clue:'Falling air pressure signals a Low-Pressure system.', why:'Rapidly falling air pressure with building clouds warns that a storm system is approaching.' },
+      { id:'z6_4', z:'z6', t:1, q:'Which of the following is an example of SEVERE weather?', ch:['A hurricane or flash flood','A gentle afternoon breeze','A partly cloudy morning','A light 2-minute drizzle'], ans:'A hurricane or flash flood', clue:'Severe weather can be dangerous and requires safety preparation.', why:'Tornadoes, hurricanes, severe thunderstorms, blizzards, and flash floods are severe weather.' },
+      { id:'z6_5', z:'z6', t:1, q:'Why do meteorologists study data from weather tools, radar, and satellites?', ch:['To recognize patterns and predict future weather so communities stay safe','To stop the Sun from shining','To change a city’s latitude','To turn salt water into fresh water'], ans:'To recognize patterns and predict future weather so communities stay safe', clue:'Forecasting gives families time to prepare!', why:'Analyzing weather patterns lets meteorologists warn communities ahead of storms.' },
+
+      { id:'z6_6', z:'z6', t:2, scratch:'Trace a Cold Front on paper: fast cold air pushes UNDER warm air → warm air forced UP fast → ?', q:'What happens when a fast-moving COLD FRONT pushes underneath a warm air mass?', ch:['Warm air is forced up rapidly, bringing sudden thunderstorms, strong winds, and cooler temperatures afterward.','Skies turn instantly sunny and temperatures rise 20°F.','Air sinks slowly and stops all wind.','The atmosphere disappears.'], ans:'Warm air is forced up rapidly, bringing sudden thunderstorms, strong winds, and cooler temperatures afterward.', why:'Cold fronts force warm moist air upward quickly, triggering thunderstorms and cooler air behind the front.' },
+      { id:'z6_7', z:'z6', t:2, scratch:'Compare H (sinking air) vs. L (rising warm moist air).', q:'Why does a Low-Pressure System (L) usually bring clouds, rain, and storms?', ch:['Warm, moist air rises and cools to form clouds and precipitation.','Cool air sinks and dries out the sky.','Low pressure means there is no water vapor in the air.','High-speed sunlight melts the clouds.'], ans:'Warm, moist air rises and cools to form clouds and precipitation.', why:'In a Low-Pressure system, warm moist air rises, cools, and condenses into clouds and rain.' },
+      { id:'z6_8', z:'z6', t:2, scratch:'Check what belongs in a family severe-weather emergency kit.', q:'Which set of items is BEST to include in a family severe-weather emergency kit?', ch:['Water, flashlight, extra batteries, and a first-aid kit','Soccer cleats, confetti, and ice cream','Only a kite and sunglasses','A metal umbrella and roller skates'], ans:'Water, flashlight, extra batteries, and a first-aid kit', why:'Emergency kits should contain water, a flashlight, batteries, and first-aid supplies.' },
+      { id:'z6_9', z:'z6', t:2, scratch:'Think: Where is the safest place inside a home during a tornado warning?', q:'A tornado warning is issued for your neighborhood. What is the safest immediate action?', ch:['Move to an interior, windowless room or basement shelter immediately.','Stand next to a large glass window to watch the clouds.','Go outside to check the wind vane.','Wait until the rain stops before making a plan.'], ans:'Move to an interior, windowless room or basement shelter immediately.', why:'Moving to an interior windowless room or basement protects you from flying glass and debris.' },
+      { id:'z6_10', z:'z6', t:2, scratch:'Check: Rising air pressure = ? Falling air pressure = ?', q:'Over 12 hours, a school barometer rises steadily from 998 mb to 1022 mb. What weather change is most likely?', ch:['Skies will clear up and become calm and sunny.','A severe blizzard is starting right now.','A low-pressure hurricane is arriving.','Thunderstorms will intensify all week.'], ans:'Skies will clear up and become calm and sunny.', why:'Rising air pressure signals an incoming High-Pressure system with clear, calm skies.' },
+
+      { id:'z6_11', z:'z6', t:3, fr:'text', scratch:'Puffy white cotton-ball clouds with flat bottoms → fair weather.', q:'What is the name of the puffy, white cotton-ball clouds with flat bottoms that usually indicate fair, sunny weather?', accept:['cumulus','cumulus clouds'], display:'Cumulus clouds', why:'Cumulus clouds are puffy white clouds with flat bottoms signaling fair weather.' },
+      { id:'z6_12', z:'z6', t:3, fr:'text', scratch:'H = High pressure (clear); L = Low pressure (storms).', q:'Does a HIGH-pressure system or a LOW-pressure system bring rising warm moist air, clouds, and storms? Type HIGH or LOW:', accept:['low','low pressure','low-pressure'], display:'Low-pressure', why:'Low-pressure systems cause warm moist air to rise and cool into clouds and storms.' },
+      { id:'z6_13', z:'z6', t:3, fr:'text', scratch:'Fast cold air pushes under warm air → sudden thunderstorms & cooler weather.', q:'What type of weather front forms when a fast-moving cold air mass pushes underneath a warm air mass? (Two words):', accept:['cold front'], display:'Cold front', why:'A cold front pushes under warm air, forcing it up rapidly to create thunderstorms and cooler temperatures.' },
+      { id:'z6_14', z:'z6', t:3, fr:'text', scratch:'Name one essential item from a severe-weather emergency kit (e.g., water, flashlight, batteries, first-aid).', q:'Name ONE essential supply every family should pack in a severe-weather emergency kit:', accept:['water','flashlight','batteries','first aid','first-aid','first aid kit','radio','food'], display:'Water, flashlight, batteries, or first-aid kit', why:'A preparedness kit includes water, flashlight, batteries, and first-aid supplies.' }
+    ];
+
+    // =========================================================================
+    // 4. 18 UNLOCKABLE SQUAD PLAYERS, 3 FORMATIONS & 4 PITCH THEMES
+    // =========================================================================
+    const SQUAD = [
+      { id:'p1', name:'Keeper Kelvin', role:'GK', atk:35, def:92, iq:85, col:'#f59e0b' },
+      { id:'p2', name:'Goalie Gauge', role:'GK', atk:30, def:95, iq:88, col:'#eab308' },
+      { id:'p3', name:'Sweeper Silica', role:'DEF', atk:52, def:88, iq:84, col:'#38bdf8' },
+      { id:'p4', name:'Center-Back Cobalt', role:'DEF', atk:50, def:91, iq:86, col:'#0ea5e9' },
+      { id:'p5', name:'Fullback Front', role:'DEF', atk:64, def:86, iq:83, col:'#0284c7' },
+      { id:'p6', name:'Defender Density', role:'DEF', atk:58, def:94, iq:90, col:'#0369a1' },
+      { id:'p7', name:'Wall Tungsten', role:'DEF', atk:48, def:96, iq:85, col:'#2563eb' },
+      { id:'p8', name:'Midfield Barometer', role:'MID', atk:80, def:78, iq:92, col:'#22c55e' },
+      { id:'p9', name:'Pivot Proton', role:'MID', atk:82, def:80, iq:90, col:'#16a34a' },
+      { id:'p10', name:'Maestro Meniscus', role:'MID', atk:79, def:76, iq:94, col:'#15803d' },
+      { id:'p11', name:'Anchor Atom', role:'MID', atk:75, def:85, iq:89, col:'#10b981' },
+      { id:'p12', name:'Engine Isobar', role:'MID', atk:84, def:77, iq:91, col:'#059669' },
+      { id:'p13', name:'Tactician Tropos', role:'MID', atk:86, def:79, iq:95, col:'#14b8a6' },
+      { id:'p14', name:'Striker Vector', role:'FWD', atk:94, def:52, iq:87, col:'#ef4444' },
+      { id:'p15', name:'Winger Nimbus', role:'FWD', atk:91, def:58, iq:88, col:'#f97316' },
+      { id:'p16', name:'Forward Friction', role:'FWD', atk:90, def:60, iq:85, col:'#ec4899' },
+      { id:'p17', name:'Captain Cumulus', role:'FWD', atk:93, def:62, iq:92, col:'#a855f7' },
+      { id:'p18', name:'Apex Anemometer', role:'FWD', atk:97, def:55, iq:94, col:'#f43f5e' }
+    ];
+
+    const FORMATIONS = {
+      '2-3-1': {
+        name: '2-3-1 Attack',
+        slots: [
+          { id:'s0', role:'GK', x:12, y:50 },
+          { id:'s1', role:'DEF', x:30, y:30 }, { id:'s2', role:'DEF', x:30, y:70 },
+          { id:'s3', role:'MID', x:56, y:20 }, { id:'s4', role:'MID', x:54, y:50 }, { id:'s5', role:'MID', x:56, y:80 },
+          { id:'s6', role:'FWD', x:82, y:50 }
+        ]
+      },
+      '3-2-1': {
+        name: '3-2-1 Fortress',
+        slots: [
+          { id:'s0', role:'GK', x:12, y:50 },
+          { id:'s1', role:'DEF', x:30, y:20 }, { id:'s2', role:'DEF', x:28, y:50 }, { id:'s3', role:'DEF', x:30, y:80 },
+          { id:'s4', role:'MID', x:56, y:33 }, { id:'s5', role:'MID', x:56, y:67 },
+          { id:'s6', role:'FWD', x:82, y:50 }
+        ]
+      },
+      '2-2-2': {
+        name: '2-2-2 Diamond',
+        slots: [
+          { id:'s0', role:'GK', x:12, y:50 },
+          { id:'s1', role:'DEF', x:30, y:32 }, { id:'s2', role:'DEF', x:30, y:68 },
+          { id:'s3', role:'MID', x:54, y:26 }, { id:'s4', role:'MID', x:54, y:74 },
+          { id:'s5', role:'FWD', x:80, y:34 }, { id:'s6', role:'FWD', x:80, y:66 }
+        ]
+      }
+    };
+
+    const PITCH_THEMES = [
+      { id:'emerald', name:'Floodlight Emerald', min:800, bg:'#14532d', stripe:'#166534', line:'#dcfce7' },
+      { id:'midnight', name:'Midnight Tactical', min:950, bg:'#0f172a', stripe:'#1e293b', line:'#38bdf8' },
+      { id:'alpine', name:'Alpine Frost', min:1100, bg:'#0e7490', stripe:'#155e75', line:'#e0f2fe' },
+      { id:'championship', name:'Golden Championship', min:1300, bg:'#1c1917', stripe:'#292524', line:'#facc15' }
+    ];
+
+    // =========================================================================
+    // 5. 16 MATHEMATICALLY VERIFIED SET-PIECE LOGIC PUZZLES (6 cols x 5 rows)
+    //    Cols: 0..5 (Col 5 rows 1,2,3 = Goal!), Rows: 0..4
+    //    Straight pass/shot: dr===0 || dc===0 || |dr|===|dc|, no blocker between.
+    //    Lob Specialist (lob:true): ALSO allowed Knight-jump |dr|*|dc|===2!
+    // =========================================================================
+    const SET_PIECES = [
+      { id:1, name:'Clean Through-Ball', par:2, ball:[2,1], gk:[2,5], mates:[[2,1,false],[1,3,false]], defs:[[2,3]], hint:[1,3] },
+      { id:2, name:'Diagonal Switch', par:2, ball:[4,1], gk:[1,5], mates:[[4,1,false],[3,3,false]], defs:[[3,2],[2,4]], hint:[3,3] },
+      { id:3, name:'Back-Post Tap-In', par:2, ball:[0,2], gk:[3,5], mates:[[0,2,false],[1,3,false]], defs:[[1,2],[2,4]], hint:[1,3] },
+      { id:4, name:'Lob Over the Wall', par:2, ball:[2,1], gk:[2,5], mates:[[2,1,true],[1,3,false]], defs:[[2,2],[1,2],[3,2]], hint:[1,3] },
+      { id:5, name:'Give-and-Go Triangle', par:3, ball:[4,0], gk:[2,5], mates:[[4,0,false],[4,2,false],[1,2,false]], defs:[[3,1],[2,2],[2,3]], hint:[4,2] },
+      { id:6, name:'Corner Flag Cutback', par:3, ball:[0,1], gk:[1,5], mates:[[0,1,false],[0,3,false],[3,3,false]], defs:[[1,2],[2,4]], hint:[0,3] },
+      { id:7, name:'Knight-Lob Wing', par:2, ball:[4,2], gk:[1,5], mates:[[4,2,true],[3,4,false]], defs:[[3,3],[4,3],[2,4]], hint:[3,4] },
+      { id:8, name:'Center-Line Split', par:3, ball:[2,0], gk:[3,5], mates:[[2,0,false],[0,2,false],[1,3,false]], defs:[[2,1],[1,1],[2,3]], hint:[0,2] },
+      { id:9, name:'Double Diagonal', par:3, ball:[0,0], gk:[2,5], mates:[[0,0,false],[3,3,false],[1,3,false]], defs:[[1,2],[2,4],[3,4]], hint:[3,3] },
+      { id:10, name:'Lob Into the Box', par:3, ball:[1,0], gk:[3,5], mates:[[1,0,true],[2,2,false],[1,3,false]], defs:[[1,1],[2,1],[2,3],[2,4]], hint:[2,2] },
+      { id:11, name:'Far-Side Overlap', par:3, ball:[4,1], gk:[1,5], mates:[[4,1,false],[2,1,false],[3,2,false]], defs:[[3,1],[3,3],[2,4]], hint:[2,1] },
+      { id:12, name:'Twin Lob Counter', par:3, ball:[4,0], gk:[2,5], mates:[[4,0,true],[3,2,true],[1,3,false]], defs:[[3,1],[4,1],[2,2],[2,3],[3,3]], hint:[3,2] },
+      { id:13, name:'Box-Edge Laser', par:3, ball:[0,2], gk:[1,5], mates:[[0,2,false],[3,2,false],[3,4,false]], defs:[[1,3],[2,3],[2,4]], hint:[3,2] },
+      { id:14, name:'Midfield Diamond', par:3, ball:[2,0], gk:[1,5], mates:[[2,0,false],[4,2,false],[3,3,false]], defs:[[2,2],[3,2],[2,4]], hint:[4,2] },
+      { id:15, name:'Lob & Finish', par:3, ball:[0,1], gk:[3,5], mates:[[0,1,true],[2,2,false],[2,4,false]], defs:[[1,1],[1,2],[1,3],[3,3]], hint:[2,2] },
+      { id:16, name:'Championship Tiki-Taka', par:4, ball:[4,0], gk:[2,5], mates:[[4,0,true],[2,1,false],[0,3,false],[1,4,false]], defs:[[3,0],[3,1],[2,2],[1,3],[2,4]], hint:[2,1] }
+    ];
+
+    // =========================================================================
+    // 6. PURE LOCALSTORAGE STATE (`science_striker_fc_v1`)
+    // =========================================================================
+    const STORE_KEY = 'science_striker_fc_v1';
+    let state = {
+      rating: 800,
+      streak: 0,
+      bestStreak: 0,
+      unlockedSquad: 2,
+      unlockedPuzzles: 1,
+      solvedPuzzles: [],
+      formation: '2-3-1',
+      pitchTheme: 'emerald',
+      pitchSlots: { s0: 'p1', s6: 'p14' },
+      shootoutUnlocked: false,
+      shootoutBest: 0,
+      zones: {},
+      missLog: [],
+      settings: { sprintLen: 4, requireScratch: true, muted: false }
+    };
+
+    function initZones() {
+      ZONES.forEach(z => {
+        if (!state.zones[z.id]) state.zones[z.id] = { tier: 1, stars: 0, mastered: false };
+      });
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed, settings: { ...state.settings, ...(parsed.settings || {}) } };
+        }
+      } catch (e) {}
+      initZones();
+    }
+
+    function saveState(refresh = true) {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (refresh) renderAll();
+    }
+
+    function getMult() {
+      if (state.streak >= 6) return 2.0;
+      if (state.streak >= 4) return 1.5;
+      if (state.streak >= 2) return 1.25;
+      return 1.0;
+    }
+
+    function masteredCount() {
+      return ZONES.filter(z => state.zones[z.id].mastered).length;
+    }
+
+    // =========================================================================
+    // 7. NAVIGATION & HUD RENDERING
+    // =========================================================================
+    let activeTab = 'train';
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2900);
+    }
+
+    function toggleSound() {
+      state.settings.muted = !state.settings.muted;
+      saveState(true);
+      if (!state.settings.muted) SFX.click();
+    }
+
+    function switchTab(tab) {
+      SFX.click();
+      activeTab = tab;
+      document.getElementById('view-quiz').classList.add('hidden');
+      document.getElementById('main-nav').classList.remove('hidden');
+      ['train', 'board', 'puzzles', 'shootout'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
+      });
+      if (tab === 'train') renderZones();
+      if (tab === 'board') renderBoard();
+      if (tab === 'puzzles') renderSetPieces();
+      if (tab === 'shootout') renderShootoutHub();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderAll() {
+      document.getElementById('hud-rating').textContent = `⭐ ${state.rating}`;
+      document.getElementById('hud-streak').textContent = `🔥 ${getMult()}x`;
+      document.getElementById('hud-squad').textContent = `👕 ${state.unlockedSquad}/18`;
+      document.getElementById('hud-puzzles').textContent = `⚽ ${state.solvedPuzzles.length}/16`;
+      document.getElementById('btn-sound').textContent = state.settings.muted ? '🔇' : '🔊';
+      if (activeTab === 'train') renderZones();
+      if (activeTab === 'board') renderBoard();
+      if (activeTab === 'puzzles') renderSetPieces();
+      if (activeTab === 'shootout') renderShootoutHub();
+    }
+
+    function renderZones() {
+      const grid = document.getElementById('zones-grid');
+      grid.innerHTML = '';
+      ZONES.forEach(z => {
+        const zs = state.zones[z.id];
+        const card = document.createElement('button');
+        card.className = `zone-card ${zs.mastered ? 'is-mastered' : ''}`;
+        card.onclick = () => {
+          SFX.whistle();
+          if (zs.mastered) showToast(`Review Mode: ${z.name} (Already Mastered!)`);
+          startZoneSprint(z.id);
+        };
+
+        const tierCells = [1, 2, 3].map(t => {
+          const done = zs.mastered || zs.tier > t;
+          const act = !zs.mastered && zs.tier === t;
+          const lbl = t === 1 ? 'T1 Warm' : (t === 2 ? 'T2 Paper' : 'T3 Exam');
+          const sub = done ? '✅ 2/2' : (act ? `⭐ ${zs.stars}/2` : '🔒 0/2');
+          return `<div class="tier-cell ${done ? 'done' : (act ? 'active' : '')}">${lbl}<br>${sub}</div>`;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="z-head">
+            <div class="z-icon">${z.icon}</div>
+            ${zs.mastered ? `<span class="mastered-badge">🔒 ✅ MASTERED</span>` : `<span class="z-tag">${z.unit.split(':')[0]}</span>`}
+          </div>
+          <div>
+            <div class="z-title">${z.name}</div>
+            <div class="z-desc">${z.desc}</div>
+            <div class="tier-row">${tierCells}</div>
+          </div>
+          <div class="z-foot">
+            <span style="color:var(--muted);">${zs.mastered ? 'Voluntary Review' : `Tier ${zs.tier} • Need ${2 - zs.stars} ⭐`}</span>
+            <span style="color:var(--lime);">${zs.mastered ? 'Replay →' : 'Train →'}</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 8. 3-TIER SPRINT & PENALTY SHOOTOUT ENGINE
+    // =========================================================================
+    let quiz = { isShootout: false, queue: [], idx: 0, ratingWon: 0, indepWins: 0, shootoutScore: 0 };
+    let qCtx = { q: null, usedClue: false, missed: false, scratchDone: false, fsChoice: '' };
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pickZoneQ(zoneId, usedIds) {
+      const zs = state.zones[zoneId];
+      const tier = zs.mastered ? 3 : zs.tier;
+      let pool = QUESTIONS.filter(q => q.z === zoneId && q.t === tier && !usedIds.includes(q.id));
+      if (pool.length === 0) pool = QUESTIONS.filter(q => q.z === zoneId && q.t === tier);
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function startZoneSprint(zoneId) {
+      const used = [], queue = [];
+      for (let i = 0; i < state.settings.sprintLen; i++) {
+        const q = pickZoneQ(zoneId, used);
+        used.push(q.id); queue.push(q);
+      }
+      launchQuiz(false, queue);
+    }
+
+    function startMixedSprint() {
+      SFX.whistle();
+      const unm = ZONES.filter(z => !state.zones[z.id].mastered);
+      const poolZ = unm.length > 0 ? unm : ZONES;
+      const used = [], queue = [];
+      for (let i = 0; i < state.settings.sprintLen; i++) {
+        const z = poolZ[Math.floor(Math.random() * poolZ.length)];
+        const q = pickZoneQ(z.id, used);
+        used.push(q.id); queue.push(q);
+      }
+      launchQuiz(false, queue);
+    }
+
+    function startPenaltyShootout() {
+      SFX.whistle();
+      const pool = shuffle(QUESTIONS.filter(q => q.t === 2 || q.t === 3)).slice(0, 10);
+      launchQuiz(true, pool);
+    }
+
+    function launchQuiz(isShootout, queue) {
+      quiz = { isShootout, queue, idx: 0, ratingWon: 0, indepWins: 0, shootoutScore: 0 };
+      document.getElementById('main-nav').classList.add('hidden');
+      ['train', 'board', 'puzzles', 'shootout'].forEach(t => document.getElementById(`view-${t}`).classList.add('hidden'));
+      document.getElementById('view-quiz').classList.remove('hidden');
+      loadQuizQuestion(queue[0]);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function exitQuiz() {
+      switchTab(quiz.isShootout ? 'shootout' : 'train');
+    }
+
+    function loadQuizQuestion(q) {
+      qCtx = { q, usedClue: false, missed: false, scratchDone: false, fsChoice: '' };
+      const zObj = ZONES.find(x => x.id === q.z);
+      const card = document.getElementById('q-card');
+      card.className = `q-card ${q.t === 2 ? 'tier-2' : (q.t === 3 ? 'tier-3' : '')}`;
+
+      document.getElementById('exam-ribbon').classList.toggle('hidden', q.t !== 3);
+      document.getElementById('quiz-hdr').textContent = quiz.isShootout ? '⚡ Penalty Shootout (Sudden Death)' : `${zObj.icon} ${zObj.name}`;
+      document.getElementById('quiz-count').textContent = `Question ${quiz.idx + 1} of ${quiz.queue.length}`;
+      document.getElementById('quiz-prog').style.width = `${((quiz.idx + 1) / quiz.queue.length) * 100}%`;
+
+      const tLbl = ['', 'Tier 1 • Academy Warm-Up', 'Tier 2 • Lab Paper Bridge', 'Tier 3 • Exam Mode'];
+      document.getElementById('q-pill').textContent = `${zObj.icon} ${zObj.name.split(':')[0]} • ${tLbl[q.t]}`;
+      document.getElementById('q-mult-pill').textContent = `Multiplier: ${getMult()}x`;
+
+      const diag = document.getElementById('q-diagram');
+      if (q.diagram && DIAGRAMS[q.diagram]) {
+        diag.innerHTML = DIAGRAMS[q.diagram];
+        diag.classList.remove('hidden');
+      } else {
+        diag.innerHTML = ''; diag.classList.add('hidden');
+      }
+
+      document.getElementById('q-prompt').textContent = q.q;
+
+      // Scratch Paper Mission on Tier 2 & Tier 3
+      const needScratch = state.settings.requireScratch && (q.t === 2 || q.t === 3) && !quiz.isShootout;
+      const sBox = document.getElementById('scratch-box');
+      if ((q.t === 2 || q.t === 3) && !quiz.isShootout) {
+        sBox.classList.remove('hidden');
+        sBox.classList.remove('checked');
+        document.getElementById('scratch-text').textContent = q.scratch || 'Work out your reasoning on scratch paper before answering.';
+        const sb = document.getElementById('btn-scratch');
+        sb.className = 'btn btn-gold';
+        sb.textContent = '✏️ I worked this out on scratch paper!';
+      } else {
+        sBox.classList.add('hidden');
+      }
+
+      document.getElementById('tools-row').classList.toggle('hidden', q.t !== 1);
+      document.getElementById('clue-box').classList.add('hidden');
+      document.getElementById('film-review').classList.add('hidden');
+      document.getElementById('feedback-bar').classList.add('hidden');
+
+      const grid = document.getElementById('choices-grid');
+      const frWrap = document.getElementById('fr-wrap');
+
+      if (q.t === 3) {
+        grid.classList.add('hidden');
+        frWrap.classList.remove('hidden');
+        frWrap.classList.toggle('locked', needScratch);
+        document.getElementById('btn-fr-submit').classList.remove('hidden');
+        renderFreeResponseInput(q);
+      } else {
+        frWrap.classList.add('hidden');
+        grid.classList.remove('hidden');
+        grid.classList.toggle('locked', needScratch);
+        grid.innerHTML = '';
+        shuffle(q.ch).forEach(txt => {
+          const row = document.createElement('div');
+          row.className = 'choice-row';
+          const btn = document.createElement('button');
+          btn.className = 'choice-btn';
+          btn.innerHTML = `<span class="c-lbl">${txt}</span>`;
+          btn.onclick = () => handleMCQ(row, btn, txt);
+          row.appendChild(btn);
+
+          if (q.t === 1) {
+            const xBtn = document.createElement('button');
+            xBtn.className = 'choice-x'; xBtn.textContent = '✕'; xBtn.title = 'Cross out';
+            xBtn.onclick = (e) => { e.stopPropagation(); if (!btn.disabled) { SFX.click(); row.classList.toggle('c-crossed'); } };
+            row.appendChild(xBtn);
+          }
+          grid.appendChild(row);
+        });
+      }
+    }
+
+    function confirmScratch() {
+      SFX.click();
+      qCtx.scratchDone = true;
+      document.getElementById('scratch-box').classList.add('checked');
+      const sb = document.getElementById('btn-scratch');
+      sb.className = 'btn btn-turf';
+      sb.textContent = '✅ Scratch Paper Ready!';
+      document.getElementById('choices-grid').classList.remove('locked');
+      document.getElementById('fr-wrap').classList.remove('locked');
+    }
+
+    function showClue() {
+      SFX.click();
+      if (!qCtx.usedClue) {
+        qCtx.usedClue = true;
+        state.streak = 0;
+        logMiss(qCtx.q, 'Used Tactical Clue', qCtx.q.ans);
+        saveState(false);
+        document.getElementById('hud-streak').textContent = '🔥 1.0x';
+      }
+      const box = document.getElementById('clue-box');
+      box.textContent = `💡 Tactical Clue: ${qCtx.q.clue}`;
+      box.classList.remove('hidden');
+    }
+
+    function renderFreeResponseInput(q) {
+      const host = document.getElementById('fr-input-host');
+      const kp = document.getElementById('fr-keypad');
+      if (q.fr === 'text') {
+        kp.classList.add('hidden');
+        host.innerHTML = `<input id="fr-inp" class="fr-input" type="text" placeholder="Type your answer..." autocomplete="off" autocorrect="off" spellcheck="false" />`;
+      } else if (q.fr === 'num') {
+        host.innerHTML = `<input id="fr-inp" class="fr-input mono" type="text" inputmode="decimal" placeholder="Enter number..." autocomplete="off" />`;
+        buildSciKeypad();
+        kp.classList.remove('hidden');
+      } else if (q.fr === 'density_fs') {
+        host.innerHTML = `
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <input id="fr-inp" class="fr-input mono" type="text" inputmode="decimal" placeholder="Density (g/cm³)..." autocomplete="off" />
+            <div class="dual-toggle">
+              <button type="button" id="fs-float" class="btn-fs" onclick="pickFS('Float')">⬆️ Float</button>
+              <button type="button" id="fs-sink" class="btn-fs" onclick="pickFS('Sink')">⬇️ Sink</button>
+            </div>
+          </div>`;
+        buildSciKeypad();
+        kp.classList.remove('hidden');
+      }
+      const inp = document.getElementById('fr-inp');
+      if (inp) inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !document.getElementById('fr-wrap').classList.contains('locked')) submitFreeResponse(); });
+    }
+
+    function pickFS(val) {
+      SFX.click();
+      qCtx.fsChoice = val;
+      document.getElementById('fs-float').classList.toggle('active', val === 'Float');
+      document.getElementById('fs-sink').classList.toggle('active', val === 'Sink');
+    }
+
+    function buildSciKeypad() {
+      const kp = document.getElementById('fr-keypad');
+      kp.innerHTML = '';
+      ['7','8','9','⌫','4','5','6','Clear','1','2','3','.','0'].forEach(k => {
+        const b = document.createElement('button');
+        b.className = `kp-key ${(k === '⌫' || k === 'Clear') ? 'util' : ''}`;
+        b.textContent = k;
+        b.onclick = () => {
+          SFX.click();
+          const inp = document.getElementById('fr-inp');
+          if (!inp) return;
+          if (k === 'Clear') inp.value = '';
+          else if (k === '⌫') inp.value = inp.value.slice(0, -1);
+          else if (inp.value.length < 10) inp.value += k;
+        };
+        kp.appendChild(b);
+      });
+    }
+
+    function submitFreeResponse() {
+      const q = qCtx.q;
+      const raw = (document.getElementById('fr-inp').value || '').trim();
+      if (!raw) { showToast('Enter your answer first!'); return; }
+
+      let isCorrect = false;
+      let studentDisp = raw;
+
+      if (q.fr === 'density_fs') {
+        if (!qCtx.fsChoice) { showToast('Tap Float or Sink too!'); return; }
+        studentDisp = `${raw} g/cm³ — ${qCtx.fsChoice}`;
+        const nVal = parseFloat(raw);
+        isCorrect = (!isNaN(nVal) && Math.abs(nVal - parseFloat(q.numAns)) < 0.001 && qCtx.fsChoice === q.fsAns);
+      } else if (q.fr === 'num') {
+        const nVal = parseFloat(raw);
+        isCorrect = q.accept.some(a => !isNaN(nVal) && Math.abs(nVal - parseFloat(a)) < 0.001);
+      } else {
+        const clean = raw.toLowerCase().replace(/[.,!?]+$/g, '').trim();
+        isCorrect = q.accept.some(a => clean === a || clean.includes(a));
+      }
+
+      document.getElementById('btn-fr-submit').classList.add('hidden');
+      if (isCorrect) {
+        SFX.goal();
+        handleCorrectWin(q, true);
+      } else {
+        SFX.miss();
+        state.streak = 0;
+        logMiss(q, `Typed "${studentDisp}"`, q.display);
+        saveState(false);
+        showFilmReview(studentDisp, q.display, q.why);
+      }
+    }
+
+    function handleMCQ(row, btn, tapped) {
+      if (btn.disabled) return;
+      const q = qCtx.q;
+      if (tapped === q.ans) {
+        document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+        row.classList.remove('c-crossed');
+        row.classList.add('c-correct', 'c-locked');
+        SFX.goal();
+        handleCorrectWin(q, !qCtx.usedClue && !qCtx.missed);
+      } else {
+        SFX.miss();
+        btn.disabled = true;
+        row.classList.add('c-wrong', 'c-locked', 'shake');
+        if (!qCtx.missed) {
+          qCtx.missed = true;
+          state.streak = 0;
+          logMiss(q, `Picked "${tapped}"`, q.ans);
+          saveState(false);
+          document.getElementById('hud-streak').textContent = '🔥 1.0x';
+        }
+        if (quiz.isShootout) {
+          document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+          showFilmReview(tapped, q.ans, q.why);
+        } else {
+          const box = document.getElementById('clue-box');
+          box.textContent = `⚽ Film Review Hint: ${q.clue || q.why}`;
+          box.classList.remove('hidden');
+        }
+      }
+    }
+
+    function showFilmReview(yours, correct, why) {
+      document.getElementById('fr-yours').textContent = `Your answer: ${yours}`;
+      document.getElementById('fr-correct').textContent = `Correct answer: ${correct}`;
+      document.getElementById('fr-why').textContent = `Why: ${why}`;
+      document.getElementById('film-review').classList.remove('hidden');
+
+      if (quiz.isShootout) {
+        if (quiz.shootoutScore > state.shootoutBest) state.shootoutBest = quiz.shootoutScore;
+        saveState(false);
+      }
+    }
+
+    function handleCorrectWin(q, independent) {
+      if (quiz.isShootout) {
+        quiz.shootoutScore += 1;
+        if (quiz.shootoutScore > state.shootoutBest) state.shootoutBest = quiz.shootoutScore;
+        state.rating += 15;
+        saveState(false);
+        document.getElementById('fb-title').textContent = `⚽ GOAL! Shootout Score: ${quiz.shootoutScore}/10`;
+        document.getElementById('fb-sub').textContent = '+15 Manager Rating!';
+        document.getElementById('btn-next').textContent = quiz.idx === quiz.queue.length - 1 ? 'Claim Cup! 🏆' : 'Next Penalty →';
+        document.getElementById('feedback-bar').classList.remove('hidden');
+        return;
+      }
+
+      const zs = state.zones[q.z];
+      const add = Math.round((q.t === 3 ? 20 : (q.t === 2 ? 15 : 10)) * (independent ? getMult() : 0.5));
+      state.rating += add;
+      quiz.ratingWon += add;
+
+      let msg = `+${add} Manager Rating!`;
+      if (independent) {
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        quiz.indepWins += 1;
+        if (!zs.mastered) {
+          zs.stars += 1;
+          if (zs.stars >= 2) {
+            if (zs.tier < 3) {
+              zs.tier += 1; zs.stars = 0;
+              msg += ` 🚀 Promoted to Tier ${zs.tier}!`;
+            } else {
+              zs.mastered = true; zs.stars = 2;
+              msg += ' 🏆 ZONE MASTERED!';
+              if (masteredCount() === 6) state.shootoutUnlocked = true;
+            }
+          } else {
+            msg += ` Independent Star ${zs.stars}/2 in Tier ${zs.tier}.`;
+          }
+        }
+      } else {
+        msg += ' Solve without clues/misses on try 1 for a Tier Star!';
+      }
+
+      saveState(false);
+      document.getElementById('hud-rating').textContent = `⭐ ${state.rating}`;
+      document.getElementById('hud-streak').textContent = `🔥 ${getMult()}x`;
+      document.getElementById('fb-title').textContent = independent ? '⚽ GOAL! Brilliant Play!' : 'Correct!';
+      document.getElementById('fb-sub').textContent = msg;
+      document.getElementById('btn-next').textContent = quiz.idx === quiz.queue.length - 1 ? 'Finish Sprint 🏆' : 'Next →';
+      document.getElementById('feedback-bar').classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      SFX.click();
+      if (quiz.isShootout && !document.getElementById('film-review').classList.contains('hidden')) {
+        showToast(`Sudden Death Over! Final Shootout Score: ${quiz.shootoutScore}/10`);
+        switchTab('shootout');
+        return;
+      }
+      if (quiz.idx >= quiz.queue.length - 1) {
+        if (quiz.isShootout) {
+          SFX.goal();
+          showToast(`🏆 CLEAN SHEET! 10/10 Championship Science Cup Winner!`);
+          switchTab('shootout');
+        } else {
+          finishSprint();
+        }
+      } else {
+        quiz.idx += 1;
+        const curZ = quiz.queue[quiz.idx].z;
+        if (!quiz.isShootout && !state.zones[curZ].mastered && quiz.queue[quiz.idx].t !== state.zones[curZ].tier) {
+          quiz.queue[quiz.idx] = pickZoneQ(curZ, quiz.queue.map(x => x.id));
+        }
+        loadQuizQuestion(quiz.queue[quiz.idx]);
+      }
+    }
+
+    function finishSprint() {
+      let newPlayer = null, newPuzzle = null;
+      if (state.unlockedSquad < SQUAD.length) {
+        state.unlockedSquad += 1;
+        newPlayer = SQUAD[state.unlockedSquad - 1];
+      }
+      if (state.unlockedPuzzles < SET_PIECES.length) {
+        state.unlockedPuzzles += 1;
+        newPuzzle = SET_PIECES[state.unlockedPuzzles - 1];
+      }
+      saveState(true);
+      SFX.goal();
+
+      document.getElementById('sm-stats').textContent = `+${quiz.ratingWon} Manager Rating • ${quiz.indepWins} independent first-try wins!`;
+      const rw = document.getElementById('sm-rewards');
+      rw.innerHTML = '';
+      if (newPlayer) {
+        rw.innerHTML += `<div style="background:#0b141a;border:2px solid var(--turf-bright);border-radius:14px;padding:10px;">
+          <div style="font-size:0.72rem;font-weight:900;color:var(--lime);">👕 NEW SQUAD PLAYER DRAFTED!</div>
+          <div style="font-size:1.05rem;font-weight:900;color:#fff;">${newPlayer.name} (${newPlayer.role})</div>
+          <div class="mono" style="font-size:0.78rem;color:#94a3b8;">ATK ${newPlayer.atk} • DEF ${newPlayer.def} • IQ ${newPlayer.iq}</div>
+        </div>`;
+      }
+      if (newPuzzle) {
+        rw.innerHTML += `<div style="background:#0b141a;border:2px solid var(--gold);border-radius:14px;padding:10px;">
+          <div style="font-size:0.72rem;font-weight:900;color:var(--gold);">⚽ SET-PIECE PUZZLE UNLOCKED!</div>
+          <div style="font-size:1.02rem;font-weight:900;color:#fff;">#${newPuzzle.id}: ${newPuzzle.name}</div>
+        </div>`;
+      }
+      document.getElementById('sprint-modal').classList.remove('hidden');
+    }
+
+    function closeSprintModal(destTab) {
+      document.getElementById('sprint-modal').classList.add('hidden');
+      switchTab(destTab);
+    }
+
+    function logMiss(q, studentAns, correctAns) {
+      const zObj = ZONES.find(x => x.id === q.z);
+      state.missLog.unshift({
+        zone: zObj ? zObj.name : q.z,
+        tier: q.t,
+        q: q.q,
+        student: studentAns,
+        correct: correctAns,
+        time: new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+      });
+      if (state.missLog.length > 60) state.missLog.pop();
+    }
+
+    // =========================================================================
+    // 9. TACTICAL BOARD (DRAG-AND-DROP + TAP-TO-PLACE 7-A-SIDE PITCH)
+    // =========================================================================
+    let selectedPlayerId = null;
+
+    function renderBoard() {
+      // Formations
+      const fp = document.getElementById('formation-pills');
+      fp.innerHTML = '';
+      Object.keys(FORMATIONS).forEach(k => {
+        const b = document.createElement('button');
+        b.className = `sm-pill ${state.formation === k ? 'active' : ''}`;
+        b.textContent = FORMATIONS[k].name;
+        b.onclick = () => { SFX.click(); state.formation = k; saveState(false); renderBoard(); };
+        fp.appendChild(b);
+      });
+
+      // Pitch Themes
+      const tp = document.getElementById('theme-pills');
+      tp.innerHTML = '';
+      PITCH_THEMES.forEach(t => {
+        const ok = state.rating >= t.min;
+        const b = document.createElement('button');
+        b.className = `sm-pill ${state.pitchTheme === t.id ? 'active' : ''} ${ok ? '' : 'locked'}`;
+        b.textContent = ok ? t.name : `🔒 ${t.name} (${t.min})`;
+        if (ok) b.onclick = () => { SFX.click(); state.pitchTheme = t.id; saveState(false); renderBoard(); };
+        tp.appendChild(b);
+      });
+
+      // Pitch SVG
+      const th = PITCH_THEMES.find(x => x.id === state.pitchTheme) || PITCH_THEMES[0];
+      document.getElementById('pitch-svg').innerHTML = `
+        <rect width="600" height="450" fill="${th.bg}"/>
+        <rect x="0" width="75" height="450" fill="${th.stripe}"/><rect x="150" width="75" height="450" fill="${th.stripe}"/>
+        <rect x="300" width="75" height="450" fill="${th.stripe}"/><rect x="450" width="75" height="450" fill="${th.stripe}"/>
+        <rect x="18" y="18" width="564" height="414" fill="none" stroke="${th.line}" stroke-width="3" opacity="0.8"/>
+        <line x1="300" y1="18" x2="300" y2="432" stroke="${th.line}" stroke-width="2.5" opacity="0.7"/>
+        <circle cx="300" cy="225" r="56" fill="none" stroke="${th.line}" stroke-width="2.5" opacity="0.7"/>
+        <rect x="18" y="125" width="84" height="200" fill="none" stroke="${th.line}" stroke-width="2.5" opacity="0.7"/>
+        <rect x="498" y="125" width="84" height="200" fill="none" stroke="${th.line}" stroke-width="2.5" opacity="0.7"/>
+      `;
+
+      // Slots & Live Team Ratings
+      const form = FORMATIONS[state.formation] || FORMATIONS['2-3-1'];
+      const slotLayer = document.getElementById('pitch-slots');
+      slotLayer.innerHTML = '';
+
+      let atkSum = 0, defSum = 0, iqSum = 0, chem = 0, filled = 0;
+
+      form.slots.forEach(sl => {
+        const pid = state.pitchSlots[sl.id];
+        const pl = pid ? SQUAD.find(x => x.id === pid) : null;
+        if (pl) {
+          filled++;
+          atkSum += pl.atk; defSum += pl.def; iqSum += pl.iq;
+          if (pl.role === sl.role) chem += 5;
+        }
+
+        const el = document.createElement('div');
+        el.className = `pitch-slot ${pl ? 'filled' : ''}`;
+        el.style.left = `${sl.x}%`; el.style.top = `${sl.y}%`;
+        el.innerHTML = pl
+          ? `<div class="slot-role">${sl.role} ${pl.role === sl.role ? '✨' : ''}</div>
+             <div style="width:26px;height:26px;border-radius:50%;background:${pl.col};border:2px solid #fff;font-size:0.7rem;font-weight:900;display:flex;align-items:center;justify-content:center;">${pl.role[0]}</div>
+             <div class="slot-name">${pl.name.split(' ')[1] || pl.name}</div>`
+          : `<div class="slot-role">${sl.role}</div><div style="font-size:0.64rem;color:#94a3b8;font-weight:700;">Tap/Drop</div>`;
+
+        el.onclick = () => {
+          if (selectedPlayerId) {
+            assignPlayerToSlot(selectedPlayerId, sl.id);
+            selectedPlayerId = null;
+          } else if (pl) {
+            SFX.click();
+            delete state.pitchSlots[sl.id];
+            saveState(false); renderBoard();
+          }
+        };
+        el.ondragover = (e) => { e.preventDefault(); el.classList.add('drag-over'); };
+        el.ondragleave = () => el.classList.remove('drag-over');
+        el.ondrop = (e) => {
+          e.preventDefault(); el.classList.remove('drag-over');
+          const draggedId = e.dataTransfer.getData('text/plain');
+          if (draggedId) assignPlayerToSlot(draggedId, sl.id);
+        };
+        slotLayer.appendChild(el);
+      });
+
+      document.getElementById('st-atk').textContent = filled ? Math.round(atkSum / filled) : 0;
+      document.getElementById('st-def').textContent = filled ? Math.round(defSum / filled) : 0;
+      document.getElementById('st-iq').textContent = filled ? Math.round(iqSum / filled) : 0;
+      document.getElementById('st-chem').textContent = `+${chem}`;
+
+      // Squad Roster
+      document.getElementById('roster-count').textContent = `${state.unlockedSquad} / ${SQUAD.length}`;
+      const assignedIds = Object.values(state.pitchSlots);
+      const grid = document.getElementById('squad-grid');
+      grid.innerHTML = '';
+
+      SQUAD.forEach((pl, idx) => {
+        const unlocked = idx < state.unlockedSquad;
+        const isAssigned = assignedIds.includes(pl.id);
+        const card = document.createElement('div');
+        card.className = `player-card ${unlocked ? '' : 'locked'} ${selectedPlayerId === pl.id ? 'selected' : ''} ${isAssigned ? 'assigned' : ''}`;
+        if (unlocked) {
+          card.draggable = true;
+          card.ondragstart = (e) => e.dataTransfer.setData('text/plain', pl.id);
+          card.onclick = () => {
+            SFX.click();
+            selectedPlayerId = (selectedPlayerId === pl.id) ? null : pl.id;
+            renderBoard();
+          };
+        }
+        card.innerHTML = unlocked
+          ? `<div style="display:flex;justify-content:space-between;align-items:center;">
+               <span style="font-size:0.66rem;font-weight:900;background:${pl.col};color:#fff;padding:1px 6px;border-radius:6px;">${pl.role}</span>
+               <span style="font-size:0.68rem;color:${isAssigned ? 'var(--lime)' : '#64748b'};font-weight:800;">${isAssigned ? 'ON PITCH' : 'BENCH'}</span>
+             </div>
+             <div style="font-size:0.8rem;font-weight:900;color:#fff;">${pl.name}</div>
+             <div class="mono" style="font-size:0.68rem;color:#94a3b8;">A:${pl.atk} D:${pl.def} IQ:${pl.iq}</div>`
+          : `<div style="font-size:0.75rem;color:#64748b;font-weight:800;">🔒 Complete Sprint #${idx - 1}</div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    function assignPlayerToSlot(pid, slotId) {
+      SFX.kick();
+      Object.keys(state.pitchSlots).forEach(k => { if (state.pitchSlots[k] === pid) delete state.pitchSlots[k]; });
+      state.pitchSlots[slotId] = pid;
+      saveState(false); renderBoard();
+    }
+
+    function clearPitch() {
+      SFX.click();
+      state.pitchSlots = {};
+      saveState(false); renderBoard();
+    }
+
+    // =========================================================================
+    // 10. 16 INTERACTIVE SET-PIECE LOGIC PUZZLES
+    // =========================================================================
+    let activeSpId = 1;
+    let spState = { ball: [0,0], moves: 0, solved: false, hintCell: null };
+
+    function renderSetPieces() {
+      document.getElementById('sp-unlocked-lbl').textContent = `${state.unlockedPuzzles} / ${SET_PIECES.length}`;
+      const list = document.getElementById('sp-list');
+      list.innerHTML = '';
+      SET_PIECES.forEach(p => {
+        const unlocked = p.id <= state.unlockedPuzzles;
+        const solved = state.solvedPuzzles.includes(p.id);
+        const b = document.createElement('button');
+        b.className = `sp-btn ${p.id === activeSpId ? 'active' : ''} ${solved ? 'solved' : ''} ${unlocked ? '' : 'locked'}`;
+        b.innerHTML = `<div style="font-size:0.72rem;font-weight:900;color:${solved ? 'var(--lime)' : 'var(--gold)'};">${unlocked ? (solved ? '✅' : '⚽') : '🔒'} #${p.id} (Par ${p.par})</div>
+                       <div style="font-size:0.8rem;font-weight:800;">${unlocked ? p.name : 'Complete Sprint'}</div>`;
+        if (unlocked) b.onclick = () => { SFX.click(); loadSetPiece(p.id); };
+        list.appendChild(b);
+      });
+      if (!spState.ball || spState.ball.length === 0) loadSetPiece(activeSpId);
+      else drawSetPieceGrid();
+    }
+
+    function loadSetPiece(id) {
+      activeSpId = id;
+      const pz = SET_PIECES.find(x => x.id === id);
+      spState = { ball: [...pz.ball], moves: 0, solved: false, hintCell: null };
+      document.getElementById('sp-title').textContent = `#${pz.id}: ${pz.name}`;
+      document.getElementById('sp-sub').textContent = `Par: ${pz.par} moves • Moves used: 0/${pz.par}`;
+      document.getElementById('sp-status').textContent = 'Tap a highlighted teammate to pass, or an open Goal tile to shoot!';
+      renderSetPieces();
+    }
+
+    function resetSetPiece() { SFX.click(); loadSetPiece(activeSpId); }
+
+    function hintSetPiece() {
+      const pz = SET_PIECES.find(x => x.id === activeSpId);
+      if (!pz) return;
+      SFX.click();
+      spState.hintCell = pz.hint;
+      drawSetPieceGrid();
+      showToast('💡 Hint highlighted in blue!');
+    }
+
+    function isLineClear(r1, c1, r2, c2, pz) {
+      const dr = r2 - r1, dc = c2 - c1;
+      if (dr === 0 && dc === 0) return false;
+      if (!(dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc))) return false;
+      const stepR = dr === 0 ? 0 : dr / Math.abs(dr);
+      const stepC = dc === 0 ? 0 : dc / Math.abs(dc);
+      let r = r1 + stepR, c = c1 + stepC;
+      while (r !== r2 || c !== c2) {
+        if (pz.defs.some(d => d[0] === r && d[1] === c)) return false;
+        if (pz.gk[0] === r && pz.gk[1] === c) return false;
+        r += stepR; c += stepC;
+      }
+      return true;
+    }
+
+    function canPassOrShoot(r2, c2, pz) {
+      if (spState.solved || spState.moves >= pz.par) return false;
+      const [r1, c1] = spState.ball;
+      if (r1 === r2 && c1 === c2) return false;
+      if (pz.defs.some(d => d[0] === r2 && d[1] === c2)) return false;
+      if (pz.gk[0] === r2 && pz.gk[1] === c2) return false;
+
+      const isMate = pz.mates.some(m => m[0] === r2 && m[1] === c2);
+      const isGoal = (c2 === 5 && r2 >= 1 && r2 <= 3);
+      if (!isMate && !isGoal) return false;
+
+      const holder = pz.mates.find(m => m[0] === r1 && m[1] === c1);
+      const isLob = holder && holder[2];
+      const dr = Math.abs(r2 - r1), dc = Math.abs(c2 - c1);
+
+      if (isMate && isLob && dr * dc === 2) return true; // Knight-jump Lob Pass!
+      return isLineClear(r1, c1, r2, c2, pz);
+    }
+
+    function drawSetPieceGrid() {
+      const pz = SET_PIECES.find(x => x.id === activeSpId);
+      const grid = document.getElementById('sp-grid');
+      grid.innerHTML = '';
+
+      for (let r = 0; r < 5; r++) {
+        for (let c = 0; c < 6; c++) {
+          const cell = document.createElement('div');
+          const isGoal = (c === 5 && r >= 1 && r <= 3);
+          const isBall = (spState.ball[0] === r && spState.ball[1] === c);
+          const mate = pz.mates.find(m => m[0] === r && m[1] === c);
+          const isDef = pz.defs.some(d => d[0] === r && d[1] === c);
+          const isGk = (pz.gk[0] === r && pz.gk[1] === c);
+          const legal = canPassOrShoot(r, c, pz);
+          const isHint = spState.hintCell && spState.hintCell[0] === r && spState.hintCell[1] === c;
+
+          cell.className = `sp-cell ${isGoal ? 'goal-zone' : ''} ${legal ? 'legal-target' : ''} ${isBall ? 'has-ball' : ''} ${isHint ? 'hint-target' : ''}`;
+          cell.onclick = () => onSetPieceTap(r, c, pz);
+
+          if (isBall) {
+            cell.innerHTML = `<span class="sp-token">⚽</span><span class="sp-lbl">${mate && mate[2] ? 'LOB' : 'BALL'}</span>${mate && mate[2] ? '<span class="lob-badge">↷</span>' : ''}`;
+          } else if (mate) {
+            cell.innerHTML = `<span class="sp-token">🔵</span><span class="sp-lbl">${mate[2] ? 'LOB' : 'ALLY'}</span>${mate[2] ? '<span class="lob-badge">↷</span>' : ''}`;
+          } else if (isGk) {
+            cell.innerHTML = `<span class="sp-token">🧤</span><span class="sp-lbl" style="color:#fca5a5;">GK</span>`;
+          } else if (isDef) {
+            cell.innerHTML = `<span class="sp-token">🔴</span><span class="sp-lbl" style="color:#fca5a5;">DEF</span>`;
+          } else if (isGoal) {
+            cell.innerHTML = `<span class="sp-token">🥅</span><span class="sp-lbl" style="color:var(--gold);">GOAL</span>`;
+          }
+          grid.appendChild(cell);
+        }
+      }
+    }
+
+    function onSetPieceTap(r, c, pz) {
+      if (!canPassOrShoot(r, c, pz)) return;
+      SFX.kick();
+      spState.ball = [r, c];
+      spState.moves += 1;
+      spState.hintCell = null;
+      document.getElementById('sp-sub').textContent = `Par: ${pz.par} moves • Moves used: ${spState.moves}/${pz.par}`;
+
+      if (c === 5 && r >= 1 && r <= 3) {
+        spState.solved = true;
+        SFX.goal();
+        let msg = '⚽ GOOOAL! Set-Piece Solved!';
+        if (!state.solvedPuzzles.includes(pz.id)) {
+          state.solvedPuzzles.push(pz.id);
+          state.rating += 25;
+          msg = '⚽ GOOOAL! +25 Manager Rating!';
+          saveState(true);
+        }
+        document.getElementById('sp-status').textContent = msg;
+        showToast(msg);
+      } else if (spState.moves >= pz.par) {
+        SFX.miss();
+        document.getElementById('sp-status').textContent = 'Out of moves! Tap "↺ Reset Play" to try a sharper line.';
+      }
+      drawSetPieceGrid();
+    }
+
+    // =========================================================================
+    // 11. PENALTY SHOOTOUT CHAMPIONSHIP HUB
+    // =========================================================================
+    function renderShootoutHub() {
+      const mCount = masteredCount();
+      const open = state.shootoutUnlocked || mCount === 6;
+      const el = document.getElementById('shootout-panel');
+
+      if (!open) {
+        el.innerHTML = `
+          <div style="font-size:3rem;margin-bottom:8px;">🔒</div>
+          <h2 style="font-size:1.55rem;font-weight:900;color:#fff;margin-bottom:6px;">Championship Penalty Shootout</h2>
+          <p style="font-size:0.9rem;color:#cbd5e1;font-weight:600;margin-bottom:14px;">
+            Master all 6 Science Training Zones (${mCount} / 6 Mastered) to unlock the 🏆 Championship Science Cup and 10-Question Sudden-Death Shootout!
+          </p>
+          <button class="btn btn-turf" onclick="switchTab('train')">🏟️ Back to Training Pitch</button>
+        `;
+      } else {
+        el.innerHTML = `
+          <div style="font-size:3.2rem;margin-bottom:6px;">🏆</div>
+          <div style="font-size:0.76rem;font-weight:900;color:var(--gold);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:4px;">CHAMPIONSHIP SCIENCE CUP UNLOCKED</div>
+          <h2 style="font-size:1.6rem;font-weight:900;color:#fff;margin-bottom:8px;">⚡ Penalty Shootout — Sudden Death</h2>
+          <p style="font-size:0.9rem;color:#cbd5e1;font-weight:600;margin-bottom:14px;">
+            10 rapid-fire Tier 2 &amp; Tier 3 Science Midterm questions. One miss ends the shootout!
+          </p>
+          <div class="mono" style="font-size:1.05rem;font-weight:900;color:var(--lime);margin-bottom:18px;">
+            High Score: ${state.shootoutBest} / 10
+          </div>
+          <button class="btn btn-gold" onclick="startPenaltyShootout()">⚡ Kick Off Penalty Shootout!</button>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 12. 4-TAB PARENT PEEK DASHBOARD
+    // =========================================================================
+    let activePTab = 'overview';
+    function openParentModal() { switchPTab(activePTab); document.getElementById('parent-modal').classList.remove('hidden'); }
+    function closeParentModal() { document.getElementById('parent-modal').classList.add('hidden'); }
+
+    function switchPTab(tab) {
+      activePTab = tab;
+      ['overview', 'log', 'squad', 'blueprint'].forEach(t => document.getElementById(`ptab-${t}`).classList.toggle('active', t === tab));
+      const body = document.getElementById('parent-body');
+
+      if (tab === 'overview') {
+        body.innerHTML = `
+          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;background:#0b141a;padding:12px;border-radius:14px;border:1px solid #233c4b;font-size:0.84rem;font-weight:800;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <span>Sprint Length:</span>
+              <div style="display:flex;gap:6px;">
+                <button class="btn ${state.settings.sprintLen === 4 ? 'btn-turf' : 'btn-dark'}" style="min-height:34px;padding:4px 12px;" onclick="state.settings.sprintLen=4;saveState(false);switchPTab('overview');">4 Qs</button>
+                <button class="btn ${state.settings.sprintLen === 5 ? 'btn-turf' : 'btn-dark'}" style="min-height:34px;padding:4px 12px;" onclick="state.settings.sprintLen=5;saveState(false);switchPTab('overview');">5 Qs</button>
+              </div>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" ${state.settings.requireScratch ? 'checked' : ''} onchange="state.settings.requireScratch=this.checked;saveState(false);" />
+              Require Scratch Paper Check-in on Tier 2 &amp; Tier 3
+            </label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-dark" style="min-height:36px;font-size:0.78rem;" onclick="state.unlockedPuzzles=16;state.unlockedSquad=18;state.shootoutUnlocked=true;saveState(true);switchPTab('overview');showToast('All Squad, Puzzles & Shootout Unlocked!');">🔓 Unlock All Rewards (Preview)</button>
+              <button class="btn btn-danger" style="min-height:36px;font-size:0.78rem;" onclick="openResetConfirm()">🔄 Reset All Data</button>
+            </div>
+          </div>
+          ${ZONES.map(z => {
+            const zs = state.zones[z.id];
+            return `<div style="background:#0b141a;border:1px solid #233c4b;border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div>
+                <strong>${z.icon} ${z.name}</strong>
+                <div style="font-size:0.76rem;color:var(--muted);">${zs.mastered ? '✅ MASTERED' : `Tier ${zs.tier} • ${zs.stars}/2 Stars`}</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-dark" style="min-height:32px;padding:4px 10px;font-size:0.74rem;" onclick="state.zones['${z.id}']={tier:3,stars:2,mastered:true};saveState(true);switchPTab('overview');">✅ Master</button>
+                <button class="btn btn-dark" style="min-height:32px;padding:4px 10px;font-size:0.74rem;color:#f87171;" onclick="state.zones['${z.id}']={tier:1,stars:0,mastered:false};saveState(true);switchPTab('overview');">↺ Reset</button>
+              </div>
+            </div>`;
+          }).join('')}
+        `;
+      } else if (tab === 'log') {
+        body.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <span style="font-size:0.82rem;color:var(--muted);font-weight:700;">Missed questions &amp; clues used:</span>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-dark" style="min-height:34px;padding:4px 12px;font-size:0.78rem;" onclick="copyMissSummary()">📋 Copy Summary</button>
+              <button class="btn btn-dark" style="min-height:34px;padding:4px 12px;font-size:0.78rem;color:#f87171;" onclick="state.missLog=[];saveState(false);switchPTab('log');">Clear Log</button>
+            </div>
+          </div>
+          ${state.missLog.length === 0 ? '<p style="text-align:center;padding:24px;color:var(--muted);font-weight:700;">No misses logged yet!</p>' : state.missLog.map(m => `
+            <div style="background:#1c1917;border:1px solid #7f1d1d;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:0.83rem;">
+              <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:#fca5a5;font-weight:800;margin-bottom:3px;">
+                <span>${m.zone} • Tier ${m.tier}</span><span>${m.time}</span>
+              </div>
+              <div style="font-weight:700;color:#fff;margin-bottom:2px;">${m.q}</div>
+              <div style="font-weight:800;color:#f87171;">${m.student} • Correct: <span style="color:#4ade80;">${m.correct}</span></div>
+            </div>
+          `).join('')}
+        `;
+      } else if (tab === 'squad') {
+        body.innerHTML = `
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px;">
+            <div style="background:#0b141a;border:1px solid #233c4b;border-radius:12px;padding:12px;">
+              <div style="font-size:0.7rem;color:var(--muted);font-weight:800;">MANAGER RATING</div>
+              <div class="mono" style="font-size:1.35rem;font-weight:900;color:var(--gold);">${state.rating}</div>
+            </div>
+            <div style="background:#0b141a;border:1px solid #233c4b;border-radius:12px;padding:12px;">
+              <div style="font-size:0.7rem;color:var(--muted);font-weight:800;">BEST STREAK</div>
+              <div class="mono" style="font-size:1.35rem;font-weight:900;color:var(--lime);">${state.bestStreak}</div>
+            </div>
+            <div style="background:#0b141a;border:1px solid #233c4b;border-radius:12px;padding:12px;">
+              <div style="font-size:0.7rem;color:var(--muted);font-weight:800;">SQUAD DRAFTED</div>
+              <div class="mono" style="font-size:1.35rem;font-weight:900;color:#fff;">${state.unlockedSquad} / 18</div>
+            </div>
+            <div style="background:#0b141a;border:1px solid #233c4b;border-radius:12px;padding:12px;">
+              <div style="font-size:0.7rem;color:var(--muted);font-weight:800;">SET-PIECES SOLVED</div>
+              <div class="mono" style="font-size:1.35rem;font-weight:900;color:#38bdf8;">${state.solvedPuzzles.length} / 16</div>
+            </div>
+          </div>
+        `;
+      } else {
+        body.innerHTML = ZONES.map(z => `
+          <div style="background:#0b141a;border:1px solid #233c4b;border-radius:12px;padding:12px;margin-bottom:8px;">
+            <div style="font-size:0.72rem;font-weight:900;color:var(--lime);">${z.unit}</div>
+            <div style="font-size:0.95rem;font-weight:900;color:#fff;margin:2px 0;">${z.icon} ${z.name}</div>
+            <div style="font-size:0.82rem;color:#cbd5e1;">${z.desc}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function copyMissSummary() {
+      const txt = state.missLog.map(m => `[${m.time}] ${m.zone} (T${m.tier}): ${m.q} | ${m.student} -> Correct: ${m.correct}`).join('\n') || 'No misses logged.';
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('📋 Miss Summary copied!'); } catch (e) {}
+      ta.remove();
+    }
+
+    function openResetConfirm() {
+      document.getElementById('conf-title').textContent = 'Reset Striker Science FC?';
+      document.getElementById('conf-desc').textContent = 'This clears all Manager Rating, mastered zones, squad players, puzzles, and miss logs.';
+      document.getElementById('conf-ok').onclick = () => { localStorage.removeItem(STORE_KEY); location.reload(); };
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+    function closeConfirm() { document.getElementById('confirm-modal').classList.add('hidden'); }
+
+    window.onload = function () {
+      loadState();
+      renderAll();
+    };
+  </script>
+</body>
+</html>
