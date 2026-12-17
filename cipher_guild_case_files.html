@@ -1,0 +1,2103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Cipher Guild: Case Files • 4th Grade English Midterm</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Cipher Guild" />
+  <meta name="theme-color" content="#0d1321" />
+  <style>
+    :root {
+      --bg: #0d1321;
+      --slate: #162033;
+      --slate-2: #1e2d47;
+      --border: #2a3d5e;
+      --gold: #f59e0b;
+      --gold-hi: #fbbf24;
+      --emerald: #10b981;
+      --emerald-hi: #34d399;
+      --crimson: #ef4444;
+      --cyan: #38bdf8;
+      --parchment: #fdf8ee;
+      --parchment-line: #e5dcc5;
+      --ink: #111827;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.09) 0%, transparent 42%),
+        linear-gradient(rgba(42, 61, 94, 0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(42, 61, 94, 0.22) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior: none;
+      line-height: 1.45;
+    }
+
+    button { font-family: inherit; border: none; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+    button:disabled { cursor: not-allowed; opacity: 0.45; }
+    .hidden { display: none !important; }
+    .mono { font-family: var(--mono); }
+    .serif { font-family: var(--serif); }
+
+    /* Tactile Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 44px; padding: 10px 16px; border-radius: 12px;
+      font-weight: 800; font-size: 0.9rem; user-select: none; -webkit-user-select: none;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .btn:active:not(:disabled) { transform: translateY(2px); }
+    .btn-gold { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1c1917; border-bottom: 3px solid #b45309; }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-emerald { background: linear-gradient(135deg, #34d399, #10b981); color: #022c22; border-bottom: 3px solid #047857; }
+    .btn-emerald:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-slate { background: var(--slate-2); color: #f8fafc; border: 1.5px solid var(--border); border-bottom: 3px solid #090f1d; }
+    .btn-slate:hover:not(:disabled) { background: #263959; }
+    .btn-crimson { background: linear-gradient(135deg, #f87171, #ef4444); color: #fff; border-bottom: 3px solid #991b1b; }
+
+    /* ==================== HEADER HUD ==================== */
+    header {
+      position: sticky; top: 0; z-index: 45;
+      background: rgba(13, 19, 33, 0.96);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--gold);
+      padding: 10px 14px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.48);
+    }
+    .hdr-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .hdr-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 12px; border-radius: 10px; min-height: 36px;
+      background: var(--slate); border: 1px solid var(--border);
+      color: #cbd5e1; text-decoration: none; font-size: 0.78rem; font-weight: 800;
+    }
+    .back-link:hover { background: var(--slate-2); color: #fff; }
+    .guild-brand { display: flex; align-items: center; gap: 9px; text-align: left; }
+    .guild-seal {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: linear-gradient(135deg, #7f1d1d, #b91c1c);
+      border: 2px solid var(--gold-hi);
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.25);
+    }
+    .guild-title { font-size: 1.08rem; font-weight: 900; color: #fff; line-height: 1.1; font-family: var(--serif); letter-spacing: 0.02em; }
+    .guild-rank { font-size: 0.7rem; font-weight: 800; color: var(--gold-hi); }
+
+    .hdr-stats { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .hud-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 10px; border-radius: 999px;
+      font-size: 0.77rem; font-weight: 800; font-family: var(--mono);
+      background: var(--slate); border: 1px solid var(--border); color: #e2e8f0;
+    }
+    .hud-pill.iq { border-color: var(--gold-hi); color: var(--gold-hi); background: rgba(245, 158, 11, 0.14); }
+    .hud-pill.streak { border-color: var(--emerald-hi); color: var(--emerald-hi); background: rgba(16, 185, 129, 0.14); }
+    .btn-hud {
+      min-height: 36px; padding: 5px 11px; border-radius: 10px;
+      background: var(--slate); border: 1px solid var(--border);
+      color: #f1f5f9; font-size: 0.78rem; font-weight: 800;
+    }
+    .btn-hud:hover { background: var(--slate-2); }
+
+    /* ==================== NAV TABS ==================== */
+    .nav-bar {
+      max-width: 1180px; width: 100%; margin: 14px auto 0; padding: 0 14px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    }
+    @media (max-width: 720px) { .nav-bar { grid-template-columns: repeat(2, 1fr); } }
+    .nav-tab {
+      min-height: 46px; padding: 8px 12px; border-radius: 14px;
+      background: var(--slate); border: 1.5px solid var(--border);
+      color: var(--muted); font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover { background: var(--slate-2); color: #fff; }
+    .nav-tab.active {
+      background: linear-gradient(135deg, #b45309, #d97706);
+      border-color: var(--gold-hi); color: #fff;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.25);
+    }
+
+    main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 16px 14px 52px; }
+
+    /* Toast */
+    #toast {
+      position: fixed; top: 74px; left: 50%; transform: translateX(-50%) translateY(-14px);
+      z-index: 100; background: #0d1321; color: var(--gold-hi);
+      border: 2px solid var(--gold); padding: 10px 20px; border-radius: 999px;
+      font-weight: 800; font-size: 0.88rem; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: 92vw; text-align: center;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ==================== VIEW 1: CASE BUREAUS HUB ==================== */
+    .hero-banner {
+      background: linear-gradient(135deg, #162033 0%, #1f2937 55%, #451a03 100%);
+      border: 2px solid var(--gold); border-radius: 20px; padding: 18px 20px;
+      margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+    }
+    .bureaus-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px;
+    }
+    @media (max-width: 920px) { .bureaus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .bureaus-grid { grid-template-columns: 1fr; } }
+
+    .bureau-card {
+      background: var(--slate); border: 2px solid var(--border); border-bottom: 5px solid #090f1d;
+      border-radius: 18px; padding: 16px; text-align: left;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 11px;
+      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .bureau-card:not(.is-mastered):hover {
+      transform: translateY(-3px); border-color: var(--gold-hi);
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.16);
+    }
+    .bureau-card.is-mastered {
+      background: #141a26; border: 2px dashed #475569; opacity: 0.72; filter: grayscale(0.75);
+    }
+    .b-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .b-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(245, 158, 11, 0.14); border: 1.5px solid rgba(245, 158, 11, 0.45);
+      display: flex; align-items: center; justify-content: center; font-size: 1.45rem;
+    }
+    .b-tag {
+      font-size: 0.7rem; font-weight: 900; padding: 4px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .wax-stamp {
+      font-size: 0.7rem; font-weight: 900; padding: 4px 10px; border-radius: 999px;
+      background: #7f1d1d; color: #fecaca; border: 1.5px solid #ef4444;
+    }
+    .b-title { font-size: 1.04rem; font-weight: 900; color: #fff; margin-bottom: 3px; font-family: var(--serif); }
+    .b-desc { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .tier-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 4px; }
+    .tier-cell {
+      background: #0d1321; border: 1px solid var(--border); border-radius: 9px;
+      padding: 5px 4px; text-align: center; font-size: 0.67rem; font-weight: 800; color: #64748b;
+    }
+    .tier-cell.active { border-color: var(--gold-hi); color: var(--gold-hi); background: rgba(245, 158, 11, 0.12); }
+    .tier-cell.done { border-color: var(--emerald); color: var(--emerald-hi); background: rgba(16, 185, 129, 0.14); }
+    .b-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem; font-weight: 800;
+    }
+
+    /* ==================== QUIZ ARENA (3-TIER SCAFFOLD FADING) ==================== */
+    .quiz-wrap { max-width: 840px; margin: 0 auto; }
+    .quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .prog-wrap { flex: 1; min-width: 180px; }
+    .prog-meta { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+    .prog-bar { height: 10px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--emerald)); transition: width 0.3s ease; }
+
+    /* Tier 1: Dark Detective Card */
+    .q-card {
+      background: var(--slate); border: 2px solid var(--border); border-radius: 22px; padding: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42); color: var(--text);
+    }
+    /* Tier 2: Warm Lined-Parchment Case Notebook Card */
+    .q-card.tier-2 {
+      background-color: var(--parchment);
+      background-image: repeating-linear-gradient(transparent, transparent 27px, var(--parchment-line) 28px);
+      border: 2.5px solid #b45309; color: var(--ink);
+    }
+    /* Tier 3: Crisp Black-and-White Printed Exam Sheet */
+    .q-card.tier-3 {
+      background: #ffffff; border: 3px solid #111827; border-radius: 14px; color: #111827;
+    }
+    .q-card.tier-3 .q-prompt { font-family: var(--serif); font-weight: 700; }
+
+    .exam-ribbon {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #111827; color: #fbbf24; padding: 5px 12px; border-radius: 6px;
+      font-size: 0.72rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .q-badges { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .q-pill {
+      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 900;
+      background: rgba(245, 158, 11, 0.16); color: var(--gold-hi); border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+    .tier-2 .q-pill, .tier-3 .q-pill { background: #f3f4f6; color: #111827; border-color: #cbd5e1; }
+    .q-mult-pill {
+      padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; font-family: var(--mono);
+      background: rgba(16, 185, 129, 0.16); color: var(--emerald-hi); border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+    .tier-2 .q-mult-pill, .tier-3 .q-mult-pill { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+
+    /* Case File Passage Box */
+    .passage-box {
+      background: #fdf8ee; border: 2px solid #d97706; border-radius: 14px;
+      padding: 13px 15px; margin-bottom: 14px; color: #1e293b;
+    }
+    .tier-3 .passage-box { background: #f9fafb; border-color: #374151; }
+    .passage-hdr {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-weight: 900; font-size: 0.88rem; color: #92400e; margin-bottom: 6px; font-family: var(--serif);
+    }
+    .tier-3 .passage-hdr { color: #111827; }
+    .passage-body { font-size: 0.94rem; line-height: 1.56; font-weight: 500; }
+
+    .q-diagram { display: flex; justify-content: center; margin-bottom: 14px; }
+    .q-prompt {
+      font-size: clamp(1.08rem, 2.3vw, 1.32rem); font-weight: 800; line-height: 1.48;
+      margin-bottom: 15px; padding: 6px 8px; border-radius: 10px; white-space: pre-line;
+    }
+    .tier-2 .q-prompt { background: rgba(253, 248, 238, 0.92); }
+
+    /* Case Notebook Mission (Tier 2 & Tier 3) */
+    .notebook-box {
+      background: #fffbeb; border: 2px dashed #d97706; border-radius: 14px;
+      padding: 13px 15px; margin-bottom: 15px; display: flex; flex-direction: column; gap: 8px; color: #1e293b;
+    }
+    .notebook-box.checked { background: #ecfdf5; border-style: solid; border-color: #10b981; }
+    .nb-hdr { font-size: 0.76rem; font-weight: 900; color: #92400e; text-transform: uppercase; letter-spacing: 0.04em; }
+    .notebook-box.checked .nb-hdr { color: #065f46; }
+
+    .tools-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .clue-box {
+      background: rgba(245, 158, 11, 0.14); border: 1.5px solid var(--gold-hi); color: #fef08a;
+      border-radius: 12px; padding: 11px 14px; margin-bottom: 14px; font-size: 0.9rem; font-weight: 700;
+    }
+
+    /* MCQ Choices */
+    .choices-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 580px) { .choices-grid { grid-template-columns: 1fr; } }
+    .choices-grid.locked { opacity: 0.42; pointer-events: none; filter: grayscale(0.6); }
+
+    .choice-row {
+      display: flex; align-items: stretch; border-radius: 14px;
+      border: 2px solid var(--border); border-bottom: 4px solid #0d1321;
+      background: var(--slate-2); min-height: 56px; overflow: hidden;
+    }
+    .tier-2 .choice-row { background: #ffffff; border-color: #cbd5e1; border-bottom-color: #94a3b8; color: #111827; }
+    .choice-row:hover:not(.c-locked) { border-color: var(--gold-hi); }
+    .choice-btn { flex: 1; text-align: left; padding: 11px 14px; font-size: 0.96rem; font-weight: 800; }
+    .choice-x {
+      width: 42px; flex-shrink: 0; border-left: 1px solid rgba(148, 163, 184, 0.25);
+      color: #94a3b8; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    }
+    .choice-x:hover { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    .c-crossed .c-lbl { text-decoration: line-through; opacity: 0.35; }
+    .c-correct { background: #059669 !important; border-color: #34d399 !important; color: #ffffff !important; }
+    .c-wrong { opacity: 0.55; }
+    .c-wrong .choice-btn { text-decoration: line-through; }
+
+    /* Tier 3 Free Response */
+    .fr-wrap { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .fr-wrap.locked { opacity: 0.45; pointer-events: none; }
+    .punct-chips { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .p-chip {
+      min-width: 42px; min-height: 38px; padding: 4px 12px; border-radius: 10px;
+      background: #f1f5f9; border: 2px solid #94a3b8; border-bottom: 3px solid #475569;
+      color: #111827; font-family: var(--mono); font-size: 1.05rem; font-weight: 900;
+    }
+    .p-chip:active { transform: translateY(2px); }
+    .fr-input {
+      width: 100%; padding: 13px 15px;
+      font-size: 1.08rem; font-weight: 800; font-family: inherit;
+      color: #111827; background: #fff; border: 2.5px solid #111827; border-radius: 12px; outline: none;
+    }
+    .fr-input:focus { border-color: #d97706; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25); }
+
+    /* Case Debrief (Teaching Moment) & Feedback */
+    .debrief-box {
+      background: #fff7ed; border: 2px solid #f97316; border-radius: 16px;
+      padding: 15px; margin-bottom: 12px; color: #1e293b;
+    }
+    .feedback-bar {
+      background: #ecfdf5; border: 2px solid #10b981; border-radius: 16px;
+      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; color: #064e3b;
+    }
+
+    /* ==================== VIEW 2: CASE VAULT (EINSTEIN LOGIC GRIDS) ==================== */
+    .vault-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); gap: 16px; align-items: start; }
+    @media (max-width: 960px) { .vault-layout { grid-template-columns: 1fr; } }
+
+    .panel-box { background: var(--slate); border: 2px solid var(--border); border-radius: 20px; padding: 16px; }
+    .case-tabs { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
+    .case-tab {
+      padding: 7px 12px; border-radius: 12px; font-size: 0.78rem; font-weight: 800;
+      background: #0d1321; border: 1.5px solid var(--border); color: #cbd5e1;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .case-tab.active { border-color: var(--gold-hi); background: rgba(245, 158, 11, 0.16); color: #fff; }
+    .case-tab.solved { border-color: var(--emerald); color: var(--emerald-hi); }
+    .case-tab.locked { opacity: 0.55; }
+
+    /* L-Shaped Einstein Logic Grid */
+    .lg-scroll { overflow-x: auto; padding-bottom: 6px; }
+    .lg-table {
+      border-collapse: collapse; margin: 0 auto; user-select: none; -webkit-user-select: none;
+    }
+    .lg-table th, .lg-table td { border: 1px solid #334155; padding: 0; text-align: center; vertical-align: middle; }
+    .lg-corner { background: transparent !important; border: none !important; }
+    .lg-group-hdr {
+      background: #0d1321; color: var(--gold-hi); font-size: 0.72rem; font-weight: 900;
+      text-transform: uppercase; letter-spacing: 0.05em; padding: 6px 4px !important;
+      border: 2px solid #475569 !important;
+    }
+    .lg-col-hdr {
+      background: #162033; color: #e2e8f0; font-size: 0.7rem; font-weight: 800;
+      padding: 6px 4px !important; min-width: 56px; max-width: 72px; line-height: 1.15;
+    }
+    .lg-row-hdr {
+      background: #162033; color: #f8fafc; font-size: 0.74rem; font-weight: 800;
+      padding: 6px 10px !important; text-align: right !important; white-space: nowrap;
+    }
+    .lg-sep-right { border-right: 3px solid var(--gold) !important; }
+    .lg-sep-bottom { border-bottom: 3px solid var(--gold) !important; }
+
+    .lg-cell-btn {
+      width: 56px; height: 48px; display: flex; align-items: center; justify-content: center;
+      background: #0f172a; font-size: 1.25rem; font-weight: 900;
+      transition: background 0.12s ease;
+    }
+    @media (max-width: 540px) { .lg-cell-btn { width: 46px; height: 44px; font-size: 1.1rem; } }
+    .lg-cell-btn:hover { background: #1e2d47; }
+    .lg-cell-btn > * { pointer-events: none; }
+    .lg-cell-btn.st-x { background: rgba(239, 68, 68, 0.16); color: #f87171; }
+    .lg-cell-btn.st-v { background: rgba(16, 185, 129, 0.24); color: #34d399; box-shadow: inset 0 0 0 2px #10b981; }
+
+    /* Clues List */
+    .clue-item {
+      width: 100%; text-align: left; padding: 10px 12px; border-radius: 12px;
+      background: #0d1321; border: 1.5px solid var(--border); color: #e2e8f0;
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 8px;
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .clue-item.done { opacity: 0.48; text-decoration: line-through; border-color: #1e293b; }
+
+    /* Final Case Summary Table */
+    .summary-table {
+      width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.82rem;
+    }
+    .summary-table th {
+      background: #0d1321; color: var(--gold-hi); padding: 7px 8px; text-align: left; border: 1px solid var(--border);
+    }
+    .summary-table td {
+      background: #162033; padding: 6px 8px; border: 1px solid var(--border); font-weight: 700;
+    }
+    .sum-select {
+      width: 100%; background: #0d1321; color: #f8fafc; border: 1.5px solid #334155;
+      border-radius: 8px; padding: 6px 8px; font-family: inherit; font-weight: 700; font-size: 0.8rem;
+    }
+
+    .solved-seal-banner {
+      background: linear-gradient(135deg, #064e3b, #065f46);
+      border: 2px solid #34d399; border-radius: 14px; padding: 12px 16px;
+      margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+
+    /* ==================== VIEW 3: EVIDENCE DESK (18 BADGES) ==================== */
+    .badges-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px;
+    }
+    .badge-card {
+      background: var(--slate); border: 2px solid var(--border); border-radius: 16px;
+      padding: 14px 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .badge-card.unlocked { border-color: var(--gold); background: linear-gradient(180deg, #1e2d47, #162033); }
+    .badge-card.locked { opacity: 0.45; }
+
+    /* ==================== VIEW 4: FINAL CIPHER TRIAL ==================== */
+    .trial-hero {
+      background: linear-gradient(135deg, #162033, #0d1321);
+      border: 2px solid var(--gold-hi); border-radius: 22px; padding: 28px 20px;
+      text-align: center; max-width: 740px; margin: 0 auto;
+    }
+    .cert-card {
+      background: var(--parchment); color: #111827; border: 6px double #b45309;
+      border-radius: 16px; padding: 24px 20px; margin-top: 18px; text-align: center;
+      font-family: var(--serif); box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    }
+
+    /* ==================== MODALS ==================== */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 75;
+      background: rgba(5, 10, 18, 0.78); backdrop-filter: blur(5px);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-box {
+      background: var(--slate); color: var(--text); border-radius: 22px;
+      max-width: 840px; width: 100%; max-height: 88vh;
+      display: flex; flex-direction: column; overflow: hidden;
+      border: 2px solid var(--border); box-shadow: 0 22px 54px rgba(0, 0, 0, 0.6);
+    }
+    .modal-hdr { padding: 15px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .modal-close { width: 36px; height: 36px; border-radius: 50%; background: var(--slate-2); color: #fff; font-weight: 900; }
+    .modal-tabs { display: flex; gap: 6px; padding: 10px 18px 0; background: #0d1321; border-bottom: 1px solid var(--border); overflow-x: auto; }
+    .m-tab { padding: 8px 14px; font-size: 0.8rem; font-weight: 800; color: var(--muted); border-radius: 10px 10px 0 0; border-bottom: 3px solid transparent; white-space: nowrap; }
+    .m-tab.active { background: var(--slate); color: var(--gold-hi); border-bottom-color: var(--gold); }
+    .modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; }
+
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 50%{transform:translateX(6px)} 75%{transform:translateX(-4px)} }
+    .shake { animation: shake 0.32s ease; }
+  </style>
+</head>
+<body>
+
+  <div id="toast"></div>
+
+  <!-- ==================== HEADER HUD ==================== -->
+  <header>
+    <div class="hdr-inner">
+      <div class="hdr-left">
+        <a class="back-link" href="./index.html">← Strategy Arcade</a>
+        <button class="guild-brand" onclick="switchTab('bureaus')">
+          <div class="guild-seal">🔍</div>
+          <div>
+            <div class="guild-title">Cipher Guild: Case Files</div>
+            <div class="guild-rank" id="hud-rank">Apprentice Sleuth • 4th Grade ELA</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="hdr-stats">
+        <div class="hud-pill iq" id="hud-iq">🧠 IQ 800</div>
+        <div class="hud-pill streak" id="hud-streak">🔥 1.0x</div>
+        <div class="hud-pill" id="hud-keys">🔑 0 Keys</div>
+        <div class="hud-pill" id="hud-cases">🧩 0/6</div>
+        <button class="btn-hud" id="btn-sound" onclick="toggleSound()" title="Toggle Sound">🔊</button>
+        <button class="btn-hud" onclick="openParentModal()">🔒 Parent Peek</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN NAV TABS ==================== -->
+  <nav class="nav-bar" id="main-nav">
+    <button class="nav-tab active" id="tab-bureaus" onclick="switchTab('bureaus')">📁 Case Bureaus</button>
+    <button class="nav-tab" id="tab-vault" onclick="switchTab('vault')">🧩 Case Vault (Logic Grids)</button>
+    <button class="nav-tab" id="tab-evidence" onclick="switchTab('evidence')">🗂️ Evidence Desk</button>
+    <button class="nav-tab" id="tab-trial" onclick="switchTab('trial')">⚡ Final Trial</button>
+  </nav>
+
+  <main>
+
+    <!-- ==================== VIEW 1: 6 CASE BUREAUS ==================== -->
+    <section id="view-bureaus">
+      <div class="hero-banner">
+        <div>
+          <div style="font-size:0.74rem;font-weight:900;color:var(--gold-hi);text-transform:uppercase;letter-spacing:0.06em;">
+            4th Grade English Midterm • Secret Cryptographer Society
+          </div>
+          <h2 class="serif" style="font-size:1.45rem;font-weight:900;color:#fff;margin:2px 0 4px;">Active Investigation Bureaus</h2>
+          <p style="font-size:0.84rem;color:#cbd5e1;font-weight:600;max-width:620px;">
+            Earn 2 independent no-hint stars per Tier (Tier 1 Field Warm-Up → Tier 2 Case Notebook → Tier 3 Free-Response Exam). Every sprint awards a 🔑 Case Key for Logic Grid Mysteries &amp; a Detective Artifact!
+          </p>
+        </div>
+        <button class="btn btn-gold" onclick="startMixedSprint()">⚡ Play Mixed Case Sprint</button>
+      </div>
+
+      <div class="bureaus-grid" id="bureaus-grid"></div>
+    </section>
+
+    <!-- ==================== QUIZ ARENA ==================== -->
+    <section id="view-quiz" class="hidden quiz-wrap">
+      <div class="quiz-top">
+        <button class="btn btn-slate" style="min-height:38px;padding:6px 14px;" onclick="exitQuiz()">← Back</button>
+        <div class="prog-wrap">
+          <div class="prog-meta">
+            <span id="quiz-hdr">Bureau</span>
+            <span id="quiz-count">Question 1 of 4</span>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" id="quiz-prog" style="width:25%;"></div></div>
+        </div>
+      </div>
+
+      <div class="q-card" id="q-card">
+        <div id="exam-ribbon" class="exam-ribbon hidden">🏆 TIER 3 • MASTER CRYPTOGRAPHER • EXAM MODE</div>
+
+        <div class="q-badges">
+          <span class="q-pill" id="q-pill">Bureau • Tier 1</span>
+          <span class="q-mult-pill" id="q-mult-pill">Multiplier: 1.0x</span>
+        </div>
+
+        <!-- Optional Collapsible Case File Passage -->
+        <div id="passage-box" class="passage-box hidden">
+          <div class="passage-hdr">
+            <span id="passage-title">📄 Case File</span>
+            <button type="button" class="btn btn-slate" style="min-height:28px;padding:2px 10px;font-size:0.72rem;" id="btn-toggle-pass" onclick="togglePassage()">Hide File</button>
+          </div>
+          <div id="passage-body" class="passage-body"></div>
+        </div>
+
+        <!-- Optional Unlabeled Freytag's Pyramid SVG -->
+        <div id="q-diagram" class="q-diagram hidden"></div>
+
+        <!-- Question Text -->
+        <div class="q-prompt" id="q-prompt">Loading...</div>
+
+        <!-- Case Notebook Mission (Tier 2 & Tier 3) -->
+        <div id="notebook-box" class="notebook-box hidden">
+          <div class="nb-hdr">📝 Case Notebook Mission</div>
+          <div id="nb-text" style="font-size:0.9rem;font-weight:700;"></div>
+          <button type="button" id="btn-nb" class="btn btn-gold" style="align-self:flex-start;" onclick="confirmNotebook()">✏️ Logged in my Case Notebook!</button>
+        </div>
+
+        <!-- Tier 1 Cipher Clue -->
+        <div id="tools-row" class="tools-row">
+          <button type="button" class="btn btn-slate" style="min-height:38px;padding:6px 14px;font-size:0.82rem;" onclick="showClue()">💡 Cipher Clue</button>
+        </div>
+        <div id="clue-box" class="clue-box hidden"></div>
+
+        <!-- Tier 1 & Tier 2 MCQ -->
+        <div id="choices-grid" class="choices-grid"></div>
+
+        <!-- Tier 3 Free Response -->
+        <div id="fr-wrap" class="fr-wrap hidden">
+          <div id="punct-chips" class="punct-chips hidden">
+            <span style="font-size:0.76rem;font-weight:800;color:#475569;">Quick Insert:</span>
+            <button type="button" class="p-chip" onclick="insertPunct(',')">,</button>
+            <button type="button" class="p-chip" onclick="insertPunct('\'')">'</button>
+            <button type="button" class="p-chip" onclick="insertPunct('&quot;')">"</button>
+            <button type="button" class="p-chip" onclick="insertPunct('?')">?</button>
+            <button type="button" class="p-chip" onclick="insertPunct('!')">!</button>
+          </div>
+          <input id="fr-inp" class="fr-input" type="text" placeholder="Type your answer..." autocomplete="off" autocorrect="off" spellcheck="false" />
+          <button type="button" id="btn-fr-submit" class="btn btn-emerald" style="align-self:flex-start;" onclick="submitFreeResponse()">✅ Seal Answer</button>
+        </div>
+
+        <!-- Case Debrief (Teaching Moment on Miss) -->
+        <div id="debrief-box" class="debrief-box hidden">
+          <div style="font-weight:900;color:#9a3412;margin-bottom:5px;">🔎 Case Debrief (Teaching Moment)</div>
+          <div id="db-yours" style="font-size:0.88rem;font-weight:700;margin-bottom:3px;"></div>
+          <div id="db-correct" style="font-size:0.9rem;font-weight:900;color:#065f46;margin-bottom:6px;"></div>
+          <div id="db-why" style="font-size:0.88rem;font-weight:600;color:#334155;margin-bottom:12px;"></div>
+          <button type="button" class="btn btn-slate" onclick="nextQuizQuestion()">Continue →</button>
+        </div>
+
+        <!-- Success Feedback -->
+        <div id="feedback-bar" class="feedback-bar hidden">
+          <div>
+            <div id="fb-title" style="font-weight:900;font-size:1.05rem;">Cipher Cracked!</div>
+            <div id="fb-sub" style="font-size:0.85rem;font-weight:700;"></div>
+          </div>
+          <button type="button" id="btn-next" class="btn btn-emerald" onclick="nextQuizQuestion()">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: CASE VAULT (LOGIC GRIDS) ==================== -->
+    <section id="view-vault" class="hidden">
+      <div class="case-tabs" id="case-tabs"></div>
+
+      <div id="vault-locked-panel" class="panel-box hidden" style="text-align:center;padding:34px 20px;">
+        <div style="font-size:3rem;margin-bottom:8px;">🔐</div>
+        <h2 class="serif" id="vl-title" style="font-size:1.45rem;margin-bottom:6px;">Classified Case File</h2>
+        <p id="vl-desc" style="font-size:0.9rem;color:#cbd5e1;font-weight:600;margin-bottom:16px;"></p>
+        <button class="btn btn-gold" onclick="switchTab('bureaus')">📁 Earn Case Keys in Bureaus →</button>
+      </div>
+
+      <div id="vault-active-panel" class="vault-layout">
+        <!-- Left: L-Shaped Einstein Logic Grid + Final Summary -->
+        <div class="panel-box">
+          <div id="solved-seal-banner" class="solved-seal-banner hidden">
+            <div>
+              <strong style="color:#6ee7b7;font-size:1rem;">🔴 WAX SEAL APPLIED — CASE SOLVED!</strong>
+              <div style="font-size:0.78rem;color:#d1fae5;">+75 Guild IQ awarded and archived in your Evidence Desk.</div>
+            </div>
+            <span class="wax-stamp">CASE SOLVED</span>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <div>
+              <h2 class="serif" id="lg-title" style="font-size:1.25rem;color:#fff;">Case #1</h2>
+              <div style="font-size:0.78rem;color:var(--muted);font-weight:700;">Tap any square to cycle: Empty → ✕ → ✓ → Empty</div>
+            </div>
+            <button type="button" class="btn btn-slate" style="min-height:36px;padding:5px 12px;font-size:0.78rem;" id="btn-autocross" onclick="toggleAutoCross()">⚡ Auto-Cross: ON</button>
+          </div>
+
+          <div class="lg-scroll">
+            <table class="lg-table" id="lg-table"></table>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px;">
+            <button type="button" class="btn btn-slate" style="min-height:40px;font-size:0.82rem;" id="btn-lg-undo" onclick="undoLogicGrid()">↩️ Undo</button>
+            <button type="button" class="btn btn-slate" style="min-height:40px;font-size:0.82rem;" onclick="resetLogicGrid()">🔄 Reset Grid</button>
+            <button type="button" class="btn btn-slate" style="min-height:40px;font-size:0.82rem;" onclick="giveLogicHint()">💡 Logic Hint</button>
+          </div>
+
+          <!-- Synced Final Case Summary Table -->
+          <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <h3 class="serif" style="font-size:1.04rem;color:var(--gold-hi);">⚖️ Final Case Summary</h3>
+              <span style="font-size:0.74rem;color:var(--muted);font-weight:700;">Auto-syncs with your ✓ marks (or select directly)</span>
+            </div>
+            <table class="summary-table" id="summary-table"></table>
+            <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+              <button type="button" class="btn btn-emerald" onclick="verifyLogicCase()">⚖️ Verify &amp; Seal Case (+75 IQ)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Clues Checklist -->
+        <div class="panel-box">
+          <h3 class="serif" style="font-size:1.08rem;color:var(--gold-hi);margin-bottom:4px;">🕵️‍♂️ Case Clues</h3>
+          <p style="font-size:0.76rem;color:var(--muted);font-weight:700;margin-bottom:12px;">Tap any clue to check it off as used.</p>
+          <div id="clues-list"></div>
+          <div id="lg-hint-box" class="clue-box hidden" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: EVIDENCE DESK (18 BADGES) ==================== -->
+    <section id="view-evidence" class="hidden">
+      <div class="panel-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+          <div>
+            <h2 class="serif" style="font-size:1.3rem;color:#fff;">🗂️ Evidence Desk — Detective Artifacts</h2>
+            <p style="font-size:0.82rem;color:var(--muted);font-weight:600;">Complete any Case Bureau sprint to collect all 18 Guild Artifacts.</p>
+          </div>
+          <span class="hud-pill iq" id="ev-count">0 / 18 Collected</span>
+        </div>
+        <div class="badges-grid" id="badges-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: FINAL CIPHER TRIAL ==================== -->
+    <section id="view-trial" class="hidden">
+      <div class="trial-hero" id="trial-panel"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== SPRINT COMPLETE MODAL ==================== -->
+  <div id="sprint-modal" class="modal-bg hidden">
+    <div class="modal-box" style="max-width:450px;text-align:center;border-color:var(--gold-hi);">
+      <div class="modal-body" style="padding:26px 22px;">
+        <div style="font-size:2.8rem;margin-bottom:4px;">🔑</div>
+        <h2 class="serif" style="font-size:1.5rem;font-weight:900;color:#fff;">Investigation Sprint Complete!</h2>
+        <p id="sm-stats" style="font-size:0.9rem;color:#cbd5e1;font-weight:700;margin:6px 0 14px;"></p>
+        <div id="sm-rewards" style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;"></div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button class="btn btn-gold" onclick="closeSprintModal('vault')">🧩 Open Case Vault (Logic Grids)</button>
+          <button class="btn btn-slate" onclick="closeSprintModal('bureaus')">📁 Back to Case Bureaus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4-TAB PARENT PEEK MODAL ==================== -->
+  <div id="parent-modal" class="modal-bg hidden">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <div>
+          <h3 class="serif" style="font-size:1.25rem;color:#fff;">🔒 Parent Peek — Cipher Guild Dashboard</h3>
+          <p style="font-size:0.76rem;color:var(--muted);font-weight:600;">Mastery readiness, miss log, Case Vault controls &amp; settings.</p>
+        </div>
+        <button class="modal-close" onclick="closeParentModal()">✕</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="m-tab active" id="ptab-overview" onclick="switchPTab('overview')">📊 Overview &amp; Mastery</button>
+        <button class="m-tab" id="ptab-log" onclick="switchPTab('log')">📋 Miss Log</button>
+        <button class="m-tab" id="ptab-vault" onclick="switchPTab('vault')">🧩 Case Vault Controls</button>
+        <button class="m-tab" id="ptab-settings" onclick="switchPTab('settings')">⚙️ Settings</button>
+      </div>
+      <div class="modal-body" id="parent-body"></div>
+      <div style="padding:12px 20px;background:#0d1321;border-top:1px solid var(--border);display:flex;justify-content:flex-end;">
+        <button class="btn btn-gold" style="min-height:38px;" onclick="closeParentModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== IN-APP CONFIRM MODAL ==================== -->
+  <div id="confirm-modal" class="modal-bg hidden">
+    <div class="modal-box" style="max-width:380px;text-align:center;padding:24px;">
+      <div style="font-size:2.2rem;margin-bottom:6px;">⚠️</div>
+      <h3 id="conf-title" style="margin-bottom:6px;">Confirm Action</h3>
+      <p id="conf-desc" style="font-size:0.86rem;color:var(--muted);font-weight:600;margin-bottom:18px;"></p>
+      <div style="display:flex;justify-content:center;gap:10px;">
+        <button class="btn btn-slate" onclick="closeConfirm()">Cancel</button>
+        <button id="conf-ok" class="btn btn-crimson">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO SYNTHESIZER
+    // =========================================================================
+    let audioCtx = null;
+    function getAC() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function tone(f, d = 0.14, t = 'triangle', v = 0.12, delay = 0) {
+      if (state.settings.muted) return;
+      const ctx = getAC(); if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = t; o.frequency.setValueAtTime(f, now);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.exponentialRampToValueAtTime(v, now + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.001, now + d);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(now); o.stop(now + d + 0.02);
+    }
+    const SFX = {
+      click: () => tone(540, 0.05, 'sine', 0.08, 0),
+      ok: () => { tone(523.25, 0.14, 'triangle', 0.14, 0); tone(659.25, 0.16, 'triangle', 0.14, 0.08); tone(783.99, 0.22, 'sine', 0.14, 0.16); },
+      err: () => { tone(210, 0.14, 'sawtooth', 0.07, 0); tone(165, 0.18, 'sine', 0.09, 0.08); },
+      seal: () => { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.26, 'triangle', 0.15, i * 0.09)); }
+    };
+
+    // =========================================================================
+    // 2. 6 CASE BUREAUS, PASSAGES & UNLABELED FREYTAG'S PYRAMID SVG
+    // =========================================================================
+    const BUREAUS = [
+      { id:'plot', icon:'⛰️', name:'Bureau 1: Plot, Theme & Summary', tag:'Reading', desc:'Main idea vs. theme, Freytag’s Pyramid (1–6) & SWBST summaries.' },
+      { id:'evidence', icon:'🔎', name:'Bureau 2: Evidence, Genres & Vocab', tag:'Reading', desc:'Text evidence, genres, testing vocabulary, affixes, roots & homophones.' },
+      { id:'verbs', icon:'⚡', name:'Bureau 3: Verb Power & Adverb Ops', tag:'Grammar', desc:'Regular & irregular tenses, state-of-being verbs & all 5 adverb types.' },
+      { id:'compounds', icon:'🔗', name:'Bureau 4: Compounds & Transitions', tag:'Grammar', desc:'Compound sentences vs. predicates/subjects, compound words & transitions.' },
+      { id:'pronouns', icon:'👤', name:'Bureau 5: Pronouns & Relative Clauses', tag:'Grammar', desc:'Personal, reflexive (-self/-selves) & relative pronouns (who/whose/which).' },
+      { id:'punctuation', icon:'✒️', name:'Bureau 6: Punctuation & Proofing', tag:'Editing', desc:'Possessive apostrophes, dialogue quotes, comma rules & multi-error edits.' }
+    ];
+
+    const PASSAGES = {
+      pA: {
+        title: "📄 Case File A: The Clockmaker's Automaton",
+        text: "Twelve-year-old Ravi spent six weeks building a wind-up chess knight for his town's invention fair. Every afternoon, he oiled the brass gears in his uncle's workshop. Ten minutes before judging began, Ravi wound the key too far and the main steel spring snapped in half. Instead of giving up, Ravi borrowed a coiled spring from his sister's broken pocket watch, filed it to fit, and recalibrated the gears just as the judges reached his table. When he released the lever, the brass knight slid forward and executed three flawless chess moves. The crowd burst into applause, and Ravi won the ribbon for Most Creative Design."
+      },
+      pB: {
+        title: "📄 Case File B: How Honeybees Map a Meadow",
+        text: "Honeybees communicate the exact location of nectar-rich flowers using a patterned movement called the waggle dance. When a scout bee returns to the dark hive, she walks in a figure-eight while vibrating her abdomen. The angle of her straight run relative to the top of the honeycomb shows the direction of the flowers compared to the sun. Meanwhile, the length of her waggle signals how far away the meadow lies—roughly one second of waggling equals one kilometer of flight."
+      },
+      pC: {
+        title: "📄 Case File C: The Floodgate of Cedar Creek",
+        text: "After three days of steady rain, Cedar Creek rose toward the neighborhood's community garden. Maya insisted on stacking sandbags in a tight brick pattern, while Devon argued they should build a braced wooden frame first. When muddy water began spilling over a weak corner, both realized neither plan was fast enough alone. Maya aligned the heavy bags in overlapping rows while Devon hammered wooden stakes behind them to lock the wall in place. By dusk, the combined barrier held firm and saved the entire autumn harvest."
+      },
+      pD: {
+        title: "📄 Case File D: The Telegraph Runner of 1884",
+        text: "In the autumn of 1884, twelve-year-old Clara worked beside her father at a frontier Texas rail depot. There were no radios or cell phones—only the rhythmic clicking of the brass telegraph sounder. Just past sunset, an urgent Morse code message tapped out from the station ten miles east: a flash flood had washed out the wooden trestle over Red River, and the evening mail train had already departed. Grabbing a red signal lantern, Clara sprinted half a mile down the gravel track and swung the glowing beam in wide arcs until the locomotive's iron brakes screeched to a halt."
+      },
+      pE: {
+        title: "📄 Case File E: The Caesar Shift Cipher",
+        text: "Heading: Ancient Secret Codes — Over two thousand years ago, Roman general Julius Caesar protected military orders using a substitution code now called the Caesar Shift Cipher. Key Fact: Each letter in the original message was shifted three places forward in the alphabet, turning A into D and B into E. Because enemy scouts who intercepted the parchment saw only scrambled letters, Caesar's commanders could safely decode the instructions by shifting each letter three places backward."
+      }
+    };
+
+    // STRICTLY UNLABELED Freytag's Pyramid SVG (numbered nodes 1–6, ZERO text labels!)
+    function freytagSvg(highlightNode = 0) {
+      const c = (n, def) => (n === highlightNode ? '#ef4444' : def);
+      const r = (n) => (n === highlightNode ? 16 : 13);
+      return `<svg viewBox="0 0 420 175" style="width:100%;max-width:410px;background:#fdf8ee;border:2px solid #b45309;border-radius:14px;">
+        <line x1="26" y1="142" x2="112" y2="142" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round"/>
+        <line x1="112" y1="142" x2="210" y2="34" stroke="#991b1b" stroke-width="5" stroke-linecap="round"/>
+        <line x1="210" y1="34" x2="308" y2="142" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+        <line x1="308" y1="142" x2="394" y2="142" stroke="#065f46" stroke-width="5" stroke-linecap="round"/>
+        <!-- Node 1: Flat left -->
+        <circle cx="66" cy="142" r="${r(1)}" fill="${c(1,'#1e3a8a')}" stroke="#fff" stroke-width="2.5"/>
+        <text x="66" y="147" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">1</text>
+        <!-- Node 2: Base of climb (star) -->
+        <circle cx="112" cy="142" r="${r(2)}" fill="${c(2,'#d97706')}" stroke="#fff" stroke-width="2.5"/>
+        <text x="112" y="147" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">2</text>
+        <!-- Node 3: Upward slope -->
+        <circle cx="161" cy="88" r="${r(3)}" fill="${c(3,'#991b1b')}" stroke="#fff" stroke-width="2.5"/>
+        <text x="161" y="93" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">3</text>
+        <!-- Node 4: Peak -->
+        <polygon points="210,14 228,44 192,44" fill="${c(4,'#f59e0b')}" stroke="#fff" stroke-width="2.5"/>
+        <text x="210" y="39" text-anchor="middle" fill="#111827" font-size="13" font-weight="900">4</text>
+        <!-- Node 5: Downward slope -->
+        <circle cx="259" cy="88" r="${r(5)}" fill="${c(5,'#d97706')}" stroke="#fff" stroke-width="2.5"/>
+        <text x="259" y="93" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">5</text>
+        <!-- Node 6: Flat right -->
+        <circle cx="352" cy="142" r="${r(6)}" fill="${c(6,'#065f46')}" stroke="#fff" stroke-width="2.5"/>
+        <text x="352" y="147" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">6</text>
+      </svg>`;
+    }
+
+    // =========================================================================
+    // 3. 84 BRAND-NEW VERIFIED 4TH GRADE ENGLISH QUESTIONS (14 PER BUREAU)
+    // =========================================================================
+    const QUESTIONS = [
+      // ==================== BUREAU 1: PLOT, THEME & SUMMARY (14 Qs) ====================
+      { id:'p1', b:'plot', t:1, p:'pB', q:'What is the MAIN IDEA (central idea) of "How Honeybees Map a Meadow"?', ch:['Honeybees use the waggle dance to share the direction and distance of flowers.','Honeybees live in dark hives all winter.','One kilometer is a long distance for an insect to fly.','Scout bees only fly in straight lines.'], ans:'Honeybees use the waggle dance to share the direction and distance of flowers.', clue:'Ask: what big point do ALL the sentences in the paragraph prove?', why:'The main idea is what the whole passage is mostly about; the angle and waggle duration are supporting details.' },
+      { id:'p2', b:'plot', t:1, p:'pA', q:'Which statement is a THEME (real-life lesson) of "The Clockmaker’s Automaton"?', ch:['Creative problem-solving and persistence can overcome sudden setbacks.','Ravi borrowed a watch spring from his sister.','Brass chess knights are better than wooden ones.','Invention fairs are held in uncle’s workshops.'], ans:'Creative problem-solving and persistence can overcome sudden setbacks.', clue:'A theme is a universal life lesson—it should NOT name specific characters like Ravi.', why:'Themes apply to real life generally, not just one character or story detail.' },
+      { id:'p3', b:'plot', t:1, diag:1, q:'Look at Node 1 on the plot diagram (the flat opening line). Which plot element introduces characters, setting, and everyday life?', ch:['Exposition','Climax','Falling Action','Resolution'], ans:'Exposition', clue:'It exposes (introduces) the who, where, and normal life at the start of a story.', why:'Exposition is the opening stage where characters, setting, and everyday life are introduced.' },
+      { id:'p4', b:'plot', t:1, diag:4, q:'Look at Node 4 (the peak triangle). Which plot element is the turning point or moment of highest tension?', ch:['Climax','Exposition','Inciting Incident','Resolution'], ans:'Climax', clue:'It sits at the very peak of Freytag’s Pyramid!', why:'The Climax is the turning point and highest-tension moment where the character faces the main problem head-on.' },
+      { id:'p5', b:'plot', t:1, p:'pA', q:'In the SWBST summary trick (Somebody – Wanted – But – So – Then), what does the "But" stand for in Ravi’s story?', ch:['The main steel spring snapped ten minutes before judging.','Ravi won Most Creative Design.','Ravi built a brass knight for six weeks.','The crowd applauded at the end.'], ans:'The main steel spring snapped ten minutes before judging.', clue:'"But" always introduces the problem or obstacle that gets in the character’s way!', why:'In SWBST, "But" identifies the main obstacle or conflict.' },
+
+      { id:'p6', b:'plot', t:2, p:'pA', diag:2, scratch:'Identify the exact event that kicks off the main problem in Ravi’s story on your Case Notebook.', q:'In "The Clockmaker’s Automaton," which event is the INCITING INCIDENT (Node 2)?', ch:['The main steel spring snaps ten minutes before judging begins.','Ravi oils the brass gears every afternoon.','The crowd bursts into applause.','Ravi wins the ribbon for Most Creative Design.'], ans:'The main steel spring snaps ten minutes before judging begins.', why:'The Inciting Incident is the sudden event or problem that kicks off the main conflict.' },
+      { id:'p7', b:'plot', t:2, p:'pC', scratch:'Write S-W-B-S-T in 5 short bullet points on your scratch paper before choosing the best summary.', q:'Which is the BEST summary of "The Floodgate of Cedar Creek"?', ch:['Maya and Devon wanted to protect the community garden from rising creek water, but their plans failed alone, so they combined tight sandbag rows with braced wooden stakes and saved the harvest.','Cedar Creek rained for three days, and Maya liked stacking sandbags in a brick pattern while Devon had wooden stakes.','Devon hammered wooden stakes into the mud by dusk.','Community gardens need lots of rain to grow an autumn harvest.'], ans:'Maya and Devon wanted to protect the community garden from rising creek water, but their plans failed alone, so they combined tight sandbag rows with braced wooden stakes and saved the harvest.', why:'A strong fiction summary briefly covers Somebody, Wanted, But, So, and Then in logical order.' },
+      { id:'p8', b:'plot', t:2, p:'pB', scratch:'Check which sentence is a SUPPORTING DETAIL that proves how bees signal distance.', q:'Which detail from "How Honeybees Map a Meadow" best supports the idea that the waggle dance measures distance?', ch:['Roughly one second of waggling equals one kilometer of flight.','Scout bees return to a dark hive.','Honeybees walk in a figure-eight.','Flowers contain sweet nectar.'], ans:'Roughly one second of waggling equals one kilometer of flight.', why:'That exact measurement fact directly proves how the dance communicates distance.' },
+      { id:'p9', b:'plot', t:2, p:'pC', scratch:'Decide on paper: What universal life lesson do Maya and Devon learn?', q:'Which theme is best supported by "The Floodgate of Cedar Creek"?', ch:['Combining different strengths through teamwork solves tough problems.','Sandbags are heavier than wooden stakes.','Never plant a garden near a creek.','Maya and Devon saved the autumn harvest.'], ans:'Combining different strengths through teamwork solves tough problems.', why:'Theme is a universal message; "Maya and Devon saved the harvest" is a plot detail, not a theme.' },
+      { id:'p10', b:'plot', t:2, diag:5, scratch:'Trace Freytag’s Pyramid on your paper: 1=Exposition, 2=Inciting Incident, 3=Rising Action, 4=Climax, 5=?, 6=Resolution.', q:'Look at Node 5 (the downward slope after the peak). What happens during this stage of Freytag’s Pyramid?', ch:['Loose ends begin tying together right after the turning point.','Characters and everyday life are introduced for the first time.','The main conflict is first sparked.','Tension climbs toward the turning point.'], ans:'Loose ends begin tying together right after the turning point.', why:'Node 5 is Falling Action—what happens right after the climax as loose ends start tying together.' },
+
+      { id:'p11', b:'plot', t:3, diag:4, scratch:'Write all 6 stages of Freytag’s Pyramid in order on paper, then name Node 4.', q:'Look at Node 4 (the peak triangle) on the plot diagram. Type the exact name of this plot element:', accept:['climax'], display:'Climax', why:'Node 4 at the peak of Freytag’s Pyramid is the Climax (turning point).' },
+      { id:'p12', b:'plot', t:3, diag:6, scratch:'Check Node 6 (the flat line at the very end of the story).', q:'Look at Node 6 (the final flat line) on the plot diagram. Type the exact name of this plot element:', accept:['resolution'], display:'Resolution', why:'Node 6 is the Resolution, where the conflict ends and the new normal begins.' },
+      { id:'p13', b:'plot', t:3, diag:2, scratch:'Check Node 2 (the event right where the climb begins). Two words.', q:'Look at Node 2 (the event that kicks off the main problem). Type the exact two-word name of this plot element:', accept:['inciting incident'], display:'Inciting Incident', why:'Node 2 is the Inciting Incident—the event or problem that launches the main conflict.' },
+      { id:'p14', b:'plot', t:3, scratch:'Remember: Main Idea = what the passage is mostly about; ____ = the big life lesson.', q:'What one-word literary term means the big life lesson or moral of a story that applies to real life?', accept:['theme'], display:'Theme', why:'Theme is the big life lesson, message, or moral of a story.' },
+
+      // ==================== BUREAU 2: EVIDENCE, GENRES & VOCAB (14 Qs) ====================
+      { id:'e1', b:'evidence', t:1, p:'pD', q:'What genre is "The Telegraph Runner of 1884"?', ch:['Historical fiction','Informational text','Poetry','Fantasy'], ans:'Historical fiction', clue:'It has an invented character (Clara) living in a real past era (1884 frontier Texas) with authentic details.', why:'Historical fiction blends a made-up story with a real past time period and authentic historical details.' },
+      { id:'e2', b:'evidence', t:1, p:'pE', q:'What genre is "The Caesar Shift Cipher", and what is the author’s main purpose?', ch:['Informational text; to inform and explain facts clearly','Literary fiction; to entertain with a fictional plot','Historical fiction; to tell a made-up story','Poetry; to share rhymes'], ans:'Informational text; to inform and explain facts clearly', clue:'Notice the Heading, Key Fact, and true historical explanation with no fictional plot arc.', why:'Informational texts use text features (headings, facts) to inform or explain real topics.' },
+      { id:'e3', b:'evidence', t:1, q:'Which testing vocabulary word means "to put together clues from different parts of a text to form a bigger or new understanding"?', ch:['Synthesize','Paraphrase','Contrast','Entertain'], ans:'Synthesize', clue:'Think of blending multiple clues together into one new whole!', why:'Synthesize means combining clues or information from different parts to build a new understanding.' },
+      { id:'e4', b:'evidence', t:1, q:'Which sentence uses the correct HOMOPHONE?', ch:['During the queen’s reign, heavy rain flooded the courtyard.','During the queen’s rain, heavy reign flooded the courtyard.','The knight rode through the dark knight.','The school principle taught a fair principal.'], ans:'During the queen’s reign, heavy rain flooded the courtyard.', clue:'"Reign" = rule by a monarch; "rain" = water falling from clouds.', why:'Homophones sound alike but have different spellings and meanings (reign vs. rain).' },
+      { id:'e5', b:'evidence', t:1, q:'In the word "thermometer", what does the root word "meter" mean?', ch:['Measure','Self','Write','Under'], ans:'Measure', clue:'Think of thermometer, centimeter, and speedometer—they all do this!', why:'The root "meter" means measure (while "auto" = self, "graph" = write, "sub-" = under).' },
+
+      { id:'e6', b:'evidence', t:2, p:'pD', scratch:'Hunt for the exact quote in Case File D that proves WHY Clara had to stop the evening mail train.', q:'Which sentence from "The Telegraph Runner of 1884" provides the strongest TEXT EVIDENCE for why Clara raced down the track?', ch:['A flash flood had washed out the wooden trestle over Red River, and the evening mail train had already departed.','Clara worked beside her father at a frontier Texas rail depot.','There were no radios or cell phones.','She grabbed a red signal lantern.'], ans:'A flash flood had washed out the wooden trestle over Red River, and the evening mail train had already departed.', why:'Text evidence points to the exact fact or quote in the passage that proves your answer.' },
+      { id:'e7', b:'evidence', t:2, scratch:'Break the word "misjudgment" into prefix + base + suffix on your Case Notebook.', q:'Using affixes, what does the word "misjudgment" mean?', ch:['The act or result of judging wrongly','Judging underneath something','A person who never judges','Judging ahead of time'], ans:'The act or result of judging wrongly', why:'Prefix "mis-" means wrongly/badly, and suffix "-ment" means the act or result of.' },
+      { id:'e8', b:'evidence', t:2, scratch:'Check what "imagery" appeals to (the 5 senses) vs. figurative language.', q:'Which sentence is the strongest example of IMAGERY?', ch:['The crisp scent of cedar smoke drifted through the frosty twilight as iron brakes screeched.','The train stopped on time.','Clara was brave and smart.','Telegraphs were used in 1884.'], ans:'The crisp scent of cedar smoke drifted through the frosty twilight as iron brakes screeched.', why:'Imagery uses sensory details (smell, touch, sight, sound) to paint a vivid picture.' },
+      { id:'e9', b:'evidence', t:2, scratch:'Compare the testing words: Infer, Evaluate, Summarize, Contrast.', q:'A test question asks: "Which detail is MOST helpful for proving the author’s claim?" Which testing skill are you using?', ch:['Evaluate','Entertain','Contrast','Paraphrase'], ans:'Evaluate', why:'To evaluate means to judge how important, helpful, or strong a piece of evidence is.' },
+      { id:'e10', b:'evidence', t:2, scratch:'Check the difference between "stationary" (not moving) and "stationery" (writing paper).', q:'Choose the sentence that uses the homophone correctly:', ch:['The detective wrote the coded note on cream-colored stationery.','The detective wrote the coded note on cream-colored stationary.','The parked train stayed stationery on the tracks.','The knight waited until knight fell.'], ans:'The detective wrote the coded note on cream-colored stationery.', why:'Stationery (with an "e" like envelope) is writing paper; stationary means standing still.' },
+
+      { id:'e11', b:'evidence', t:3, scratch:'Clues in the text + what you already know = making an ____.', q:'What testing vocabulary word means figuring out something not stated directly by combining text clues with what you already know?', accept:['infer','inference'], display:'Infer / Inference', why:'To infer (make an inference) is to combine text clues with prior knowledge.' },
+      { id:'e12', b:'evidence', t:3, scratch:'Remember: auto = self, graph = write, meter = measure.', q:'What does the root word "auto" mean (as in "autograph" or "automaton")? Type one word:', accept:['self'], display:'Self', why:'The Greek root "auto" means self (autograph = writing one’s own name).' },
+      { id:'e13', b:'evidence', t:3, p:'pD', scratch:'Made-up character + real past time period (1884) = what two-word genre?', q:'What exact two-word genre is "The Telegraph Runner of 1884"?', accept:['historical fiction'], display:'Historical fiction', why:'It is a fictional story set in a real historical era (1884) with authentic period details.' },
+      { id:'e14', b:'evidence', t:3, scratch:'Think: words that sound the same but have different spellings and meanings (like rain/reign).', q:'What one-word term describes words that sound the same but have different spellings and meanings (like "rain" and "reign")?', accept:['homophones','homophone'], display:'Homophones', why:'Homophones sound identical but have different spellings and meanings.' },
+
+      // ==================== BUREAU 3: VERB POWER & ADVERB OPS (14 Qs) ====================
+      { id:'v1', b:'verbs', t:1, q:'Which sentence uses the correct irregular PAST tense verb?', ch:['The guide led the detectives through the secret tunnel.','The guide lead the detectives through the secret tunnel.','The guide leaded the detectives through the secret tunnel.','The guide leading the detectives through the secret tunnel.'], ans:'The guide led the detectives through the secret tunnel.', clue:'"Lead" is an irregular verb—its past tense drops the "a"!', why:'The irregular past tense of "lead" is "led" (not "lead" or "leaded").' },
+      { id:'v2', b:'verbs', t:1, q:'Which word in the sentence is a STATE-OF-BEING verb?\n"The brass compass seems heavier than the silver key."', ch:['seems','brass','heavier','silver'], ans:'seems', clue:'State-of-being verbs (am, is, are, was, were, seem) link the subject rather than showing physical action.', why:'"Seems" is a state-of-being verb.' },
+      { id:'v3', b:'verbs', t:1, q:'Which word is an ADVERB answering WHERE?\n"The courier waited outside until the bell rang."', ch:['outside','courier','bell','rang'], ans:'outside', clue:'Not all adverbs end in -ly! Ask: WHERE did the courier wait?', why:'"Outside" modifies the verb "waited" and answers the question Where?' },
+      { id:'v4', b:'verbs', t:1, q:'Choose the verb that agrees with the subject in PRESENT tense:\n"The hawk ___ silently above the canyon."', ch:['glides','glide','gliding','glided'], ans:'glides', clue:'A singular subject ("The hawk") takes a present-tense verb ending in -s.', why:'"The hawk" is singular, so present-tense agreement requires "glides".' },
+      { id:'v5', b:'verbs', t:1, q:'Which sentence is written in FUTURE tense?', ch:['The archivists will decode the parchment tomorrow.','The archivists decoded the parchment yesterday.','The archivists decode parchments every week.','The archivists are decoding the parchment now.'], ans:'The archivists will decode the parchment tomorrow.', clue:'Future tense uses "will" (or "going to") to show an action happening later.', why:'"Will decode" shows future tense.' },
+
+      { id:'v6', b:'verbs', t:2, scratch:'Identify the adverb in your Case Notebook, then ask: Does it tell How, When, Where, How often, or How much?', q:'In "The inspector almost missed the hidden latch," what question does the adverb "almost" answer?', ch:['How much (Degree)','When','Where','How often (Frequency)'], ans:'How much (Degree)', why:'Degree adverbs like "almost," "very," "quite," and "too" answer How much?' },
+      { id:'v7', b:'verbs', t:2, scratch:'Check the spelling rule for verbs ending in consonant + y ("carry" -> ?).', q:'Which sentence correctly rewrites "Nadia carries the lantern upstairs" in the PAST tense?', ch:['Nadia carried the lantern upstairs.','Nadia carryed the lantern upstairs.','Nadia will carry the lantern upstairs.','Nadia carries the lantern yesterday.'], ans:'Nadia carried the lantern upstairs.', why:'For verbs ending in consonant + y, change y to i and add -ed ("carried").' },
+      { id:'v8', b:'verbs', t:2, scratch:'List ALL adverbs in the sentence on paper—remember non-ly adverbs like When and Where!', q:'Read: "The owl swooped silently overhead tonight." Which words are ALL the adverbs?', ch:['silently, overhead, tonight','swooped, silently, tonight','owl, silently, overhead','silently only'], ans:'silently, overhead, tonight', why:'"silently" (How), "overhead" (Where), and "tonight" (When) are all adverbs modifying "swooped".' },
+      { id:'v9', b:'verbs', t:2, scratch:'Check irregular past tense of "catch" and "bring" on paper.', q:'Which sentence uses BOTH irregular past-tense verbs correctly?', ch:['Devon caught the falling key and brought it to the desk.','Devon catched the falling key and bringed it to the desk.','Devon caught the falling key and brang it to the desk.','Devon catch the falling key and brought it to the desk.'], ans:'Devon caught the falling key and brought it to the desk.', why:'Irregular past forms: catch → caught, bring → brought.' },
+      { id:'v10', b:'verbs', t:2, scratch:'Ask: What question does "never" answer (How, When, Where, How often, or How much)?', q:'In "The Guild members never share the master password," the adverb "never" answers:', ch:['How often (Frequency)','Where','How','How much'], ans:'How often (Frequency)', why:'Frequency adverbs (always, often, sometimes, never) answer How often?' },
+
+      { id:'v11', b:'verbs', t:3, scratch:'Write the irregular past tense of "catch" on paper.', q:'Type the PAST TENSE of the verb "catch" to complete the sentence:\n"Last night, the guard ___ a glimpse of the shadow."', accept:['caught'], display:'caught', why:'"Catch" is irregular—its past tense is "caught".' },
+      { id:'v12', b:'verbs', t:3, scratch:'Write the irregular past tense of "lead" on paper.', q:'Type the PAST TENSE of the verb "lead" to complete the sentence:\n"The footprints ___ straight to the greenhouse."', accept:['led'], display:'led', why:'The irregular past tense of "lead" is "led".' },
+      { id:'v13', b:'verbs', t:3, scratch:'Find the word modifying "waited" that tells WHEN.', q:'Type the ADVERB in this sentence:\n"The messenger arrived yesterday with a sealed letter."', accept:['yesterday'], display:'yesterday', why:'"Yesterday" is a non-ly adverb answering When the messenger arrived.' },
+      { id:'v14', b:'verbs', t:3, scratch:'Ask: Does "upstairs" answer How, When, Where, How often, or How much?', q:'In "Maya searched upstairs for the cipher wheel," which question does the adverb "upstairs" answer? (Type: How, When, Where, How often, or How much)', accept:['where'], display:'Where', why:'"Upstairs" tells the location of the action, so it answers Where?' },
+
+      // ==================== BUREAU 4: COMPOUND STRUCTURES & TRANSITIONS (14 Qs) ====================
+      { id:'c1', b:'compounds', t:1, q:'Which sentence is a true COMPOUND SENTENCE?', ch:['The fog thickened, so we lit the brass lanterns.','The fog thickened and covered the harbor.','Clara and Leo examined the map.','Because the fog thickened, we stayed inside.'], ans:'The fog thickened, so we lit the brass lanterns.', clue:'Check BOTH sides of the comma + FANBOYS—each side must be a complete sentence!', why:'"The fog thickened" + ", so" + "we lit the brass lanterns" joins two complete independent clauses.' },
+      { id:'c2', b:'compounds', t:1, q:'Which sentence has a COMPOUND SUBJECT (two subjects sharing one verb)?', ch:['The compass and the ledger vanished from the vault.','The compass vanished, and the ledger stayed behind.','The inspector unlocked the door and checked the safe.','The vault door was heavy.'], ans:'The compass and the ledger vanished from the vault.', clue:'Look for TWO subjects doing ONE shared action.', why:'"The compass" and "the ledger" are two subjects sharing the single verb "vanished".' },
+      { id:'c3', b:'compounds', t:1, q:'Which word is a CLOSED compound word?', ch:['fingerprint','well-known','post office','carefully'], ans:'fingerprint', clue:'Closed compound words join two smaller words into ONE word with no space or hyphen.', why:'"Finger" + "print" = "fingerprint" (closed). "Well-known" is hyphenated; "post office" is open.' },
+      { id:'c4', b:'compounds', t:1, q:'Choose the best TRANSITION to show CONTRAST:\n"Leo checked every drawer; ______, the brass key was missing."', ch:['however','therefore','for example','similarly'], ans:'however', clue:'Checking every drawer vs. finding nothing is a contrast!', why:'"However" signals a contrast between two ideas.' },
+      { id:'c5', b:'compounds', t:1, q:'Which word is an OPEN compound word (two separate words naming one thing)?', ch:['high school','moonlight','twenty-four','birdhouse'], ans:'high school', clue:'Look for two separate words with a space that together name one single thing.', why:'"High school" is an open compound word; "moonlight" and "birdhouse" are closed; "twenty-four" is hyphenated.' },
+
+      { id:'c6', b:'compounds', t:2, scratch:'Circle the conjunction "and" on paper. Check if BOTH sides have their own subject + verb!', q:'Why does "The detective unlocked the safe and photographed the ledger" NOT need a comma before "and"?', ch:['It is a simple sentence with one subject and a compound predicate (two verbs).','It is a compound sentence with two subjects.','Commas are never used before the word "and".','It is a sentence fragment.'], ans:'It is a simple sentence with one subject and a compound predicate (two verbs).', why:'There is only ONE subject ("The detective") doing two actions—no comma before "and" in a compound predicate!' },
+      { id:'c7', b:'compounds', t:2, scratch:'Check whether the second clause is a RESULT (Cause & Effect) of the first.', q:'Choose the best transition for Cause & Effect:\n"The cipher wheel was missing a gear; ______, the message could not be decoded."', ch:['therefore','meanwhile','on the other hand','similarly'], ans:'therefore', why:'"Therefore" (like "as a result") connects a cause to its effect.' },
+      { id:'c8', b:'compounds', t:2, scratch:'Classify on paper: Compound Sentence vs. Compound Subject vs. Compound Predicate.', q:'What structure is this sentence?\n"The owl hooted from the oak tree, yet the courtyard remained silent."', ch:['Compound sentence','Simple sentence with compound subject','Simple sentence with compound predicate','Fragment'], ans:'Compound sentence', why:'Two complete thoughts joined by ", yet" (a FANBOYS conjunction) form a compound sentence.' },
+      { id:'c9', b:'compounds', t:2, scratch:'Check which transition adds ANOTHER supporting point (Adding Ideas).', q:'Choose the best transition to ADD another idea:\n"The museum installed laser sensors. ______, guards patrol every wing at night."', ch:['In addition','However','Instead','To sum up'], ans:'In addition', why:'"In addition" (like "furthermore" or "also") adds a supporting idea.' },
+      { id:'c10', b:'compounds', t:2, scratch:'Check: Closed (1 word), Hyphenated (has -), or Open (2 words).', q:'Which pair contains ONLY hyphenated compound words?', ch:['well-known and thirty-six','ice cream and post office','footprint and sunlight','merry-go-round and backpack'], ans:'well-known and thirty-six', why:'Both "well-known" and "thirty-six" are joined with hyphens.' },
+
+      { id:'c11', b:'compounds', t:3, scratch:'Count subjects and verbs: "Elena and Tariq" (2 subjects) + "cracked" (1 verb).', q:'Is "Elena and Tariq cracked the code" a COMPOUND SUBJECT or a COMPOUND SENTENCE? Type your two-word answer:', accept:['compound subject'], display:'Compound subject', why:'Two subjects ("Elena and Tariq") share one verb ("cracked"), making it a compound subject in a simple sentence.' },
+      { id:'c12', b:'compounds', t:3, scratch:'Is "merry-go-round" closed, hyphenated, or open?', q:'Classify the compound word "merry-go-round". Type one word (closed, hyphenated, or open):', accept:['hyphenated'], display:'Hyphenated', why:'"Merry-go-round" uses hyphens to join its parts, so it is a hyphenated compound word.' },
+      { id:'c13', b:'compounds', t:3, scratch:'Contrast transition: "however" works well here!', q:'Type a single CONTRAST transition word to fill the blank:\n"The vault door looked locked; ______, the side latch was open."', accept:['however'], display:'however', why:'"However" signals a clear contrast between looking locked and being open.' },
+      { id:'c14', b:'compounds', t:3, scratch:'Cause & Effect transition: "therefore" or "consequently".', q:'Type a single CAUSE-AND-EFFECT transition word to fill the blank:\n"The ink had faded in the rain; ______, we used a magnifying glass."', accept:['therefore','consequently','so'], display:'therefore', why:'"Therefore" shows that using a magnifying glass was the result of the faded ink.' },
+
+      // ==================== BUREAU 5: PRONOUNS & RELATIVE CLAUSES (14 Qs) ====================
+      { id:'r1', b:'pronouns', t:1, q:'Which RELATIVE pronoun best completes the sentence?\n"The archivist ___ discovered the map won a medal."', ch:['who','which','whose','what'], ans:'who', clue:'The noun is a PERSON ("The archivist") doing the action.', why:'Use "who" for people acting as the subject of the extra detail clause.' },
+      { id:'r2', b:'pronouns', t:1, q:'Which RELATIVE pronoun shows OWNERSHIP?\n"The student ___ notebook fell on the stairs is my partner."', ch:['whose','who','which','whom'], ans:'whose', clue:'The notebook BELONGS to the student!', why:'"Whose" is the relative pronoun that shows ownership or belonging.' },
+      { id:'r3', b:'pronouns', t:1, q:'Which REFLEXIVE pronoun completes the sentence?\n"Devon and I solved the cipher all by ___."', ch:['ourselves','myself','themselves','itself'], ans:'ourselves', clue:'"Devon and I" = WE → ourselves!', why:'First-person plural ("Devon and I") matches "ourselves".' },
+      { id:'r4', b:'pronouns', t:1, q:'Which RELATIVE pronoun best refers to a THING?\n"The antique key, ___ was hidden behind the clock, opened the vault."', ch:['which','who','whom','whose'], ans:'which', clue:'"The antique key" is a thing, not a person.', why:'Use "which" or "that" for things and animals.' },
+      { id:'r5', b:'pronouns', t:1, q:'Choose the correct personal pronoun:\n"The curator handed the sealed folder to Maya and ___."', ch:['me','I','myself','we'], ans:'me', clue:'Test by dropping "Maya and": "handed the folder to ___."', why:'After a preposition ("to"), use the object pronoun "me" ("to me").' },
+
+      { id:'r6', b:'pronouns', t:2, scratch:'Test "who’s" (= who is) vs. "whose" (ownership) on your Case Notebook!', q:'Which sentence uses "whose" correctly?', ch:['The witness whose footprints were in the mud spoke to the inspector.','The witness who’s footprints were in the mud spoke to the inspector.','Whose knocking at the secret door?','The key whose unlocked the chest was brass.'], ans:'The witness whose footprints were in the mud spoke to the inspector.', why:'"Whose" shows ownership (the footprints belong to the witness); "who’s" means "who is".' },
+      { id:'r7', b:'pronouns', t:2, scratch:'Check the subject: "The three finalists" = THEY.', q:'Complete the sentence:\n"The three finalists built the code-breaking machine by ___."', ch:['themselves','ourselves','herself','itself'], ans:'themselves', why:'"The three finalists" is plural third-person (they) → "themselves".' },
+      { id:'r8', b:'pronouns', t:2, scratch:'Check whether the relative pronoun refers to a person or a thing.', q:'Which sentence uses a RELATIVE pronoun correctly?', ch:['The train that crossed the bridge arrived before midnight.','The train who crossed the bridge arrived before midnight.','The conductor which waved the flag saved the train.','The boy whose ran fastest won the race.'], ans:'The train that crossed the bridge arrived before midnight.', why:'"That" (or "which") correctly refers to a thing ("The train").' },
+      { id:'r9', b:'pronouns', t:2, scratch:'Test by removing "my partner and": "___ will guard the east door."', q:'Choose the correct pronoun:\n"My partner and ___ will guard the east door."', ch:['I','me','myself','us'], ans:'I', why:'As the subject of the verb "will guard," use the subject pronoun "I".' },
+      { id:'r10', b:'pronouns', t:2, scratch:'Notice the preposition "to" before the blank—people as an object use "whom" or "who".', q:'Which relative pronoun correctly completes this formal sentence?\n"The scientist to ___ we sent the sample replied today."', ch:['whom','which','whose','itself'], ans:'whom', why:'"Whom" is used for people acting as the object of a preposition ("to whom").' },
+
+      { id:'r11', b:'pronouns', t:3, scratch:'"Priya and I" = WE. Write the matching -selves pronoun.', q:'Type the missing REFLEXIVE pronoun:\n"Priya and I organized the entire evidence wall by ___."', accept:['ourselves'], display:'ourselves', why:'"Priya and I" (we) takes the reflexive pronoun "ourselves".' },
+      { id:'r12', b:'pronouns', t:3, scratch:'The compass BELONGS to the explorer—use the ownership relative pronoun (not who’s!).', q:'Type the missing RELATIVE pronoun (shows ownership):\n"The explorer ___ compass broke still found the north trail."', accept:['whose'], display:'whose', why:'"Whose" is the relative pronoun showing ownership.' },
+      { id:'r13', b:'pronouns', t:3, scratch:'"The botanist" is a PERSON acting as the subject of "identified".', q:'Type the missing RELATIVE pronoun:\n"The botanist ___ identified the rare fern wrote a report."', accept:['who'], display:'who', why:'Use "who" for a person acting as the subject of the relative clause.' },
+      { id:'r14', b:'pronouns', t:3, scratch:'"The agents" = THEY. Write the matching reflexive pronoun.', q:'Type the missing REFLEXIVE pronoun:\n"The agents decoded the midnight telegram all by ___."', accept:['themselves'], display:'themselves', why:'"The agents" (they) takes the reflexive pronoun "themselves".' },
+
+      // ==================== BUREAU 6: PUNCTUATION & EDITOR'S PROOFING (14 Qs) ====================
+      { id:'u1', b:'punctuation', t:1, q:'Which sentence uses the POSSESSIVE APOSTROPHE correctly for MULTIPLE students?', ch:['The students’ lockers were lined up along the hall.','The student’s lockers were lined up along the hall.','The students locker’s were lined up along the hall.','The students lockers were lined up along the hall.'], ans:'The students’ lockers were lined up along the hall.', clue:'For a plural noun already ending in -s ("students"), put the apostrophe AFTER the s!', why:'Multiple students own the lockers → "students’".' },
+      { id:'u2', b:'punctuation', t:1, q:'Which sentence punctuates DIALOGUE correctly?', ch:['“Check the clock tower,” whispered Maya.','“Check the clock tower”, whispered Maya.','“Check the clock tower” whispered Maya.','Check the clock tower, “whispered Maya.”'], ans:'“Check the clock tower,” whispered Maya.', clue:'Put quotation marks ONLY around spoken words, and keep the comma INSIDE the closing quote!', why:'Commas and end marks go inside the closing quotation marks in dialogue.' },
+      { id:'u3', b:'punctuation', t:1, q:'Which sentence uses "it’s" or "its" correctly?', ch:['The owl spread its wings before it’s time to fly.','The owl spread it’s wings before its time to fly.','The owl spread its’ wings before it’s time to fly.','The owl spread it’s wings before it’s time to fly.'], ans:'The owl spread its wings before it’s time to fly.', clue:'"it’s" = it is; "its" (NO apostrophe) = belonging to it!', why:'"its wings" (ownership, no apostrophe) and "it’s time" (it is time).' },
+      { id:'u4', b:'punctuation', t:1, q:'Where should a comma be placed in this compound sentence?\n"The museum closes at six o’clock yet we still have time to inspect the vault."', ch:['after o’clock','after museum','after yet','No comma is needed'], ans:'after o’clock', clue:'Put a comma right BEFORE the coordinating conjunction (FANBOYS: yet).', why:'Place the comma right before "yet" to join two complete sentences.' },
+      { id:'u5', b:'punctuation', t:1, q:'Which sentence uses an apostrophe correctly for an IRREGULAR PLURAL noun?', ch:['The children’s museum opens at nine.','The childrens’ museum opens at nine.','The childrens museum opens at nine.','The child’s’ museum opens at nine.'], ans:'The children’s museum opens at nine.', clue:'For a plural noun NOT ending in -s (children, men, mice), add ’s!', why:'"Children" does not end in -s, so its possessive is "children’s".' },
+
+      { id:'u6', b:'punctuation', t:2, scratch:'Check all 3 rules on paper: Date comma, City/State comma, and FANBOYS comma!', q:'Which sentence fixes ALL comma mistakes correctly?', ch:['On November 12, 2026, our team traveled to Dallas, Texas, and we solved the case.','On November 12 2026, our team traveled to Dallas, Texas and we solved the case.','On November, 12, 2026 our team traveled to Dallas Texas, and we solved the case.','On November 12, 2026, our team traveled to Dallas, Texas and, we solved the case.'], ans:'On November 12, 2026, our team traveled to Dallas, Texas, and we solved the case.', why:'Commas go after the day and year in a date, after the city and state, and before "and" in a compound sentence.' },
+      { id:'u7', b:'punctuation', t:2, scratch:'Check direct address ("Nadia, ...") AND commas in a series of 3 items!', q:'Which sentence uses commas correctly for BOTH direct address and a series?', ch:['Nadia, please pack the compass, flashlight, and notebook.','Nadia please pack the compass, flashlight, and notebook.','Nadia, please pack the compass flashlight and notebook.','Nadia, please, pack the compass, flashlight, and notebook.'], ans:'Nadia, please pack the compass, flashlight, and notebook.', why:'Put a comma after the person’s name in direct address ("Nadia,") and separate three items in a series.' },
+      { id:'u8', b:'punctuation', t:2, scratch:'Remember: NEVER use an apostrophe just to make a plain plural word!', q:'Which sentence has ZERO apostrophe errors?', ch:['Carlos’s backpack held three magnifying glasses.','Carlos’s backpack held three magnifying glass’s.','Carloss backpack held three magnifying glasses.','Carlos’s backpack held three glass’s.'], ans:'Carlos’s backpack held three magnifying glasses.', why:'Singular possessive "Carlos’s" takes ’s; plain plural "glasses" takes NO apostrophe.' },
+      { id:'u9', b:'punctuation', t:2, scratch:'Check dialogue rule: question mark goes INSIDE closing quotes, and speaker tag stays lowercase!', q:'Which dialogue sentence is punctuated correctly?', ch:['“Did you lock the greenhouse?” asked Leo.','“Did you lock the greenhouse”? asked Leo.','“Did you lock the greenhouse?” Asked Leo.','Did you lock the greenhouse? “asked Leo.”'], ans:'“Did you lock the greenhouse?” asked Leo.', why:'The question mark goes inside the closing quotation mark, and "asked" stays lowercase.' },
+      { id:'u10', b:'punctuation', t:2, scratch:'Spot BOTH errors on paper: past-tense verb ("begin" -> "began") AND comma before FANBOYS!', q:'Find the BEST edit for this draft:\n"The storm begin at noon and the creek rose quickly."', ch:['The storm began at noon, and the creek rose quickly.','The storm begun at noon and the creek rose quickly.','The storm began at noon and, the creek rose quickly.','The storm begins at noon, and the creek rose quickly.'], ans:'The storm began at noon, and the creek rose quickly.', why:'Fixes irregular past tense ("began") and adds a comma before "and" joining two complete sentences.' },
+
+      { id:'u11', b:'punctuation', t:3, punct:true, scratch:'Plural noun ending in -s (agents): add ONLY an apostrophe after the s!', q:'Type the correct POSSESSIVE form of "agents" (belonging to multiple agents) to complete:\n"The ___ badges gleamed in the lantern light."', accept:["agents'"], exactPunct:true, display:"agents'", why:'For a plural noun already ending in -s, add only an apostrophe after the s: agents’.' },
+      { id:'u12', b:'punctuation', t:3, punct:true, scratch:'Irregular plural ("children" does NOT end in -s): add ’s!', q:'Type the correct POSSESSIVE form of "children" to complete:\n"The ___ science wing is on the second floor."', accept:["children's"], exactPunct:true, display:"children's", why:'Irregular plural nouns not ending in -s take ’s: children’s.' },
+      { id:'u13', b:'punctuation', t:3, punct:true, scratch:'Use quick-insert chips! Put quotes around spoken words and put the comma BEFORE the closing quote.', q:'Rewrite this dialogue with correct quotation marks and comma:\nOpen the vault said Maya.', accept:['"Open the vault," said Maya.'], exactPunct:true, display:'"Open the vault," said Maya.', why:'Quotation marks go around the spoken words only, with the comma inside the closing quote: "Open the vault," said Maya.' },
+      { id:'u14', b:'punctuation', t:3, punct:true, scratch:'Add commas after the day (4), year (2026), city (Austin), and state (Texas).', q:'Rewrite this sentence with all 4 missing commas:\nOn July 4 2026 we visited Austin Texas for the parade.', accept:['On July 4, 2026, we visited Austin, Texas, for the parade.'], exactPunct:true, display:'On July 4, 2026, we visited Austin, Texas, for the parade.', why:'Place commas after the day and year (July 4, 2026,) and after the city and state (Austin, Texas,).' }
+    ];
+
+    // =========================================================================
+    // 4. 6 MATHEMATICALLY VERIFIED EINSTEIN LOGIC GRID MYSTERIES
+    // =========================================================================
+    const LOGIC_CASES = [
+      {
+        id: 1, keysReq: 0, title: 'Case #1: The Stolen Ivory Rook', size: 3,
+        catA: { name: 'Suspects', items: ['Clara', 'Devin', 'Marcus'] },
+        catB: { name: 'Rooms', items: ['Study', 'Greenhouse', 'Attic'] },
+        catC: { name: 'Items', items: ['Fountain Pen', 'Brass Key', 'Wax Seal'] },
+        clues: [
+          '1. Marcus was seen only in the Study.',
+          '2. Neither Clara nor the person who left the Fountain Pen went into the Attic.',
+          '3. The Brass Key was found in the Greenhouse.'
+        ],
+        hint: 'Start with Clue 1 (Marcus = Study). Then Clue 2 says Clara was not in the Attic, so Clara must be in the Greenhouse!',
+        sol: {
+          Clara: { B: 'Greenhouse', C: 'Brass Key' },
+          Devin: { B: 'Attic', C: 'Wax Seal' },
+          Marcus: { B: 'Study', C: 'Fountain Pen' }
+        }
+      },
+      {
+        id: 2, keysReq: 1, title: 'Case #2: The Midnight Library Cipher', size: 3,
+        catA: { name: 'Suspects', items: ['Elena', 'Leo', 'Priya'] },
+        catB: { name: 'Books', items: ['Atlas', 'Almanac', 'Chronicle'] },
+        catC: { name: 'Times', items: ['8:00 PM', '9:00 PM', '10:00 PM'] },
+        clues: [
+          '1. The Atlas was checked out one hour before Priya visited the library.',
+          '2. Elena arrived at 10:00 PM, and she did not check out the Almanac.',
+          '3. Only one person checked out each book at each hour.'
+        ],
+        hint: 'Elena is at 10:00 PM (Clue 2). Since the Atlas was 1 hour before Priya (Clue 1), Priya cannot be 8:00 PM—so Priya is 9:00 PM and the Atlas is 8:00 PM!',
+        sol: {
+          Elena: { B: 'Chronicle', C: '10:00 PM' },
+          Leo: { B: 'Atlas', C: '8:00 PM' },
+          Priya: { B: 'Almanac', C: '9:00 PM' }
+        }
+      },
+      {
+        id: 3, keysReq: 2, title: 'Case #3: The Museum Artifact Swap', size: 4,
+        catA: { name: 'Curators', items: ['Arlo', 'Bea', 'Mateo', 'Nadia'] },
+        catB: { name: 'Artifacts', items: ['Compass', 'Astrolabe', 'Goblet', 'Scroll'] },
+        catC: { name: 'Wings', items: ['North', 'South', 'East', 'West'] },
+        clues: [
+          '1. The Scroll is displayed in the North Wing, and neither Arlo nor Mateo guards it.',
+          '2. Nadia guards the Goblet, which is not in the East or West Wing.',
+          '3. Mateo is stationed in the East Wing, and he does not guard the Astrolabe.',
+          '4. Arlo is not in the South Wing.'
+        ],
+        hint: 'From Clue 2, Nadia = Goblet (North or South). Since Scroll = North (Clue 1), Nadia must be in the South Wing! That leaves Bea with the Scroll in North.',
+        sol: {
+          Arlo: { B: 'Astrolabe', C: 'West' },
+          Bea: { B: 'Scroll', C: 'North' },
+          Mateo: { B: 'Compass', C: 'East' },
+          Nadia: { B: 'Goblet', C: 'South' }
+        }
+      },
+      {
+        id: 4, keysReq: 3, title: "Case #4: The Grandmaster's Chess Match", size: 4,
+        catA: { name: 'Players', items: ['Maya', 'Owen', 'Tariq', 'Zoe'] },
+        catB: { name: 'Openings', items: ['Sicilian', 'French', 'London', 'Caro-Kann'] },
+        catC: { name: 'Finishes', items: ['1st Place', '2nd Place', '3rd Place', '4th Place'] },
+        clues: [
+          '1. Owen finished higher than Maya, and Maya finished exactly one spot ahead of the player who used the French opening.',
+          '2. Tariq played the Caro-Kann and finished directly behind Zoe.',
+          '3. The player who used the Sicilian opening won 1st Place.',
+          '4. Zoe did not use the London opening.'
+        ],
+        hint: 'Owen > Maya > French player (Clue 1), and Zoe > Tariq (Clue 2). Since Sicilian = 1st, Owen must be 1st (Sicilian), Maya 2nd, Zoe 3rd (French), and Tariq 4th!',
+        sol: {
+          Maya: { B: 'London', C: '2nd Place' },
+          Owen: { B: 'Sicilian', C: '1st Place' },
+          Tariq: { B: 'Caro-Kann', C: '4th Place' },
+          Zoe: { B: 'French', C: '3rd Place' }
+        }
+      },
+      {
+        id: 5, keysReq: 4, title: 'Case #5: The Express Train Alibi', size: 4,
+        catA: { name: 'Passengers', items: ['Felix', 'Hannah', 'Isaac', 'Ruby'] },
+        catB: { name: 'Cars', items: ['Dining Car', 'Sleeper Car', 'Lounge Car', 'Baggage Car'] },
+        catC: { name: 'Codes', items: ['Red Cipher', 'Blue Cipher', 'Gold Cipher', 'Green Cipher'] },
+        clues: [
+          '1. The Red Cipher was hidden in the Dining Car, and neither Felix nor Ruby entered that car.',
+          '2. Ruby stayed in the Sleeper Car, which did not contain the Gold or Green Cipher.',
+          '3. Hannah found the Gold Cipher, and she was not in the Dining Car or the Baggage Car.',
+          '4. The Green Cipher was found in the Baggage Car.'
+        ],
+        hint: 'Ruby = Sleeper Car. Since Red = Dining and Ruby didn’t have Gold or Green, Ruby must have Blue Cipher! Then Hannah (Gold) must be in the Lounge Car.',
+        sol: {
+          Felix: { B: 'Baggage Car', C: 'Green Cipher' },
+          Hannah: { B: 'Lounge Car', C: 'Gold Cipher' },
+          Isaac: { B: 'Dining Car', C: 'Red Cipher' },
+          Ruby: { B: 'Sleeper Car', C: 'Blue Cipher' }
+        }
+      },
+      {
+        id: 6, keysReq: 5, title: 'Case #6: The Vault of Four Keys', size: 4,
+        catA: { name: 'Agents', items: ['Amina', 'Bram', 'Cora', 'Dante'] },
+        catB: { name: 'Keys', items: ['Copper Key', 'Silver Key', 'Obsidian Key', 'Crystal Key'] },
+        catC: { name: 'Codes', items: ['Code 104', 'Code 208', 'Code 312', 'Code 416'] },
+        clues: [
+          '1. The agent holding the Silver Key has a Vault Code exactly 104 higher than Bram’s code.',
+          '2. Cora holds the Obsidian Key, and her Vault Code is higher than Amina’s code.',
+          '3. Dante’s Vault Code is lower than Amina’s code, and Dante does not hold the Copper Key.',
+          '4. The Crystal Key opens Code 312.'
+        ],
+        hint: 'Cora > Amina > Dante (Clues 2 & 3). Since Cora = Obsidian and Crystal = 312, Cora must be 416, Amina = 312 (Crystal), Dante = 208 (Silver), and Bram = 104 (Copper)!',
+        sol: {
+          Amina: { B: 'Crystal Key', C: 'Code 312' },
+          Bram: { B: 'Copper Key', C: 'Code 104' },
+          Cora: { B: 'Obsidian Key', C: 'Code 416' },
+          Dante: { B: 'Silver Key', C: 'Code 208' }
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 5. 18 COLLECTIBLE DETECTIVE ARTIFACT BADGES (INLINE SVG)
+    // =========================================================================
+    function mkBadge(body) {
+      return `<svg viewBox="0 0 64 64" width="54" height="54">${body}</svg>`;
+    }
+    const ARTIFACTS = [
+      { id:'a1', name:'Brass Magnifier', svg:mkBadge('<circle cx="28" cy="28" r="15" fill="rgba(56,189,248,0.2)" stroke="#f59e0b" stroke-width="4"/><line x1="39" y1="39" x2="54" y2="54" stroke="#b45309" stroke-width="6" stroke-linecap="round"/>') },
+      { id:'a2', name:'Cipher Wheel', svg:mkBadge('<circle cx="32" cy="32" r="22" fill="#1e293b" stroke="#fbbf24" stroke-width="3"/><circle cx="32" cy="32" r="12" fill="#0f172a" stroke="#10b981" stroke-width="2.5"/><circle cx="32" cy="32" r="3" fill="#fbbf24"/>') },
+      { id:'a3', name:'Crimson Wax Seal', svg:mkBadge('<circle cx="32" cy="32" r="20" fill="#dc2626" stroke="#991b1b" stroke-width="3"/><circle cx="32" cy="32" r="13" fill="none" stroke="#fecaca" stroke-width="2" stroke-dasharray="4 3"/>') },
+      { id:'a4', name:'Fountain Pen', svg:mkBadge('<polygon points="14,50 22,30 46,10 54,18 34,42" fill="#f59e0b" stroke="#fff" stroke-width="2"/><circle cx="26" cy="38" r="2.5" fill="#0f172a"/>') },
+      { id:'a5', name:'Invisible Ink Vial', svg:mkBadge('<rect x="24" y="10" width="16" height="8" rx="2" fill="#94a3b8"/><path d="M22 18 H42 L48 52 H16 Z" fill="rgba(56,189,248,0.35)" stroke="#38bdf8" stroke-width="2.5"/>') },
+      { id:'a6', name:'Telegraph Key', svg:mkBadge('<rect x="10" y="42" width="44" height="10" rx="3" fill="#92400e"/><line x1="18" y1="36" x2="48" y2="26" stroke="#fbbf24" stroke-width="4"/><circle cx="18" cy="34" r="6" fill="#111827" stroke="#fbbf24" stroke-width="2"/>') },
+      { id:'a7', name:'Skeleton Key', svg:mkBadge('<circle cx="20" cy="32" r="10" fill="none" stroke="#fbbf24" stroke-width="4"/><line x1="30" y1="32" x2="54" y2="32" stroke="#fbbf24" stroke-width="4"/><line x1="44" y1="32" x2="44" y2="42" stroke="#fbbf24" stroke-width="4"/><line x1="51" y1="32" x2="51" y2="40" stroke="#fbbf24" stroke-width="4"/>') },
+      { id:'a8', name:'Pocket Compass', svg:mkBadge('<circle cx="32" cy="32" r="20" fill="#0f172a" stroke="#f59e0b" stroke-width="3.5"/><polygon points="32,16 27,32 37,32" fill="#ef4444"/><polygon points="32,48 27,32 37,32" fill="#e2e8f0"/>') },
+      { id:'a9', name:'Storm Lantern', svg:mkBadge('<rect x="20" y="22" width="24" height="28" rx="4" fill="#fef08a" stroke="#d97706" stroke-width="3"/><path d="M22 22 Q32 8 42 22" fill="none" stroke="#94a3b8" stroke-width="3"/>') },
+      { id:'a10', name:'Ivory Chess Rook', svg:mkBadge('<path d="M18 52 H46 V46 H18 Z M22 46 V24 L18 20 V12 H24 V17 H29 V12 H35 V17 H40 V12 H46 V20 L42 24 V46 Z" fill="#f8fafc" stroke="#f59e0b" stroke-width="2"/>') },
+      { id:'a11', name:'Leather Notebook', svg:mkBadge('<rect x="16" y="10" width="32" height="44" rx="4" fill="#78350f" stroke="#fbbf24" stroke-width="2.5"/><line x1="23" y1="10" x2="23" y2="54" stroke="#f59e0b" stroke-width="2"/>') },
+      { id:'a12', name:'Morse Decoder', svg:mkBadge('<rect x="10" y="18" width="44" height="28" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="2.5"/><circle cx="22" cy="32" r="4" fill="#34d399"/><rect x="30" y="29" width="16" height="6" rx="3" fill="#34d399"/>') },
+      { id:'a13', name:'Brass Pocket Watch', svg:mkBadge('<circle cx="32" cy="35" r="18" fill="#fdf8ee" stroke="#d97706" stroke-width="3.5"/><line x1="32" y1="35" x2="32" y2="23" stroke="#111827" stroke-width="3"/><line x1="32" y1="35" x2="41" y2="35" stroke="#111827" stroke-width="2.5"/>') },
+      { id:'a14', name:'Signal Flag', svg:mkBadge('<line x1="18" y1="12" x2="18" y2="54" stroke="#cbd5e1" stroke-width="4"/><polygon points="20,14 52,24 20,36" fill="#ef4444"/>') },
+      { id:'a15', name:'Archive Scroll', svg:mkBadge('<rect x="16" y="14" width="32" height="36" rx="4" fill="#fdf8ee" stroke="#b45309" stroke-width="2.5"/><line x1="22" y1="24" x2="42" y2="24" stroke="#92400e" stroke-width="2"/><line x1="22" y1="32" x2="42" y2="32" stroke="#92400e" stroke-width="2"/><line x1="22" y1="40" x2="36" y2="40" stroke="#92400e" stroke-width="2"/>') },
+      { id:'a16', name:'Fingerprint Lens', svg:mkBadge('<circle cx="32" cy="32" r="20" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/><path d="M24 38 Q32 18 40 38" fill="none" stroke="#38bdf8" stroke-width="2.5"/><path d="M28 40 Q32 26 36 40" fill="none" stroke="#38bdf8" stroke-width="2.5"/>') },
+      { id:'a17', name:'Guild Medallion', svg:mkBadge('<polygon points="32,8 39,24 56,24 42,35 47,52 32,42 17,52 22,35 8,24 25,24" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/>') },
+      { id:'a18', name:'Grandmaster Crest', svg:mkBadge('<path d="M32 6 L54 16 V34 C54 46 44 54 32 58 C20 54 10 46 10 34 V16 Z" fill="#7f1d1d" stroke="#fbbf24" stroke-width="3"/><text x="32" y="38" text-anchor="middle" fill="#fbbf24" font-size="18" font-weight="900">CG</text>') }
+    ];
+
+    // =========================================================================
+    // 6. PURE LOCALSTORAGE STATE (`cipher_guild_v1`)
+    // =========================================================================
+    const STORE_KEY = 'cipher_guild_v1';
+    let state = {
+      iq: 800,
+      streak: 0,
+      keys: 0,
+      solvedCases: [],
+      unlockedArtifacts: 0,
+      bureaus: {},
+      missLog: [],
+      trialBest: null,
+      trialPassed: false,
+      settings: { sprintLen: 4, requireNotebook: true, unlockAllCases: false, unlockTrialEarly: false, muted: false }
+    };
+
+    function initBureaus() {
+      BUREAUS.forEach(b => {
+        if (!state.bureaus[b.id]) state.bureaus[b.id] = { tier: 1, stars: 0, mastered: false };
+      });
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed, settings: { ...state.settings, ...(parsed.settings || {}) } };
+        }
+      } catch (e) {}
+      initBureaus();
+    }
+
+    function saveState(refresh = true) {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (refresh) renderAll();
+    }
+
+    function getRank(iq) {
+      if (iq >= 1500) return 'Grandmaster Cipher';
+      if (iq >= 1300) return 'Master Decoder';
+      if (iq >= 1150) return 'Chief Archivist';
+      if (iq >= 1000) return 'Senior Inspector';
+      if (iq >= 900) return 'Field Cryptographer';
+      return 'Apprentice Sleuth';
+    }
+
+    function getMult() {
+      if (state.streak >= 6) return 2.0;
+      if (state.streak >= 4) return 1.5;
+      if (state.streak >= 2) return 1.25;
+      return 1.0;
+    }
+
+    function masteredCount() {
+      return BUREAUS.filter(b => state.bureaus[b.id].mastered).length;
+    }
+
+    // =========================================================================
+    // 7. NAVIGATION & HUD
+    // =========================================================================
+    let activeTab = 'bureaus';
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+    }
+
+    function toggleSound() {
+      state.settings.muted = !state.settings.muted;
+      saveState(true);
+      if (!state.settings.muted) SFX.click();
+    }
+
+    function switchTab(tab) {
+      SFX.click();
+      activeTab = tab;
+      document.getElementById('view-quiz').classList.add('hidden');
+      document.getElementById('main-nav').classList.remove('hidden');
+      ['bureaus', 'vault', 'evidence', 'trial'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
+      });
+      if (tab === 'bureaus') renderBureaus();
+      if (tab === 'vault') renderVault();
+      if (tab === 'evidence') renderEvidence();
+      if (tab === 'trial') renderTrialHub();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderAll() {
+      document.getElementById('hud-rank').textContent = `${getRank(state.iq)} • 4th Grade ELA`;
+      document.getElementById('hud-iq').textContent = `🧠 IQ ${state.iq}`;
+      document.getElementById('hud-streak').textContent = `🔥 ${getMult()}x`;
+      document.getElementById('hud-keys').textContent = `🔑 ${state.keys} Key${state.keys === 1 ? '' : 's'}`;
+      document.getElementById('hud-cases').textContent = `🧩 ${state.solvedCases.length}/6`;
+      document.getElementById('btn-sound').textContent = state.settings.muted ? '🔇' : '🔊';
+      if (activeTab === 'bureaus') renderBureaus();
+      if (activeTab === 'vault') renderVault();
+      if (activeTab === 'evidence') renderEvidence();
+      if (activeTab === 'trial') renderTrialHub();
+    }
+
+    function renderBureaus() {
+      const grid = document.getElementById('bureaus-grid');
+      grid.innerHTML = '';
+      BUREAUS.forEach(b => {
+        const bs = state.bureaus[b.id];
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `bureau-card ${bs.mastered ? 'is-mastered' : ''}`;
+        card.onclick = () => {
+          SFX.click();
+          if (bs.mastered) showToast(`Review Mode: ${b.name} (Case Closed!)`);
+          startBureauSprint(b.id);
+        };
+
+        const tierCells = [1, 2, 3].map(t => {
+          const done = bs.mastered || bs.tier > t;
+          const act = !bs.mastered && bs.tier === t;
+          const lbl = t === 1 ? 'T1 Warm' : (t === 2 ? 'T2 Paper' : 'T3 Exam');
+          const sub = done ? '✅ 2/2' : (act ? `⭐ ${bs.stars}/2` : '🔒 0/2');
+          return `<div class="tier-cell ${done ? 'done' : (act ? 'active' : '')}">${lbl}<br>${sub}</div>`;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="b-head">
+            <div class="b-icon">${b.icon}</div>
+            ${bs.mastered ? `<span class="wax-stamp">🔒 ✅ CASE CLOSED</span>` : `<span class="b-tag">${b.tag}</span>`}
+          </div>
+          <div>
+            <div class="b-title">${b.name}</div>
+            <div class="b-desc">${b.desc}</div>
+            <div class="tier-row">${tierCells}</div>
+          </div>
+          <div class="b-foot">
+            <span style="color:var(--muted);">${bs.mastered ? 'Replay for Practice' : `Tier ${bs.tier} • Need ${2 - bs.stars} ⭐`}</span>
+            <span style="color:var(--gold-hi);">${bs.mastered ? 'Reopen →' : 'Investigate →'}</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 8. 3-TIER SPRINT & FINAL CIPHER TRIAL ENGINE
+    // =========================================================================
+    let quiz = { isTrial: false, queue: [], idx: 0, iqWon: 0, indepWins: 0, trialCorrect: 0 };
+    let qCtx = { q: null, usedClue: false, missed: false, nbDone: false };
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pickBureauQ(bId, usedIds) {
+      const bs = state.bureaus[bId];
+      const tier = bs.mastered ? 3 : bs.tier;
+      let pool = QUESTIONS.filter(q => q.b === bId && q.t === tier && !usedIds.includes(q.id));
+      if (pool.length === 0) pool = QUESTIONS.filter(q => q.b === bId && q.t === tier);
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function startBureauSprint(bId) {
+      const used = [], queue = [];
+      for (let i = 0; i < state.settings.sprintLen; i++) {
+        const q = pickBureauQ(bId, used);
+        used.push(q.id); queue.push(q);
+      }
+      launchQuiz(false, queue);
+    }
+
+    function startMixedSprint() {
+      SFX.click();
+      const unm = BUREAUS.filter(b => !state.bureaus[b.id].mastered);
+      const poolB = unm.length > 0 ? unm : BUREAUS;
+      const used = [], queue = [];
+      for (let i = 0; i < state.settings.sprintLen; i++) {
+        const b = poolB[Math.floor(Math.random() * poolB.length)];
+        const q = pickBureauQ(b.id, used);
+        used.push(q.id); queue.push(q);
+      }
+      launchQuiz(false, queue);
+    }
+
+    function startFinalTrial() {
+      SFX.seal();
+      const queue = [];
+      BUREAUS.forEach(b => {
+        const t2 = shuffle(QUESTIONS.filter(q => q.b === b.id && q.t === 2))[0];
+        const t3 = shuffle(QUESTIONS.filter(q => q.b === b.id && q.t === 3))[0];
+        if (t2) queue.push(t2);
+        if (t3) queue.push(t3);
+      });
+      launchQuiz(true, shuffle(queue));
+    }
+
+    function launchQuiz(isTrial, queue) {
+      quiz = { isTrial, queue, idx: 0, iqWon: 0, indepWins: 0, trialCorrect: 0 };
+      document.getElementById('main-nav').classList.add('hidden');
+      ['bureaus', 'vault', 'evidence', 'trial'].forEach(t => document.getElementById(`view-${t}`).classList.add('hidden'));
+      document.getElementById('view-quiz').classList.remove('hidden');
+      loadQuizQuestion(queue[0]);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function exitQuiz() { switchTab(quiz.isTrial ? 'trial' : 'bureaus'); }
+
+    function loadQuizQuestion(q) {
+      qCtx = { q, usedClue: false, missed: false, nbDone: false };
+      const bObj = BUREAUS.find(x => x.id === q.b);
+      const card = document.getElementById('q-card');
+      card.className = `q-card ${q.t === 2 ? 'tier-2' : (q.t === 3 ? 'tier-3' : '')}`;
+
+      document.getElementById('exam-ribbon').classList.toggle('hidden', q.t !== 3);
+      document.getElementById('quiz-hdr').textContent = quiz.isTrial ? '⚡ Final Cipher Trial (12 Qs)' : `${bObj.icon} ${bObj.name}`;
+      document.getElementById('quiz-count').textContent = `Question ${quiz.idx + 1} of ${quiz.queue.length}`;
+      document.getElementById('quiz-prog').style.width = `${((quiz.idx + 1) / quiz.queue.length) * 100}%`;
+
+      const tLbl = ['', 'Tier 1 • Field Warm-Up', 'Tier 2 • Case Notebook', 'Tier 3 • Exam Mode'];
+      document.getElementById('q-pill').textContent = `${bObj.icon} ${bObj.name.split(':')[0]} • ${tLbl[q.t]}`;
+      document.getElementById('q-mult-pill').textContent = `Multiplier: ${getMult()}x`;
+
+      // Passage
+      const pBox = document.getElementById('passage-box');
+      if (q.p && PASSAGES[q.p]) {
+        document.getElementById('passage-title').textContent = PASSAGES[q.p].title;
+        document.getElementById('passage-body').textContent = PASSAGES[q.p].text;
+        document.getElementById('passage-body').classList.remove('hidden');
+        document.getElementById('btn-toggle-pass').textContent = 'Hide File';
+        pBox.classList.remove('hidden');
+      } else {
+        pBox.classList.add('hidden');
+      }
+
+      // Unlabeled Freytag's Pyramid SVG
+      const diag = document.getElementById('q-diagram');
+      if (q.diag) {
+        diag.innerHTML = freytagSvg(q.diag);
+        diag.classList.remove('hidden');
+      } else {
+        diag.innerHTML = ''; diag.classList.add('hidden');
+      }
+
+      document.getElementById('q-prompt').textContent = q.q;
+
+      // Case Notebook Mission (Tier 2 & Tier 3)
+      const needNb = state.settings.requireNotebook && (q.t === 2 || q.t === 3) && !quiz.isTrial;
+      const nbBox = document.getElementById('notebook-box');
+      if ((q.t === 2 || q.t === 3) && !quiz.isTrial) {
+        nbBox.classList.remove('hidden');
+        nbBox.classList.remove('checked');
+        document.getElementById('nb-text').textContent = q.scratch || 'Jot your reasoning in your Case Notebook before locking in your answer.';
+        const btn = document.getElementById('btn-nb');
+        btn.className = 'btn btn-gold';
+        btn.textContent = '✏️ Logged in my Case Notebook!';
+      } else {
+        nbBox.classList.add('hidden');
+      }
+
+      document.getElementById('tools-row').classList.toggle('hidden', q.t !== 1);
+      document.getElementById('clue-box').classList.add('hidden');
+      document.getElementById('debrief-box').classList.add('hidden');
+      document.getElementById('feedback-bar').classList.add('hidden');
+
+      const grid = document.getElementById('choices-grid');
+      const frWrap = document.getElementById('fr-wrap');
+
+      if (q.t === 3) {
+        grid.classList.add('hidden');
+        frWrap.classList.remove('hidden');
+        frWrap.classList.toggle('locked', needNb);
+        document.getElementById('punct-chips').classList.toggle('hidden', !q.punct);
+        const inp = document.getElementById('fr-inp');
+        inp.value = '';
+        document.getElementById('btn-fr-submit').classList.remove('hidden');
+      } else {
+        frWrap.classList.add('hidden');
+        grid.classList.remove('hidden');
+        grid.classList.toggle('locked', needNb);
+        grid.innerHTML = '';
+        shuffle(q.ch).forEach(txt => {
+          const row = document.createElement('div');
+          row.className = 'choice-row';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-btn';
+          btn.innerHTML = `<span class="c-lbl">${txt}</span>`;
+          btn.onclick = () => handleMCQ(row, btn, txt);
+          row.appendChild(btn);
+
+          if (q.t === 1) {
+            const xBtn = document.createElement('button');
+            xBtn.type = 'button';
+            xBtn.className = 'choice-x'; xBtn.textContent = '✕'; xBtn.title = 'Cross out';
+            xBtn.onclick = (e) => { e.stopPropagation(); if (!btn.disabled) { SFX.click(); row.classList.toggle('c-crossed'); } };
+            row.appendChild(xBtn);
+          }
+          grid.appendChild(row);
+        });
+      }
+    }
+
+    function togglePassage() {
+      const b = document.getElementById('passage-body');
+      const hid = b.classList.toggle('hidden');
+      document.getElementById('btn-toggle-pass').textContent = hid ? 'Show File' : 'Hide File';
+    }
+
+    function confirmNotebook() {
+      SFX.click();
+      qCtx.nbDone = true;
+      document.getElementById('notebook-box').classList.add('checked');
+      const btn = document.getElementById('btn-nb');
+      btn.className = 'btn btn-emerald';
+      btn.textContent = '✅ Case Notebook Logged!';
+      document.getElementById('choices-grid').classList.remove('locked');
+      document.getElementById('fr-wrap').classList.remove('locked');
+    }
+
+    function showClue() {
+      SFX.click();
+      if (!qCtx.usedClue) {
+        qCtx.usedClue = true;
+        state.streak = 0;
+        logMiss(qCtx.q, 'Used Cipher Clue', qCtx.q.ans);
+        saveState(false);
+        document.getElementById('hud-streak').textContent = '🔥 1.0x';
+      }
+      const box = document.getElementById('clue-box');
+      box.textContent = `💡 Cipher Clue: ${qCtx.q.clue}`;
+      box.classList.remove('hidden');
+    }
+
+    function insertPunct(ch) {
+      SFX.click();
+      const inp = document.getElementById('fr-inp');
+      const start = inp.selectionStart || inp.value.length;
+      const end = inp.selectionEnd || inp.value.length;
+      inp.value = inp.value.slice(0, start) + ch + inp.value.slice(end);
+      inp.focus();
+      inp.setSelectionRange(start + ch.length, start + ch.length);
+    }
+
+    function normalizeQuotes(s) {
+      return s.trim()
+        .replace(/[\u2018\u2019]/g, "'")
+        .replace(/[\u201C\u201D]/g, '"')
+        .replace(/\s+/g, ' ');
+    }
+
+    function submitFreeResponse() {
+      const q = qCtx.q;
+      const raw = document.getElementById('fr-inp').value;
+      const cleaned = normalizeQuotes(raw);
+      if (!cleaned) { showToast('Type your answer first!'); return; }
+
+      let isCorrect = false;
+      if (q.exactPunct) {
+        isCorrect = q.accept.some(a => normalizeQuotes(a) === cleaned);
+      } else {
+        const low = cleaned.toLowerCase().replace(/[.,!?]+$/g, '');
+        isCorrect = q.accept.some(a => a.toLowerCase() === low);
+      }
+
+      document.getElementById('btn-fr-submit').classList.add('hidden');
+      if (isCorrect) {
+        SFX.ok();
+        handleWin(q, true);
+      } else {
+        SFX.err();
+        state.streak = 0;
+        logMiss(q, `Typed "${cleaned}"`, q.display);
+        saveState(false);
+        showDebrief(cleaned, q.display, q.why);
+      }
+    }
+
+    function handleMCQ(row, btn, tapped) {
+      if (btn.disabled) return;
+      const q = qCtx.q;
+      if (tapped === q.ans) {
+        document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+        row.classList.remove('c-crossed');
+        row.classList.add('c-correct', 'c-locked');
+        SFX.ok();
+        handleWin(q, !qCtx.usedClue && !qCtx.missed);
+      } else {
+        SFX.err();
+        btn.disabled = true;
+        row.classList.add('c-wrong', 'c-locked', 'shake');
+        if (!qCtx.missed) {
+          qCtx.missed = true;
+          state.streak = 0;
+          logMiss(q, `Picked "${tapped}"`, q.ans);
+          saveState(false);
+          document.getElementById('hud-streak').textContent = '🔥 1.0x';
+        }
+        if (quiz.isTrial) {
+          document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+          showDebrief(tapped, q.ans, q.why);
+        } else {
+          const box = document.getElementById('clue-box');
+          box.textContent = `🔎 Debrief Hint: ${q.clue || q.why}`;
+          box.classList.remove('hidden');
+        }
+      }
+    }
+
+    function showDebrief(yours, correct, why) {
+      document.getElementById('db-yours').textContent = `Your answer: ${yours}`;
+      document.getElementById('db-correct').textContent = `Correct answer: ${correct}`;
+      document.getElementById('db-why').textContent = `Rule: ${why}`;
+      document.getElementById('debrief-box').classList.remove('hidden');
+    }
+
+    function handleWin(q, independent) {
+      if (quiz.isTrial) {
+        quiz.trialCorrect += 1;
+        state.iq += 15;
+        saveState(false);
+        document.getElementById('fb-title').textContent = `✅ Correct! (${quiz.trialCorrect}/${quiz.idx + 1})`;
+        document.getElementById('fb-sub').textContent = '+15 Guild IQ';
+        document.getElementById('btn-next').textContent = quiz.idx === quiz.queue.length - 1 ? 'View Final Score 🏆' : 'Next →';
+        document.getElementById('feedback-bar').classList.remove('hidden');
+        return;
+      }
+
+      const bs = state.bureaus[q.b];
+      const add = Math.round((q.t === 3 ? 20 : (q.t === 2 ? 15 : 10)) * (independent ? getMult() : 0.5));
+      state.iq += add;
+      quiz.iqWon += add;
+
+      let msg = `+${add} Guild IQ!`;
+      if (independent) {
+        state.streak += 1;
+        quiz.indepWins += 1;
+        if (!bs.mastered) {
+          bs.stars += 1;
+          if (bs.stars >= 2) {
+            if (bs.tier < 3) {
+              bs.tier += 1; bs.stars = 0;
+              msg += ` 🚀 Promoted to Tier ${bs.tier}!`;
+            } else {
+              bs.mastered = true; bs.stars = 2;
+              msg += ' 🔴 CASE CLOSED (MASTERED)!';
+            }
+          } else {
+            msg += ` Independent Star ${bs.stars}/2 in Tier ${bs.tier}.`;
+          }
+        }
+      } else {
+        msg += ' Answer independently on try 1 to earn a Tier Star!';
+      }
+
+      saveState(false);
+      document.getElementById('hud-iq').textContent = `🧠 IQ ${state.iq}`;
+      document.getElementById('hud-streak').textContent = `🔥 ${getMult()}x`;
+      document.getElementById('fb-title').textContent = independent ? 'Cipher Cracked! ✨' : 'Correct!';
+      document.getElementById('fb-sub').textContent = msg;
+      document.getElementById('btn-next').textContent = quiz.idx === quiz.queue.length - 1 ? 'Finish Sprint 🔑' : 'Next →';
+      document.getElementById('feedback-bar').classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      SFX.click();
+      if (quiz.idx >= quiz.queue.length - 1) {
+        if (quiz.isTrial) {
+          const pct = Math.round((quiz.trialCorrect / quiz.queue.length) * 100);
+          if (state.trialBest === null || pct > state.trialBest) state.trialBest = pct;
+          if (pct >= 80) state.trialPassed = true;
+          saveState(true);
+          SFX.seal();
+          showToast(`⚡ Final Trial Complete: ${quiz.trialCorrect}/${quiz.queue.length} (${pct}%)!`);
+          switchTab('trial');
+        } else {
+          finishSprint();
+        }
+      } else {
+        quiz.idx += 1;
+        const curB = quiz.queue[quiz.idx].b;
+        if (!quiz.isTrial && !state.bureaus[curB].mastered && quiz.queue[quiz.idx].t !== state.bureaus[curB].tier) {
+          quiz.queue[quiz.idx] = pickBureauQ(curB, quiz.queue.map(x => x.id));
+        }
+        loadQuizQuestion(quiz.queue[quiz.idx]);
+      }
+    }
+
+    function finishSprint() {
+      state.keys += 1;
+      let newArt = null;
+      if (state.unlockedArtifacts < ARTIFACTS.length) {
+        state.unlockedArtifacts += 1;
+        newArt = ARTIFACTS[state.unlockedArtifacts - 1];
+      }
+      saveState(true);
+      SFX.seal();
+
+      document.getElementById('sm-stats').textContent = `+${quiz.iqWon} Guild IQ • ${quiz.indepWins} independent first-try wins!`;
+      const rw = document.getElementById('sm-rewards');
+      rw.innerHTML = `<div style="background:#0d1321;border:2px solid var(--gold);border-radius:14px;padding:10px;">
+        <div style="font-size:0.74rem;font-weight:900;color:var(--gold-hi);">🔑 +1 CASE KEY EARNED (Total: ${state.keys})</div>
+        <div style="font-size:0.82rem;color:#cbd5e1;">Use Keys in the Case Vault to unlock Einstein Logic Grid Mysteries!</div>
+      </div>`;
+      if (newArt) {
+        rw.innerHTML += `<div style="background:#0d1321;border:2px solid var(--emerald);border-radius:14px;padding:10px;display:flex;align-items:center;justify-content:center;gap:12px;">
+          ${newArt.svg}
+          <div style="text-align:left;">
+            <div style="font-size:0.72rem;font-weight:900;color:var(--emerald-hi);">🗂️ ARTIFACT COLLECTED!</div>
+            <div style="font-size:0.98rem;font-weight:900;color:#fff;">${newArt.name}</div>
+          </div>
+        </div>`;
+      }
+      document.getElementById('sprint-modal').classList.remove('hidden');
+    }
+
+    function closeSprintModal(dest) {
+      document.getElementById('sprint-modal').classList.add('hidden');
+      switchTab(dest);
+    }
+
+    function logMiss(q, studentAns, correctAns) {
+      const bObj = BUREAUS.find(x => x.id === q.b);
+      state.missLog.unshift({
+        bureau: bObj ? bObj.name : q.b,
+        tier: q.t,
+        q: q.q,
+        student: studentAns,
+        correct: correctAns,
+        time: new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+      });
+      if (state.missLog.length > 60) state.missLog.pop();
+    }
+
+    // Enter key for Tier 3 Free Response
+    document.getElementById('fr-inp').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !document.getElementById('fr-wrap').classList.contains('locked')) submitFreeResponse();
+    });
+
+    // =========================================================================
+    // 9. INTERACTIVE EINSTEIN LOGIC GRID MYSTERIES ("CASE VAULT")
+    // =========================================================================
+    let activeCaseId = 1;
+    let autoCross = true;
+    let lgData = {}; // per caseId: { cells:{}, history:[], checkedClues:[], summary:{} }
+
+    function ensureCaseData(c) {
+      if (!lgData[c.id]) {
+        const sum = {};
+        c.catA.items.forEach(a => { sum[a] = { B: '', C: '' }; });
+        lgData[c.id] = { cells: {}, history: [], checkedClues: [], summary: sum };
+      }
+      return lgData[c.id];
+    }
+
+    function isCaseUnlocked(c) {
+      return state.settings.unlockAllCases || state.keys >= c.keysReq;
+    }
+
+    function renderVault() {
+      const tabs = document.getElementById('case-tabs');
+      tabs.innerHTML = '';
+      LOGIC_CASES.forEach(c => {
+        const unl = isCaseUnlocked(c);
+        const solved = state.solvedCases.includes(c.id);
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `case-tab ${c.id === activeCaseId ? 'active' : ''} ${solved ? 'solved' : ''} ${unl ? '' : 'locked'}`;
+        b.textContent = `${unl ? (solved ? '✅' : '🧩') : '🔒'} Case #${c.id}`;
+        b.onclick = () => { SFX.click(); activeCaseId = c.id; document.getElementById('lg-hint-box').classList.add('hidden'); renderVault(); };
+        tabs.appendChild(b);
+      });
+
+      const cur = LOGIC_CASES.find(x => x.id === activeCaseId);
+      const unl = isCaseUnlocked(cur);
+      document.getElementById('vault-locked-panel').classList.toggle('hidden', unl);
+      document.getElementById('vault-active-panel').classList.toggle('hidden', !unl);
+
+      if (!unl) {
+        document.getElementById('vl-title').textContent = cur.title;
+        document.getElementById('vl-desc').textContent = `Requires ${cur.keysReq} Case Key${cur.keysReq === 1 ? '' : 's'} to unlock (You currently have ${state.keys}). Complete Bureau sprints to earn Case Keys!`;
+        return;
+      }
+
+      const solved = state.solvedCases.includes(cur.id);
+      document.getElementById('solved-seal-banner').classList.toggle('hidden', !solved);
+      document.getElementById('lg-title').textContent = cur.title;
+      document.getElementById('btn-autocross').textContent = `⚡ Auto-Cross: ${autoCross ? 'ON' : 'OFF'}`;
+
+      const cd = ensureCaseData(cur);
+      drawLogicGrid(cur, cd);
+      drawClues(cur, cd);
+      drawSummaryTable(cur, cd);
+      document.getElementById('btn-lg-undo').disabled = cd.history.length === 0;
+    }
+
+    // Classic L-Shaped Einstein Grid:
+    // Top-left: A x B | Top-right: A x C
+    // Bottom-left: C x B
+    function drawLogicGrid(c, cd) {
+      const n = c.size;
+      const tbl = document.getElementById('lg-table');
+      let html = '';
+
+      // Group header row
+      html += `<tr>
+        <th class="lg-corner"></th>
+        <th class="lg-group-hdr lg-sep-right" colspan="${n}">${c.catB.name}</th>
+        <th class="lg-group-hdr" colspan="${n}">${c.catC.name}</th>
+      </tr>`;
+
+      // Column item headers
+      html += `<tr><th class="lg-group-hdr">${c.catA.name}</th>`;
+      c.catB.items.forEach((it, idx) => {
+        html += `<th class="lg-col-hdr ${idx === n - 1 ? 'lg-sep-right' : ''}">${it}</th>`;
+      });
+      c.catC.items.forEach(it => {
+        html += `<th class="lg-col-hdr">${it}</th>`;
+      });
+      html += `</tr>`;
+
+      // Top section: Rows = Cat A (0..n-1)
+      for (let r = 0; r < n; r++) {
+        const isLastA = (r === n - 1);
+        html += `<tr><th class="lg-row-hdr ${isLastA ? 'lg-sep-bottom' : ''}">${c.catA.items[r]}</th>`;
+        // Subgrid AB
+        for (let col = 0; col < n; col++) {
+          const key = `AB_${r}_${col}`;
+          const st = cd.cells[key] || 0;
+          html += `<td class="${col === n - 1 ? 'lg-sep-right' : ''} ${isLastA ? 'lg-sep-bottom' : ''}">
+            <button type="button" class="lg-cell-btn ${st === 1 ? 'st-x' : (st === 2 ? 'st-v' : '')}" onclick="tapGridCell('${key}', 'AB', ${r}, ${col})">
+              <span>${st === 1 ? '✕' : (st === 2 ? '✓' : '')}</span>
+            </button>
+          </td>`;
+        }
+        // Subgrid AC
+        for (let col = 0; col < n; col++) {
+          const key = `AC_${r}_${col}`;
+          const st = cd.cells[key] || 0;
+          html += `<td class="${isLastA ? 'lg-sep-bottom' : ''}">
+            <button type="button" class="lg-cell-btn ${st === 1 ? 'st-x' : (st === 2 ? 'st-v' : '')}" onclick="tapGridCell('${key}', 'AC', ${r}, ${col})">
+              <span>${st === 1 ? '✕' : (st === 2 ? '✓' : '')}</span>
+            </button>
+          </td>`;
+        }
+        html += `</tr>`;
+      }
+
+      // Bottom-left section: Rows = Cat C (0..n-1) x Cols = Cat B (0..n-1)
+      for (let r = 0; r < n; r++) {
+        html += `<tr><th class="lg-row-hdr">${c.catC.items[r]}</th>`;
+        for (let col = 0; col < n; col++) {
+          const key = `CB_${r}_${col}`;
+          const st = cd.cells[key] || 0;
+          html += `<td class="${col === n - 1 ? 'lg-sep-right' : ''}">
+            <button type="button" class="lg-cell-btn ${st === 1 ? 'st-x' : (st === 2 ? 'st-v' : '')}" onclick="tapGridCell('${key}', 'CB', ${r}, ${col})">
+              <span>${st === 1 ? '✕' : (st === 2 ? '✓' : '')}</span>
+            </button>
+          </td>`;
+        }
+        html += `<td class="lg-corner" colspan="${n}"></td></tr>`;
+      }
+
+      tbl.innerHTML = html;
+    }
+
+    function tapGridCell(key, sub, r, col) {
+      SFX.click();
+      const cur = LOGIC_CASES.find(x => x.id === activeCaseId);
+      const cd = ensureCaseData(cur);
+      cd.history.push(JSON.stringify(cd.cells));
+      if (cd.history.length > 40) cd.history.shift();
+
+      const next = ((cd.cells[key] || 0) + 1) % 3; // 0 -> 1 (X) -> 2 (V) -> 0
+      cd.cells[key] = next;
+
+      if (next === 2 && autoCross) {
+        for (let i = 0; i < cur.size; i++) {
+          if (i !== col && (cd.cells[`${sub}_${r}_${i}`] || 0) === 0) cd.cells[`${sub}_${r}_${i}`] = 1;
+          if (i !== r && (cd.cells[`${sub}_${i}_${col}`] || 0) === 0) cd.cells[`${sub}_${i}_${col}`] = 1;
+        }
+      }
+
+      // Sync ✓ marks into Final Case Summary
+      if (sub === 'AB') {
+        const aName = cur.catA.items[r];
+        if (next === 2) cd.summary[aName].B = cur.catB.items[col];
+        else if (cd.summary[aName].B === cur.catB.items[col]) cd.summary[aName].B = '';
+      } else if (sub === 'AC') {
+        const aName = cur.catA.items[r];
+        if (next === 2) cd.summary[aName].C = cur.catC.items[col];
+        else if (cd.summary[aName].C === cur.catC.items[col]) cd.summary[aName].C = '';
+      }
+
+      renderVault();
+    }
+
+    function toggleAutoCross() { SFX.click(); autoCross = !autoCross; renderVault(); }
+
+    function undoLogicGrid() {
+      const cur = LOGIC_CASES.find(x => x.id === activeCaseId);
+      const cd = ensureCaseData(cur);
+      if (cd.history.length === 0) return;
+      SFX.click();
+      cd.cells = JSON.parse(cd.history.pop());
+      renderVault();
+    }
+
+    function resetLogicGrid() {
+      const cur = LOGIC_CASES.find(x => x.id === activeCaseId);
+      SFX.click();
+      delete lgData[cur.id];
+      document.getElementById('lg-hint-box').classList.add('hidden');
+      renderVault();
+    }
+
+    function giveLogicHint() {
+      const cur = LOGIC_CASES.find(x => x.id === activeCaseId);
+      SFX.click();
+      const box = document.getElementById('lg-hint-box');
+      box.textContent = `💡 Logic Hint: ${cur.hint}`;
+      box.classList.remove('hidden');
+    }
+
+    function drawClues(c, cd) {
+      const wrap = document.getElementById('clues-list');
+      wrap.innerHTML = '';
+      c.clues.forEach((txt, idx) => {
+        const done = cd.checkedClues.includes(idx);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `clue-item ${done ? 'done' : ''}`;
+        btn.innerHTML = `<span>${done ? '☑️' : '⬜'}</span><span>${txt}</span>`;
+        btn.onclick = () => {
+          SFX.click();
+          if (done) cd.checkedClues = cd.checkedClues.filter(i => i !== idx);
+          else cd.checkedClues.push(idx);
+          drawClues(c, cd);
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function drawSummaryTable(c, cd) {
+      const tbl = document.getElementById('summary-table');
+      let html = `<tr><th>${c.catA.name}</th><th>${c.catB.name}</th><th>${c.catC.name}</th></tr>`;
+      c.catA.items.forEach(a => {
+        const curB = cd.summary[a].B;
+        const curC = cd.summary[a].C;
+        html += `<tr>
+          <td>${a}</td>
+          <td><select class="sum-select" onchange="setSummary('${a}','B',this.value)">
+            <option value="">-- Select --</option>
+            ${c.catB.items.map(it => `<option value="${it}" ${curB === it ? 'selected' : ''}>${it}</option>`).join('')}
+          </select></td>
+          <td><select class="sum-select" onchange="setSummary('${a}','C',this.value)">
+            <option value="">-- Select --</option>
+            ${c.catC.items.map(it => `<option value="${it}" ${curC === it ? 'selected' : ''}>${it}</option>`).join('')}
+          </select></td>
+        </tr>`;
+      });
+      tbl.innerHTML = html;
+    }
+
+    function setSummary(a, field, val) {
+      const cur = LOGIC_CASES.find(x => x.id === activeCaseId);
+      ensureCaseData(cur).summary[a][field] = val;
+    }
+
+    function verifyLogicCase() {
+      const cur = LOGIC_CASES.find(x => x.id === activeCaseId);
+      const cd = ensureCaseData(cur);
+      let allFilled = true, allRight = true;
+
+      cur.catA.items.forEach(a => {
+        if (!cd.summary[a].B || !cd.summary[a].C) allFilled = false;
+        if (cd.summary[a].B !== cur.sol[a].B || cd.summary[a].C !== cur.sol[a].C) allRight = false;
+      });
+
+      if (!allFilled) {
+        SFX.err();
+        showToast('Fill in every row of the Final Case Summary (or mark ✓ in the grid) first!');
+        return;
+      }
+
+      if (allRight) {
+        SFX.seal();
+        if (!state.solvedCases.includes(cur.id)) {
+          state.solvedCases.push(cur.id);
+          state.iq += 75;
+          saveState(true);
+          showToast(`🔴 CASE SOLVED! +75 Guild IQ awarded!`);
+        } else {
+          showToast('🔴 Verified 100% Correct — Case Already Sealed!');
+        }
+        renderVault();
+      } else {
+        SFX.err();
+        showToast('Not quite! Re-check the clues against your Final Case Summary and try again.');
+      }
+    }
+
+    // =========================================================================
+    // 10. EVIDENCE DESK & FINAL CIPHER TRIAL HUB
+    // =========================================================================
+    function renderEvidence() {
+      document.getElementById('ev-count').textContent = `${state.unlockedArtifacts} / ${ARTIFACTS.length} Collected`;
+      const grid = document.getElementById('badges-grid');
+      grid.innerHTML = '';
+      ARTIFACTS.forEach((art, idx) => {
+        const unl = idx < state.unlockedArtifacts;
+        const card = document.createElement('div');
+        card.className = `badge-card ${unl ? 'unlocked' : 'locked'}`;
+        card.innerHTML = unl
+          ? `${art.svg}<div style="font-size:0.82rem;font-weight:900;color:#fff;">${art.name}</div>`
+          : `<div style="font-size:2rem;line-height:54px;">🔒</div><div style="font-size:0.76rem;font-weight:800;color:var(--muted);">Sprint #${idx + 1}</div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderTrialHub() {
+      const mCount = masteredCount();
+      const open = mCount === 6 || state.settings.unlockTrialEarly;
+      const el = document.getElementById('trial-panel');
+
+      if (!open) {
+        el.innerHTML = `
+          <div style="font-size:3rem;margin-bottom:8px;">🔐</div>
+          <h2 class="serif" style="font-size:1.55rem;color:#fff;margin-bottom:6px;">Final Cipher Trial (Midterm Simulation)</h2>
+          <p style="font-size:0.9rem;color:#cbd5e1;font-weight:600;margin-bottom:16px;">
+            Master all 6 Case Bureaus (${mCount} / 6 Mastered) to unlock the 12-Question Midterm Exam Simulation &amp; Grandmaster Cryptographer Certificate!
+          </p>
+          <button class="btn btn-gold" onclick="switchTab('bureaus')">📁 Return to Case Bureaus</button>
+        `;
+      } else {
+        el.innerHTML = `
+          <div style="font-size:3rem;margin-bottom:6px;">⚡</div>
+          <div style="font-size:0.74rem;font-weight:900;color:var(--gold-hi);letter-spacing:0.06em;text-transform:uppercase;">GRAND FINALE UNLOCKED</div>
+          <h2 class="serif" style="font-size:1.6rem;color:#fff;margin:4px 0 8px;">Final Cipher Trial — 12-Question Exam</h2>
+          <p style="font-size:0.9rem;color:#cbd5e1;font-weight:600;margin-bottom:14px;">
+            Draws 2 questions (Tier 2 &amp; Tier 3 Free Response) from every single English Midterm Bureau. Score 80%+ to earn your Grandmaster Cryptographer Certificate!
+          </p>
+          ${state.trialBest !== null ? `<div class="mono" style="font-size:1.05rem;font-weight:900;color:var(--emerald-hi);margin-bottom:14px;">Best Readiness Score: ${state.trialBest}%</div>` : ''}
+          <button class="btn btn-gold" onclick="startFinalTrial()">⚡ Begin 12-Question Final Trial</button>
+          ${state.trialPassed ? `
+            <div class="cert-card">
+              <div style="font-size:0.74rem;font-weight:900;letter-spacing:0.12em;color:#b45309;text-transform:uppercase;">Official Cipher Guild Credential</div>
+              <h3 style="font-size:1.55rem;margin:6px 0;color:#111827;">Grandmaster Cryptographer</h3>
+              <p style="font-size:0.92rem;color:#374151;margin-bottom:8px;">Awarded for achieving <strong>${state.trialBest}% Midterm Readiness</strong> across Plot, Evidence, Verbs, Compounds, Pronouns &amp; Punctuation.</p>
+              <div style="font-size:0.8rem;font-weight:800;color:#991b1b;">🔴 SEALED BY THE CIPHER GUILD • IQ ${state.iq}</div>
+            </div>
+          ` : ''}
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 11. 4-TAB PARENT PEEK DASHBOARD
+    // =========================================================================
+    let activePTab = 'overview';
+    function openParentModal() { switchPTab(activePTab); document.getElementById('parent-modal').classList.remove('hidden'); }
+    function closeParentModal() { document.getElementById('parent-modal').classList.add('hidden'); }
+
+    function switchPTab(tab) {
+      activePTab = tab;
+      ['overview', 'log', 'vault', 'settings'].forEach(t => document.getElementById(`ptab-${t}`).classList.toggle('active', t === tab));
+      const body = document.getElementById('parent-body');
+
+      if (tab === 'overview') {
+        const totalStars = BUREAUS.reduce((acc, b) => {
+          const bs = state.bureaus[b.id];
+          return acc + (bs.mastered ? 6 : (bs.tier - 1) * 2 + bs.stars);
+        }, 0);
+        const pct = Math.round((totalStars / 36) * 100);
+
+        body.innerHTML = `
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px;">
+            <div style="background:#0d1321;border:1px solid var(--border);border-radius:12px;padding:12px;">
+              <div style="font-size:0.7rem;color:var(--muted);font-weight:800;">READINESS</div>
+              <div class="mono" style="font-size:1.35rem;font-weight:900;color:var(--emerald-hi);">${pct}%</div>
+            </div>
+            <div style="background:#0d1321;border:1px solid var(--border);border-radius:12px;padding:12px;">
+              <div style="font-size:0.7rem;color:var(--muted);font-weight:800;">GUILD IQ</div>
+              <div class="mono" style="font-size:1.35rem;font-weight:900;color:var(--gold-hi);">${state.iq}</div>
+            </div>
+            <div style="background:#0d1321;border:1px solid var(--border);border-radius:12px;padding:12px;">
+              <div style="font-size:0.7rem;color:var(--muted);font-weight:800;">CASES SOLVED</div>
+              <div class="mono" style="font-size:1.35rem;font-weight:900;color:var(--cyan);">${state.solvedCases.length} / 6</div>
+            </div>
+          </div>
+          ${BUREAUS.map(b => {
+            const bs = state.bureaus[b.id];
+            return `<div style="background:#0d1321;border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div>
+                <strong>${b.icon} ${b.name}</strong>
+                <div style="font-size:0.76rem;color:var(--muted);">${bs.mastered ? '✅ MASTERED (6/6)' : `Tier ${bs.tier} • ${bs.stars}/2 Stars`}</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-slate" style="min-height:32px;padding:4px 10px;font-size:0.74rem;" onclick="bumpBureau('${b.id}')">⬆️ Next Tier</button>
+                <button class="btn btn-slate" style="min-height:32px;padding:4px 10px;font-size:0.74rem;color:var(--emerald-hi);" onclick="state.bureaus['${b.id}']={tier:3,stars:2,mastered:true};saveState(true);switchPTab('overview');">✅ Master</button>
+              </div>
+            </div>`;
+          }).join('')}
+        `;
+      } else if (tab === 'log') {
+        body.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <span style="font-size:0.82rem;color:var(--muted);font-weight:700;">Missed answers &amp; clues requested:</span>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-slate" style="min-height:34px;padding:4px 12px;font-size:0.78rem;" onclick="copyMissLog()">📋 Copy Report</button>
+              <button class="btn btn-slate" style="min-height:34px;padding:4px 12px;font-size:0.78rem;color:#f87171;" onclick="state.missLog=[];saveState(false);switchPTab('log');">🗑️ Clear Log</button>
+            </div>
+          </div>
+          ${state.missLog.length === 0 ? '<p style="text-align:center;padding:24px;color:var(--muted);font-weight:700;">No misses logged yet!</p>' : state.missLog.map(m => `
+            <div style="background:#1c1917;border:1px solid #7f1d1d;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:0.83rem;">
+              <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:#fca5a5;font-weight:800;margin-bottom:3px;">
+                <span>${m.bureau} • Tier ${m.tier}</span><span>${m.time}</span>
+              </div>
+              <div style="font-weight:700;color:#fff;margin-bottom:2px;">${m.q}</div>
+              <div style="font-weight:800;color:#f87171;">${m.student} • Correct: <span style="color:#4ade80;">${m.correct}</span></div>
+            </div>
+          `).join('')}
+        `;
+      } else if (tab === 'vault') {
+        body.innerHTML = `
+          <label style="display:flex;align-items:center;gap:10px;background:#0d1321;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;cursor:pointer;font-weight:800;font-size:0.86rem;">
+            <input type="checkbox" ${state.settings.unlockAllCases ? 'checked' : ''} onchange="state.settings.unlockAllCases=this.checked;saveState(true);switchPTab('vault');" />
+            🔓 Unlock All 6 Logic Grid Cases (Preview Mode)
+          </label>
+          ${LOGIC_CASES.map(c => {
+            const solved = state.solvedCases.includes(c.id);
+            const unl = isCaseUnlocked(c);
+            return `<div style="background:#0d1321;border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-weight:800;font-size:0.86rem;">${c.title}</span>
+              <span style="font-size:0.78rem;font-weight:800;color:${solved ? 'var(--emerald-hi)' : (unl ? 'var(--gold-hi)' : 'var(--muted)')};">
+                ${solved ? '✅ Solved' : (unl ? '🔓 Unlocked' : `🔒 Needs ${c.keysReq} Keys`)}
+              </span>
+            </div>`;
+          }).join('')}
+        `;
+      } else {
+        body.innerHTML = `
+          <div style="display:flex;flex-direction:column;gap:12px;font-size:0.86rem;font-weight:800;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:#0d1321;padding:12px;border-radius:12px;border:1px solid var(--border);">
+              <span>Sprint Length:</span>
+              <div style="display:flex;gap:6px;">
+                ${[3,4,5].map(n => `<button class="btn ${state.settings.sprintLen === n ? 'btn-gold' : 'btn-slate'}" style="min-height:34px;padding:4px 12px;" onclick="state.settings.sprintLen=${n};saveState(false);switchPTab('settings');">${n} Qs</button>`).join('')}
+              </div>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;background:#0d1321;padding:12px;border-radius:12px;border:1px solid var(--border);cursor:pointer;">
+              <input type="checkbox" ${state.settings.requireNotebook ? 'checked' : ''} onchange="state.settings.requireNotebook=this.checked;saveState(false);" />
+              Require Case Notebook Check-In on Tier 2 &amp; Tier 3
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;background:#0d1321;padding:12px;border-radius:12px;border:1px solid var(--border);cursor:pointer;">
+              <input type="checkbox" ${state.settings.unlockTrialEarly ? 'checked' : ''} onchange="state.settings.unlockTrialEarly=this.checked;saveState(true);" />
+              ⚡ Unlock Final Cipher Trial Early
+            </label>
+            <div style="padding-top:10px;border-top:1px solid var(--border);text-align:center;">
+              <button class="btn btn-crimson" onclick="openResetConfirm()">⚠️ Reset All Progress</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function bumpBureau(id) {
+      const bs = state.bureaus[id];
+      if (bs.tier < 3) { bs.tier += 1; bs.stars = 0; }
+      else { bs.mastered = true; bs.stars = 2; }
+      saveState(true); switchPTab('overview');
+    }
+
+    function copyMissLog() {
+      const txt = state.missLog.map(m => `[${m.time}] ${m.bureau} (T${m.tier}): ${m.q} | ${m.student} -> Correct: ${m.correct}`).join('\n') || 'No misses logged.';
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('📋 Miss Report copied!'); } catch (e) {}
+      ta.remove();
+    }
+
+    function openResetConfirm() {
+      document.getElementById('conf-title').textContent = 'Reset Cipher Guild Progress?';
+      document.getElementById('conf-desc').textContent = 'This clears all Guild IQ, mastered bureaus, Case Keys, solved Logic Grids, and artifacts.';
+      document.getElementById('conf-ok').onclick = () => { localStorage.removeItem(STORE_KEY); location.reload(); };
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+    function closeConfirm() { document.getElementById('confirm-modal').classList.add('hidden'); }
+
+    window.onload = function () {
+      loadState();
+      renderAll();
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Expedition Command • 4th Grade Social Studies Midterm</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Expedition Cmd" />
+  <meta name="theme-color" content="#0b1320" />
+  <style>
+    :root {
+      --bg: #0b1320;
+      --panel: #111c30;
+      --panel-2: #182742;
+      --border: #263b5e;
+      --gold: #f59e0b;
+      --gold-hi: #fbbf24;
+      --emerald: #10b981;
+      --teal: #14b8a6;
+      --crimson: #ef4444;
+      --cyan: #38bdf8;
+      --paper: #fefcf3;
+      --paper-line: #e2e8f0;
+      --ink: #111827;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --serif: Georgia, "Palatino Linotype", "Times New Roman", serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(20, 184, 166, 0.1) 0%, transparent 42%),
+        linear-gradient(rgba(38, 59, 94, 0.24) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(38, 59, 94, 0.24) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior: none;
+      line-height: 1.45;
+    }
+
+    button { font-family: inherit; border: none; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+    button:disabled { cursor: not-allowed; opacity: 0.45; }
+    .hidden { display: none !important; }
+    .mono { font-family: var(--mono); }
+    .serif { font-family: var(--serif); }
+
+    /* Tactile Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 44px; padding: 10px 16px; border-radius: 12px;
+      font-weight: 800; font-size: 0.9rem; user-select: none; -webkit-user-select: none;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .btn:active:not(:disabled) { transform: translateY(2px); }
+    .btn-gold { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1c1917; border-bottom: 3px solid #b45309; }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-emerald { background: linear-gradient(135deg, #34d399, #10b981); color: #022c22; border-bottom: 3px solid #047857; }
+    .btn-emerald:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-teal { background: linear-gradient(135deg, #2dd4bf, #14b8a6); color: #042f2e; border-bottom: 3px solid #0f766e; }
+    .btn-slate { background: var(--panel-2); color: #f8fafc; border: 1.5px solid var(--border); border-bottom: 3px solid #090f1d; }
+    .btn-slate:hover:not(:disabled) { background: #223557; }
+    .btn-danger { background: linear-gradient(135deg, #f87171, #ef4444); color: #fff; border-bottom: 3px solid #991b1b; }
+
+    /* ==================== HEADER HUD ==================== */
+    header {
+      position: sticky; top: 0; z-index: 45;
+      background: rgba(11, 19, 32, 0.96);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--gold);
+      padding: 10px 14px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.48);
+    }
+    .hdr-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .hdr-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 12px; border-radius: 10px; min-height: 36px;
+      background: var(--panel); border: 1px solid var(--border);
+      color: #cbd5e1; text-decoration: none; font-size: 0.78rem; font-weight: 800;
+    }
+    .back-link:hover { background: var(--panel-2); color: #fff; }
+    .cmd-brand { display: flex; align-items: center; gap: 9px; text-align: left; }
+    .cmd-crest {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: linear-gradient(135deg, #7c2d12, #b45309);
+      border: 2px solid var(--gold-hi);
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.28);
+    }
+    .cmd-title { font-size: 1.06rem; font-weight: 900; color: #fff; line-height: 1.1; letter-spacing: 0.04em; }
+    .cmd-sub { font-size: 0.7rem; font-weight: 700; color: var(--teal); }
+
+    .hdr-stats { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .hud-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 9px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 800; font-family: var(--mono);
+      background: var(--panel); border: 1px solid var(--border); color: #e2e8f0;
+    }
+    .hud-pill.rating { border-color: var(--gold-hi); color: var(--gold-hi); background: rgba(245, 158, 11, 0.14); }
+    .hud-pill.streak { border-color: var(--emerald); color: #34d399; background: rgba(16, 185, 129, 0.14); }
+    .btn-hud {
+      min-height: 36px; padding: 5px 11px; border-radius: 10px;
+      background: var(--panel); border: 1px solid var(--border);
+      color: #f1f5f9; font-size: 0.77rem; font-weight: 800;
+    }
+    .btn-hud:hover { background: var(--panel-2); }
+
+    /* ==================== SEGMENTED NAV TABS ==================== */
+    .nav-bar {
+      max-width: 1180px; width: 100%; margin: 14px auto 0; padding: 0 14px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    @media (max-width: 640px) { .nav-bar { grid-template-columns: 1fr; } }
+    .nav-tab {
+      min-height: 46px; padding: 8px 14px; border-radius: 14px;
+      background: var(--panel); border: 1.5px solid var(--border);
+      color: var(--muted); font-weight: 800; font-size: 0.88rem;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover { background: var(--panel-2); color: #fff; }
+    .nav-tab.active {
+      background: linear-gradient(135deg, #0f766e, #059669);
+      border-color: #2dd4bf; color: #fff;
+      box-shadow: 0 0 18px rgba(20, 184, 166, 0.28);
+    }
+
+    main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 16px 14px 52px; }
+
+    /* Toast */
+    #toast {
+      position: fixed; top: 74px; left: 50%; transform: translateX(-50%) translateY(-14px);
+      z-index: 100; background: #0b1320; color: var(--gold-hi);
+      border: 2px solid var(--gold); padding: 10px 20px; border-radius: 999px;
+      font-weight: 800; font-size: 0.88rem; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: 92vw; text-align: center;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ==================== VIEW 1: MISSION SECTORS ==================== */
+    .hero-banner {
+      background: linear-gradient(135deg, #111c30 0%, #162a3d 55%, #064e3b 100%);
+      border: 2px solid var(--teal); border-radius: 20px; padding: 18px 20px;
+      margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+    }
+    .champ-banner {
+      background: linear-gradient(135deg, #1c1917 0%, #451a03 100%);
+      border: 2px solid var(--gold-hi); border-radius: 18px; padding: 14px 18px;
+      margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .sectors-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px;
+    }
+    @media (max-width: 920px) { .sectors-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .sectors-grid { grid-template-columns: 1fr; } }
+
+    .sector-card {
+      background: var(--panel); border: 2px solid var(--border); border-bottom: 5px solid #090f1d;
+      border-radius: 18px; padding: 16px; text-align: left;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 11px;
+      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .sector-card:not(.is-secured):hover {
+      transform: translateY(-3px); border-color: var(--gold-hi);
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.16);
+    }
+    .sector-card.is-secured {
+      background: #141b26; border: 2px dashed #475569; opacity: 0.72; filter: grayscale(0.75);
+    }
+    .s-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .s-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(20, 184, 166, 0.15); border: 1.5px solid rgba(20, 184, 166, 0.45);
+      display: flex; align-items: center; justify-content: center; font-size: 1.45rem;
+    }
+    .s-tag {
+      font-size: 0.7rem; font-weight: 900; padding: 4px 10px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14); color: var(--gold-hi); border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .secured-stamp {
+      font-size: 0.7rem; font-weight: 900; padding: 4px 10px; border-radius: 999px;
+      background: #064e3b; color: #6ee7b7; border: 1.5px solid #10b981;
+    }
+    .s-title { font-size: 1.04rem; font-weight: 900; color: #fff; margin-bottom: 3px; }
+    .s-desc { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .tier-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 4px; }
+    .tier-cell {
+      background: #0b1320; border: 1px solid var(--border); border-radius: 9px;
+      padding: 5px 4px; text-align: center; font-size: 0.67rem; font-weight: 800; color: #64748b;
+    }
+    .tier-cell.active { border-color: var(--gold-hi); color: var(--gold-hi); background: rgba(245, 158, 11, 0.12); }
+    .tier-cell.done { border-color: var(--emerald); color: #34d399; background: rgba(16, 185, 129, 0.14); }
+    .s-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem; font-weight: 800;
+    }
+
+    /* ==================== QUIZ ARENA (3-TIER SCAFFOLD FADING) ==================== */
+    .quiz-wrap { max-width: 840px; margin: 0 auto; }
+    .quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .prog-wrap { flex: 1; min-width: 180px; }
+    .prog-meta { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+    .prog-bar { height: 10px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--teal), var(--gold-hi)); transition: width 0.3s ease; }
+
+    /* Tier 1: Recon Briefing (Dark Tactical) */
+    .q-card {
+      background: var(--panel); border: 2px solid var(--border); border-radius: 22px; padding: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42); color: var(--text);
+    }
+    /* Tier 2: Field Journal • Paper Bridge */
+    .q-card.tier-2 {
+      background-color: var(--paper);
+      background-image: linear-gradient(var(--paper-line) 1px, transparent 1px), linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      border: 2.5px solid #94a3b8; color: var(--ink);
+    }
+    /* Tier 3: Grand Expedition • Exam Mode */
+    .q-card.tier-3 {
+      background: #ffffff; border: 3px solid #111827; border-radius: 14px; color: #111827;
+    }
+    .q-card.tier-3 .q-prompt { font-family: var(--serif); font-weight: 700; }
+
+    .exam-ribbon {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #111827; color: #fbbf24; padding: 5px 12px; border-radius: 6px;
+      font-size: 0.72rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .q-badges { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .q-pill {
+      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 900;
+      background: rgba(20, 184, 166, 0.16); color: #5eead4; border: 1px solid rgba(20, 184, 166, 0.45);
+    }
+    .tier-2 .q-pill, .tier-3 .q-pill { background: #f1f5f9; color: #111827; border-color: #cbd5e1; }
+    .q-mult-pill {
+      padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; font-family: var(--mono);
+      background: rgba(245, 158, 11, 0.16); color: var(--gold-hi); border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+    .tier-2 .q-mult-pill, .tier-3 .q-mult-pill { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+
+    .q-diagram { display: flex; justify-content: center; margin-bottom: 14px; }
+    .q-prompt {
+      font-size: clamp(1.08rem, 2.3vw, 1.32rem); font-weight: 800; line-height: 1.48;
+      margin-bottom: 15px; padding: 6px 8px; border-radius: 10px; white-space: pre-line;
+    }
+    .tier-2 .q-prompt { background: rgba(254, 252, 243, 0.92); }
+
+    /* Field Paper Mission (Tier 2 & Tier 3) */
+    .paper-box {
+      background: #fffbeb; border: 2px dashed #d97706; border-radius: 14px;
+      padding: 13px 15px; margin-bottom: 15px; display: flex; flex-direction: column; gap: 8px; color: #1e293b;
+    }
+    .paper-box.checked { background: #ecfdf5; border-style: solid; border-color: #10b981; }
+    .paper-hdr { font-size: 0.76rem; font-weight: 900; color: #92400e; text-transform: uppercase; letter-spacing: 0.04em; }
+    .paper-box.checked .paper-hdr { color: #065f46; }
+
+    .tools-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .clue-box {
+      background: rgba(245, 158, 11, 0.14); border: 1.5px solid var(--gold-hi); color: #fef08a;
+      border-radius: 12px; padding: 11px 14px; margin-bottom: 14px; font-size: 0.9rem; font-weight: 700;
+    }
+
+    /* MCQ Choices */
+    .choices-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 580px) { .choices-grid { grid-template-columns: 1fr; } }
+    .choices-grid.locked { opacity: 0.42; pointer-events: none; filter: grayscale(0.6); }
+
+    .choice-row {
+      display: flex; align-items: stretch; border-radius: 14px;
+      border: 2px solid var(--border); border-bottom: 4px solid #090f1d;
+      background: var(--panel-2); min-height: 56px; overflow: hidden;
+    }
+    .tier-2 .choice-row { background: #ffffff; border-color: #cbd5e1; border-bottom-color: #94a3b8; color: #111827; }
+    .choice-row:hover:not(.c-locked) { border-color: var(--teal); }
+    .choice-btn { flex: 1; text-align: left; padding: 11px 14px; font-size: 0.96rem; font-weight: 800; }
+    .choice-x {
+      width: 42px; flex-shrink: 0; border-left: 1px solid rgba(148, 163, 184, 0.25);
+      color: #94a3b8; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    }
+    .choice-x:hover { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    .c-crossed .c-lbl { text-decoration: line-through; opacity: 0.35; }
+    .c-correct { background: #059669 !important; border-color: #34d399 !important; color: #ffffff !important; }
+    .c-wrong { opacity: 0.55; }
+    .c-wrong .choice-btn { text-decoration: line-through; }
+
+    /* Tier 3 Free Response & Tap-to-Order Timeline Chips */
+    .fr-wrap { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .fr-wrap.locked { opacity: 0.45; pointer-events: none; }
+    .quick-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .q-chip {
+      min-width: 38px; min-height: 36px; padding: 4px 10px; border-radius: 9px;
+      background: #f1f5f9; border: 2px solid #94a3b8; border-bottom: 3px solid #475569;
+      color: #111827; font-family: var(--mono); font-size: 0.9rem; font-weight: 900;
+    }
+    .q-chip:active { transform: translateY(2px); }
+    .fr-input {
+      width: 100%; padding: 13px 15px;
+      font-size: 1.08rem; font-weight: 800; font-family: inherit;
+      color: #111827; background: #fff; border: 2.5px solid #111827; border-radius: 12px; outline: none;
+    }
+    .fr-input:focus { border-color: #059669; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); }
+
+    .order-slots { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .order-slot {
+      min-width: 96px; min-height: 44px; padding: 6px 10px; border-radius: 10px;
+      border: 2px dashed #64748b; background: #f8fafc; color: #475569;
+      font-size: 0.85rem; font-weight: 900; font-family: var(--mono);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .order-slot.filled { border-style: solid; border-color: #111827; background: #fef3c7; color: #111827; cursor: pointer; }
+    .order-pool { display: flex; gap: 8px; flex-wrap: wrap; }
+    .order-chip {
+      min-height: 42px; padding: 6px 14px; border-radius: 10px;
+      background: #111827; color: #fbbf24; border-bottom: 3px solid #000;
+      font-family: var(--mono); font-size: 0.9rem; font-weight: 900;
+    }
+    .order-chip:disabled { opacity: 0.3; }
+
+    /* Debrief & Feedback */
+    .debrief-box {
+      background: #fff7ed; border: 2px solid #f97316; border-radius: 16px;
+      padding: 15px; margin-bottom: 12px; color: #1e293b;
+    }
+    .feedback-bar {
+      background: #ecfdf5; border: 2px solid #10b981; border-radius: 16px;
+      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; color: #064e3b;
+    }
+
+    /* ==================== VIEW 2: COMMAND OPS PUZZLES (12 LOGIC PUZZLES) ==================== */
+    .ops-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr); gap: 16px; align-items: start; }
+    @media (max-width: 920px) { .ops-layout { grid-template-columns: 1fr; } }
+
+    .panel-box { background: var(--panel); border: 2px solid var(--border); border-radius: 20px; padding: 16px; }
+    .ops-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; max-height: 520px; overflow-y: auto; }
+    .op-btn {
+      padding: 9px 10px; border-radius: 12px; text-align: left;
+      background: #0b1320; border: 2px solid var(--border); color: #e2e8f0;
+    }
+    .op-btn.active { border-color: var(--gold-hi); background: rgba(245, 158, 11, 0.16); }
+    .op-btn.solved { border-color: var(--emerald); }
+    .op-btn.locked { opacity: 0.45; cursor: not-allowed; }
+
+    /* Radar Grid Sweep (6x6 Coordinate Grid) */
+    .radar-scroll { overflow-x: auto; padding-bottom: 6px; }
+    .radar-table { border-collapse: collapse; margin: 0 auto; user-select: none; -webkit-user-select: none; }
+    .radar-table th, .radar-table td { border: 1px solid #263b5e; padding: 0; text-align: center; vertical-align: middle; }
+    .r-hdr {
+      background: #0b1320; color: #5eead4; font-family: var(--mono);
+      font-size: 0.72rem; font-weight: 900; padding: 6px 5px !important;
+    }
+    .eq-line { border-bottom: 3.5px solid var(--gold-hi) !important; }
+    .pm-line { border-right: 3.5px solid var(--gold-hi) !important; }
+
+    .radar-cell {
+      width: 52px; height: 48px; display: flex; align-items: center; justify-content: center;
+      background: #0f1b2e; font-size: 1.15rem; font-weight: 900; color: #94a3b8;
+      transition: background 0.12s ease;
+    }
+    @media (max-width: 480px) { .radar-cell { width: 42px; height: 42px; font-size: 1rem; } }
+    .radar-cell > * { pointer-events: none; }
+    .radar-cell:hover { background: #1a2d4a; }
+    .radar-cell.marked { background: rgba(239, 68, 68, 0.16); color: #f87171; }
+    .radar-cell.probed { background: rgba(56, 189, 248, 0.2); color: #38bdf8; }
+    .radar-cell.found { background: rgba(16, 185, 129, 0.32); color: #34d399; box-shadow: inset 0 0 0 3px #10b981; }
+
+    .clue-check {
+      width: 100%; text-align: left; padding: 9px 12px; border-radius: 12px;
+      background: #0b1320; border: 1.5px solid var(--border); color: #e2e8f0;
+      font-size: 0.84rem; font-weight: 600; margin-bottom: 7px;
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .clue-check.done { opacity: 0.45; text-decoration: line-through; }
+
+    .radar-status {
+      background: #0b1320; border: 2px solid var(--border); border-radius: 12px;
+      padding: 10px 14px; margin: 12px 0; font-size: 0.86rem; font-weight: 800; color: #e2e8f0;
+    }
+    .radar-status.ok { border-color: var(--emerald); color: #6ee7b7; background: rgba(16, 185, 129, 0.14); }
+    .radar-status.warn { border-color: var(--gold); color: #fde68a; background: rgba(245, 158, 11, 0.14); }
+
+    /* Chronos Vault Lockpick */
+    .vault-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 12px 0; }
+    .v-slot {
+      min-height: 76px; padding: 8px; border-radius: 12px;
+      border: 2px dashed #475569; background: #0b1320;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 3px;
+    }
+    .v-slot.filled { border-style: solid; border-color: var(--gold-hi); background: #182742; cursor: pointer; }
+    .v-slot.wrong-slot { border-color: var(--crimson); background: rgba(239, 68, 68, 0.16); }
+    .v-slot.right-slot { border-color: var(--emerald); background: rgba(16, 185, 129, 0.18); }
+
+    .artifact-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 12px 0; }
+    .art-pick {
+      padding: 11px 10px; border-radius: 12px; text-align: left;
+      background: #182742; border: 2px solid var(--border); border-bottom: 4px solid #090f1d;
+      color: #fff; display: flex; flex-direction: column; gap: 3px;
+    }
+    .art-pick:hover:not(:disabled) { border-color: var(--gold-hi); }
+    .art-pick:disabled { opacity: 0.35; }
+
+    /* ==================== VIEW 3: STRATEGY MAP & ARTIFACT VAULT ==================== */
+    .map-grid-status {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; margin-top: 12px;
+    }
+    .territory-chip {
+      background: #0b1320; border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 9px 11px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 0.78rem; font-weight: 800;
+    }
+    .territory-chip.secured { border-color: var(--emerald); background: rgba(16, 185, 129, 0.14); color: #6ee7b7; }
+
+    .vault-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 14px;
+    }
+    .art-card {
+      background: #0b1320; border: 2px solid var(--border); border-radius: 16px;
+      padding: 13px 11px; display: flex; flex-direction: column; align-items: center;
+      text-align: center; gap: 6px;
+    }
+    .art-card.unlocked { border-color: var(--gold); background: linear-gradient(180deg, #182742, #111c30); }
+    .art-card.locked { opacity: 0.45; }
+
+    /* Certificate */
+    .cert-card {
+      background: var(--paper); color: #111827; border: 6px double #b45309;
+      border-radius: 16px; padding: 22px 18px; margin-top: 16px; text-align: center;
+      font-family: var(--serif); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ==================== MODALS ==================== */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 75;
+      background: rgba(5, 10, 18, 0.78); backdrop-filter: blur(5px);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-box {
+      background: var(--panel); color: var(--text); border-radius: 22px;
+      max-width: 860px; width: 100%; max-height: 88vh;
+      display: flex; flex-direction: column; overflow: hidden;
+      border: 2px solid var(--border); box-shadow: 0 22px 54px rgba(0, 0, 0, 0.6);
+    }
+    .modal-hdr { padding: 15px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .modal-close { width: 36px; height: 36px; border-radius: 50%; background: var(--panel-2); color: #fff; font-weight: 900; }
+    .modal-tabs { display: flex; gap: 6px; padding: 10px 18px 0; background: #0b1320; border-bottom: 1px solid var(--border); overflow-x: auto; }
+    .m-tab { padding: 8px 14px; font-size: 0.8rem; font-weight: 800; color: var(--muted); border-radius: 10px 10px 0 0; border-bottom: 3px solid transparent; white-space: nowrap; }
+    .m-tab.active { background: var(--panel); color: var(--gold-hi); border-bottom-color: var(--gold); }
+    .modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; }
+
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 50%{transform:translateX(6px)} 75%{transform:translateX(-4px)} }
+    .shake { animation: shake 0.32s ease; }
+  </style>
+</head>
+<body>
+
+  <div id="toast"></div>
+
+  <!-- ==================== HEADER HUD ==================== -->
+  <header>
+    <div class="hdr-inner">
+      <div class="hdr-left">
+        <a class="back-link" href="./index.html">← Study Arcade</a>
+        <button class="cmd-brand" onclick="switchTab('sectors')">
+          <div class="cmd-crest">🧭</div>
+          <div>
+            <div class="cmd-title">EXPEDITION COMMAND</div>
+            <div class="cmd-sub">4th Grade Social Studies &amp; Geography Midterm</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="hdr-stats">
+        <div class="hud-pill rating" id="hud-rating">⭐ 800</div>
+        <div class="hud-pill streak" id="hud-streak">🔥 1.0x</div>
+        <div class="hud-pill" id="hud-sectors">🗺️ 0/6</div>
+        <div class="hud-pill" id="hud-arts">🏛️ 0/18</div>
+        <div class="hud-pill" id="hud-ops">🧭 0/12</div>
+        <button class="btn-hud" id="btn-sound" onclick="toggleSound()" title="Toggle Sound">🔊</button>
+        <button class="btn-hud" onclick="openParentModal()">👁️ Parent Peek</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN NAV TABS ==================== -->
+  <nav class="nav-bar" id="main-nav">
+    <button class="nav-tab active" id="tab-sectors" onclick="switchTab('sectors')">🗺️ Mission Sectors</button>
+    <button class="nav-tab" id="tab-ops" onclick="switchTab('ops')">🧭 Command Ops Puzzles</button>
+    <button class="nav-tab" id="tab-map" onclick="switchTab('map')">🏛️ Strategy Map &amp; Vault</button>
+  </nav>
+
+  <main>
+
+    <!-- ==================== VIEW 1: MISSION SECTORS ==================== -->
+    <section id="view-sectors">
+      <div class="hero-banner">
+        <div>
+          <div style="font-size:0.74rem;font-weight:900;color:var(--teal);text-transform:uppercase;letter-spacing:0.06em;">
+            Cartographer &amp; Expedition Command • Mr. James's 4th Grade Review
+          </div>
+          <h2 style="font-size:1.38rem;font-weight:900;color:#fff;margin:2px 0 4px;">6 Expedition Study Sectors</h2>
+          <p style="font-size:0.84rem;color:#cbd5e1;font-weight:600;max-width:620px;">
+            Earn 2 independent stars per Tier (Tier 1 Recon → Tier 2 Field Paper → Tier 3 Free-Response Exam). Every completed sprint unlocks a Command Ops Logic Puzzle &amp; an Expedition Artifact!
+          </p>
+        </div>
+        <button class="btn btn-gold" onclick="startMixedSprint()">⚡ Launch Mixed Expedition</button>
+      </div>
+
+      <!-- Grand Finale: World Atlas Championship Banner -->
+      <div class="champ-banner" id="champ-banner"></div>
+
+      <div class="sectors-grid" id="sectors-grid"></div>
+    </section>
+
+    <!-- ==================== QUIZ / CHAMPIONSHIP ARENA ==================== -->
+    <section id="view-quiz" class="hidden quiz-wrap">
+      <div class="quiz-top">
+        <button class="btn btn-slate" style="min-height:38px;padding:6px 14px;" onclick="exitQuiz()">← Back</button>
+        <div class="prog-wrap">
+          <div class="prog-meta">
+            <span id="quiz-hdr">Sector</span>
+            <span id="quiz-count">Question 1 of 4</span>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" id="quiz-prog" style="width:25%;"></div></div>
+        </div>
+        <div id="champ-timer" class="hud-pill rating hidden">⏱️ 00:00</div>
+      </div>
+
+      <div class="q-card" id="q-card">
+        <div id="exam-ribbon" class="exam-ribbon hidden">🏆 TIER 3 • GRAND EXPEDITION • EXAM MODE</div>
+
+        <div class="q-badges">
+          <span class="q-pill" id="q-pill">Sector 1 • Tier 1</span>
+          <span class="q-mult-pill" id="q-mult-pill">Multiplier: 1.0x</span>
+        </div>
+
+        <div id="q-diagram" class="q-diagram hidden"></div>
+        <div class="q-prompt" id="q-prompt">Loading...</div>
+
+        <!-- Field Paper Mission (Tier 2 & Tier 3) -->
+        <div id="paper-box" class="paper-box hidden">
+          <div class="paper-hdr">📝 Field Paper Mission</div>
+          <div id="paper-text" style="font-size:0.9rem;font-weight:700;"></div>
+          <button type="button" id="btn-paper" class="btn btn-gold" style="align-self:flex-start;" onclick="confirmPaper()">✏️ I sketched/worked it on my scratch paper!</button>
+        </div>
+
+        <!-- Tier 1 Field Intel Clue -->
+        <div id="tools-row" class="tools-row">
+          <button type="button" class="btn btn-slate" style="min-height:38px;padding:6px 14px;font-size:0.82rem;" onclick="showClue()">💡 Field Intel Clue</button>
+        </div>
+        <div id="clue-box" class="clue-box hidden"></div>
+
+        <!-- Tier 1 & Tier 2 MCQ -->
+        <div id="choices-grid" class="choices-grid"></div>
+
+        <!-- Tier 3 Free Response (Text or Tap-to-Order Timeline) -->
+        <div id="fr-wrap" class="fr-wrap hidden">
+          <div id="fr-text-mode">
+            <div id="quick-chips" class="quick-chips hidden" style="margin-bottom:8px;">
+              <span style="font-size:0.74rem;font-weight:800;color:#475569;">Quick Insert:</span>
+              <button type="button" class="q-chip" onclick="insertChip('°')">°</button>
+              <button type="button" class="q-chip" onclick="insertChip('N')">N</button>
+              <button type="button" class="q-chip" onclick="insertChip('S')">S</button>
+              <button type="button" class="q-chip" onclick="insertChip('E')">E</button>
+              <button type="button" class="q-chip" onclick="insertChip('W')">W</button>
+              <button type="button" class="q-chip" onclick="insertChip('BCE')">BCE</button>
+              <button type="button" class="q-chip" onclick="insertChip('CE')">CE</button>
+              <button type="button" class="q-chip" onclick="insertChip(',')">,</button>
+            </div>
+            <input id="fr-inp" class="fr-input" type="text" placeholder="Type your answer..." autocomplete="off" autocorrect="off" spellcheck="false" />
+          </div>
+
+          <div id="fr-order-mode" class="hidden">
+            <div style="font-size:0.82rem;font-weight:800;color:#475569;margin-bottom:6px;">Tap dates from OLDEST (1) to MOST RECENT:</div>
+            <div id="fr-order-slots" class="order-slots"></div>
+            <div id="fr-order-pool" class="order-pool"></div>
+          </div>
+
+          <button type="button" id="btn-fr-submit" class="btn btn-emerald" style="align-self:flex-start;" onclick="submitFreeResponse()">✅ Lock In Answer</button>
+        </div>
+
+        <!-- Expedition Debrief (On Miss) -->
+        <div id="debrief-box" class="debrief-box hidden">
+          <div style="font-weight:900;color:#9a3412;margin-bottom:5px;">🧭 Expedition Debrief</div>
+          <div id="db-yours" style="font-size:0.88rem;font-weight:700;margin-bottom:3px;"></div>
+          <div id="db-correct" style="font-size:0.9rem;font-weight:900;color:#065f46;margin-bottom:6px;"></div>
+          <div id="db-why" style="font-size:0.88rem;font-weight:600;color:#334155;margin-bottom:12px;"></div>
+          <button type="button" class="btn btn-slate" onclick="nextQuizQuestion()">Continue →</button>
+        </div>
+
+        <!-- Success Feedback -->
+        <div id="feedback-bar" class="feedback-bar hidden">
+          <div>
+            <div id="fb-title" style="font-weight:900;font-size:1.05rem;">Target Confirmed!</div>
+            <div id="fb-sub" style="font-size:0.85rem;font-weight:700;"></div>
+          </div>
+          <button type="button" id="btn-next" class="btn btn-emerald" onclick="nextQuizQuestion()">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: COMMAND OPS PUZZLES ==================== -->
+    <section id="view-ops" class="hidden">
+      <div class="ops-layout">
+        <div class="panel-box" id="ops-stage"></div>
+        <div class="panel-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <h3 style="font-size:1.06rem;font-weight:900;">🧭 12 Command Ops</h3>
+            <span class="mono" style="font-size:0.78rem;color:var(--gold-hi);" id="ops-unlocked-lbl">2 / 12 Unlocked</span>
+          </div>
+          <div class="ops-list" id="ops-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: STRATEGY MAP & ARTIFACT VAULT ==================== -->
+    <section id="view-map" class="hidden">
+      <div class="panel-box" style="margin-bottom:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div>
+            <h2 style="font-size:1.25rem;font-weight:900;color:#fff;">🗺️ U.S. &amp; Expedition Strategy Conquest Map</h2>
+            <p style="font-size:0.8rem;color:var(--muted);font-weight:600;">Secure all 6 Mission Sectors to flip every territory banner from UNCONQUERED to SECURED! (Texas = Southwest per Mr. James)</p>
+          </div>
+          <span class="hud-pill rating" id="map-power">Territory Power: 0%</span>
+        </div>
+        <div id="strategy-map-host" style="width:100%;max-width:780px;margin:0 auto;"></div>
+        <div class="map-grid-status" id="map-grid-status"></div>
+      </div>
+
+      <div class="panel-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h2 style="font-size:1.22rem;font-weight:900;color:#fff;">🏛️ Expedition Artifact Vault</h2>
+            <p style="font-size:0.8rem;color:var(--muted);font-weight:600;">Complete any Mission Sector sprint to excavate a new historical artifact.</p>
+          </div>
+          <span class="hud-pill rating" id="vault-count">0 / 18 Excavated</span>
+        </div>
+        <div class="vault-grid" id="vault-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== SPRINT COMPLETE / CHAMPIONSHIP RESULT MODAL ==================== -->
+  <div id="sprint-modal" class="modal-bg hidden">
+    <div class="modal-box" style="max-width:480px;text-align:center;border-color:var(--gold-hi);">
+      <div class="modal-body" style="padding:26px 22px;" id="sprint-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 4-TAB PARENT PEEK MODAL ==================== -->
+  <div id="parent-modal" class="modal-bg hidden">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <div>
+          <h3 style="font-size:1.22rem;color:#fff;">👁️ Parent Peek — Expedition Command</h3>
+          <p style="font-size:0.76rem;color:var(--muted);font-weight:600;">Sector mastery, miss log, settings &amp; Mr. James's study reference.</p>
+        </div>
+        <button class="modal-close" onclick="closeParentModal()">✕</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="m-tab active" id="ptab-mastery" onclick="switchPTab('mastery')">📊 Sector Mastery</button>
+        <button class="m-tab" id="ptab-log" onclick="switchPTab('log')">📋 Miss &amp; Clue Log</button>
+        <button class="m-tab" id="ptab-settings" onclick="switchPTab('settings')">⚙️ Settings</button>
+        <button class="m-tab" id="ptab-ref" onclick="switchPTab('ref')">📖 Study Reference</button>
+      </div>
+      <div class="modal-body" id="parent-body"></div>
+      <div style="padding:12px 20px;background:#0b1320;border-top:1px solid var(--border);display:flex;justify-content:flex-end;">
+        <button class="btn btn-gold" style="min-height:38px;" onclick="closeParentModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== IN-APP CONFIRM MODAL ==================== -->
+  <div id="confirm-modal" class="modal-bg hidden">
+    <div class="modal-box" style="max-width:380px;text-align:center;padding:24px;">
+      <div style="font-size:2.2rem;margin-bottom:6px;">⚠️</div>
+      <h3 id="conf-title" style="margin-bottom:6px;">Confirm Action</h3>
+      <p id="conf-desc" style="font-size:0.86rem;color:var(--muted);font-weight:600;margin-bottom:18px;"></p>
+      <div style="display:flex;justify-content:center;gap:10px;">
+        <button class="btn btn-slate" onclick="closeConfirm()">Cancel</button>
+        <button id="conf-ok" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO SYNTHESIZER
+    // =========================================================================
+    let audioCtx = null;
+    function getAC() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function tone(f, d = 0.14, t = 'triangle', v = 0.12, delay = 0) {
+      if (state.settings.muted) return;
+      const ctx = getAC(); if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = t; o.frequency.setValueAtTime(f, now);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.exponentialRampToValueAtTime(v, now + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.001, now + d);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(now); o.stop(now + d + 0.02);
+    }
+    const SFX = {
+      click: () => tone(520, 0.05, 'sine', 0.08, 0),
+      sonar: () => { tone(880, 0.12, 'sine', 0.11, 0); tone(660, 0.18, 'sine', 0.08, 0.09); },
+      ok: () => { tone(523.25, 0.14, 'triangle', 0.14, 0); tone(659.25, 0.16, 'triangle', 0.14, 0.08); tone(783.99, 0.22, 'sine', 0.14, 0.16); },
+      err: () => { tone(210, 0.14, 'sawtooth', 0.07, 0); tone(165, 0.18, 'sine', 0.09, 0.08); },
+      fanfare: () => { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.25, 'triangle', 0.15, i * 0.09)); }
+    };
+
+    // =========================================================================
+    // 2. 6 MISSION SECTORS & ZERO-SPOILER INLINE SVG DIAGRAMS
+    // =========================================================================
+    const SECTORS = [
+      { id:'sources', icon:'🗞️', name:'Sector 1: Source Intelligence', tag:'Parts 1–2', desc:'Reliable vs. unreliable, Fact vs. Opinion, Primary vs. Secondary & 4 checks.' },
+      { id:'timelines', icon:'⏳', name:'Sector 2: Chronos Timelines', tag:'Part 3', desc:'BC/BCE backward counting, AD/CE forward, no year zero & ordering dates.' },
+      { id:'archaeology', icon:'⛏️', name:'Sector 3: Excavation & Archaeology', tag:'Part 4', desc:'6 core archaeology vocab terms & all 8 Archaeologist’s Toolbox tools.' },
+      { id:'features', icon:'⛰️', name:'Sector 4: Terrain & Human Atlas', tag:'Parts 5–6', desc:'Physical landforms (peninsula, strait, plateau...) & human map features.' },
+      { id:'coordinates', icon:'🌐', name:'Sector 5: Global Grid Coordinates', tag:'Part 7', desc:'Latitude, Longitude, Equator 0°, Prime Meridian 0° & hemispheres.' },
+      { id:'us_geo', icon:'🗺️', name:'Sector 6: U.S. Regions & Climate', tag:'Parts 8–10', desc:'5 U.S. Regions (TX = Southwest), major U.S. landforms & 4 climates.' }
+    ];
+
+    // ZERO-SPOILER UNLABELED INLINE SVG DIAGRAMS (strictly "❓" pins!)
+    const DIAGRAMS = {
+      peninsula: `<svg viewBox="0 0 280 130" style="width:270px;background:#0ea5e9;border:2px solid #334155;border-radius:12px;">
+        <path d="M0 0 H280 V38 H185 V96 Q140 116 95 96 V38 H0 Z" fill="#4ade80" stroke="#166534" stroke-width="2.5"/>
+        <circle cx="140" cy="70" r="14" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/>
+        <text x="140" y="75" text-anchor="middle" font-size="14" font-weight="900" fill="#111827">❓</text>
+      </svg>`,
+      strait: `<svg viewBox="0 0 280 130" style="width:270px;background:#0284c7;border:2px solid #334155;border-radius:12px;">
+        <path d="M0 0 H112 L124 52 L114 78 L98 130 H0 Z" fill="#86efac" stroke="#166534" stroke-width="2.5"/>
+        <path d="M280 0 H168 L156 52 L166 78 L182 130 H280 Z" fill="#86efac" stroke="#166534" stroke-width="2.5"/>
+        <circle cx="140" cy="65" r="14" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/>
+        <text x="140" y="70" text-anchor="middle" font-size="14" font-weight="900" fill="#111827">❓</text>
+      </svg>`,
+      plateau: `<svg viewBox="0 0 280 130" style="width:270px;background:#bae6fd;border:2px solid #334155;border-radius:12px;">
+        <rect y="95" width="280" height="35" fill="#4ade80"/>
+        <polygon points="55,95 85,35 195,35 225,95" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>
+        <line x1="85" y1="35" x2="195" y2="35" stroke="#15803d" stroke-width="5"/>
+        <circle cx="140" cy="24" r="13" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/>
+        <text x="140" y="29" text-anchor="middle" font-size="13" font-weight="900" fill="#111827">❓</text>
+      </svg>`,
+      globe_eq: `<svg viewBox="0 0 220 140" style="width:210px;background:#0f172a;border:2px solid #334155;border-radius:12px;">
+        <circle cx="110" cy="70" r="56" fill="#0284c7" stroke="#94a3b8" stroke-width="2"/>
+        <ellipse cx="110" cy="70" rx="56" ry="18" fill="none" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+        <line x1="54" y1="70" x2="166" y2="70" stroke="#fbbf24" stroke-width="4"/>
+        <circle cx="110" cy="70" r="13" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+        <text x="110" y="75" text-anchor="middle" font-size="13" font-weight="900" fill="#111827">❓</text>
+        <text x="188" y="74" font-size="11" font-weight="900" fill="#fbbf24">0°</text>
+      </svg>`,
+      globe_pm: `<svg viewBox="0 0 220 140" style="width:210px;background:#0f172a;border:2px solid #334155;border-radius:12px;">
+        <circle cx="110" cy="70" r="56" fill="#0284c7" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="110" y1="14" x2="110" y2="126" stroke="#fbbf24" stroke-width="4"/>
+        <circle cx="110" cy="70" r="13" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+        <text x="110" y="75" text-anchor="middle" font-size="13" font-weight="900" fill="#111827">❓</text>
+        <text x="110" y="137" text-anchor="middle" font-size="10" font-weight="900" fill="#fbbf24">0°</text>
+      </svg>`,
+      us_sw: `<svg viewBox="0 0 320 155" style="width:310px;background:#0c4a6e;border:2px solid #334155;border-radius:12px;">
+        <path d="M22,22 L92,22 L92,102 L40,102 L22,68 Z" fill="#f97316" stroke="#0f172a" stroke-width="2"/>
+        <path d="M92,22 L192,22 L192,82 L92,82 Z" fill="#22c55e" stroke="#0f172a" stroke-width="2"/>
+        <path d="M192,22 L288,16 L296,64 L224,74 L192,66 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+        <path d="M92,82 L176,82 L176,126 L138,142 L92,112 Z" fill="#facc15" stroke="#fff" stroke-width="3"/>
+        <path d="M176,82 L262,74 L274,132 L252,138 L234,116 L176,122 Z" fill="#fb923c" stroke="#0f172a" stroke-width="2"/>
+        <circle cx="134" cy="108" r="13" fill="#111827" stroke="#fbbf24" stroke-width="2.5"/>
+        <text x="134" y="113" text-anchor="middle" font-size="13" font-weight="900" fill="#fbbf24">❓</text>
+      </svg>`,
+      us_rockies: `<svg viewBox="0 0 320 155" style="width:310px;background:#0c4a6e;border:2px solid #334155;border-radius:12px;">
+        <path d="M22,22 L288,16 L296,64 L274,132 L252,138 L234,116 L138,142 L40,102 Z" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+        <polyline points="72,30 82,48 92,30 102,52 112,34" fill="none" stroke="#f8fafc" stroke-width="3.5" stroke-linejoin="round"/>
+        <polyline points="78,56 88,74 98,56 108,76 118,58" fill="none" stroke="#f8fafc" stroke-width="3.5" stroke-linejoin="round"/>
+        <circle cx="94" cy="54" r="13" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+        <text x="94" y="59" text-anchor="middle" font-size="13" font-weight="900" fill="#111827">❓</text>
+      </svg>`
+    };
+
+    // =========================================================================
+    // 3. 84 BRAND-NEW VERIFIED 4TH GRADE SOCIAL STUDIES QUESTIONS (14 PER SECTOR)
+    // =========================================================================
+    const QUESTIONS = [
+      // ==================== SECTOR 1: SOURCE INTELLIGENCE (14 Qs) ====================
+      { id:'s1_1', s:'sources', t:1, q:'Which statement is a FACT (can be proven true or false)?', ch:['The Mississippi River flows through the central United States.','Autumn is the most enjoyable season of the year.','Chocolate ice cream tastes better than vanilla.','Mountain hikes are more exciting than beach trips.'], ans:'The Mississippi River flows through the central United States.', clue:'A fact can be checked and proven; an opinion is a personal feeling or belief.', why:'The location of the Mississippi River is a verifiable fact; the other three are personal opinions.' },
+      { id:'s1_2', s:'sources', t:1, q:'Which source is MOST LIKELY to be RELIABLE for researching state population numbers?', ch:['An official government website sharing census data','An anonymous social media post spreading a rumor','A fictional comic book about a space colony','A classmate’s guess written on a sticky note'], ans:'An official government website sharing census data', clue:'Reliable sources are created by experts or official agencies and backed by evidence.', why:'Official government websites provide accurate, evidence-based population data.' },
+      { id:'s1_3', s:'sources', t:1, q:'A diary written by a pioneer traveling on the Oregon Trail in 1848 is an example of a:', ch:['Primary source','Secondary source','Unreliable rumor','Modern textbook'], ans:'Primary source', clue:'Was the diary created directly at the time being studied by someone who was there?', why:'A diary is a firsthand account created during the time period being studied—a primary source.' },
+      { id:'s1_4', s:'sources', t:1, q:'A documentary film made this year explaining how ancient pyramids were built is a:', ch:['Secondary source','Primary source','Firsthand artifact','Original diary'], ans:'Secondary source', clue:'Was it created LATER by people studying and explaining the past?', why:'Documentaries made later to explain past events are secondary sources.' },
+      { id:'s1_5', s:'sources', t:1, q:'Which of the following is an OPINION rather than a fact?', ch:['Historic brick towns are the prettiest places to visit.','Washington, D.C., is the capital of the United States.','The Pacific Ocean borders the western United States.','Earth has seven continents.'], ans:'Historic brick towns are the prettiest places to visit.', clue:'Spot the feeling/judgment word ("prettiest") that cannot be proven!', why:'"Prettiest" is a personal preference (opinion), whereas the other choices are verifiable facts.' },
+
+      { id:'s1_6', s:'sources', t:2, scratch:'Check the 4 Reporter Questions on paper: Who created it? Evidence? Other trustworthy sources? Inform or persuade?', q:'Why should a careful researcher check MORE THAN ONE trustworthy source before believing a breaking news story?', ch:['To confirm the facts match across independent sources and avoid rumors or errors.','Because one source is always written in code.','To make the report twice as long without checking evidence.','Because primary sources never contain facts.'], ans:'To confirm the facts match across independent sources and avoid rumors or errors.', why:'Corroborating information across multiple trustworthy sources confirms accuracy and filters out rumors.' },
+      { id:'s1_7', s:'sources', t:2, scratch:'Sort each choice into Primary (from that time) vs. Secondary (created later).', q:'Which pair contains ONLY PRIMARY sources?', ch:['A photograph taken during the Civil War and an ancient clay bowl','A 4th-grade history textbook and a biography written in 2024','A museum brochure written today and an encyclopedia entry','A documentary film and a book explaining ancient tools'], ans:'A photograph taken during the Civil War and an ancient clay bowl', why:'Both a photograph from the event and an ancient artifact come directly from the time being studied.' },
+      { id:'s1_8', s:'sources', t:2, scratch:'Ask: Who wrote it, and does it provide evidence or just rumors?', q:'A blog post with no author name claims a lost treasure is buried under your school, but gives zero proof. This source is:', ch:['Unreliable','Primary','Verified','Peer-reviewed'], ans:'Unreliable', why:'Sources with no identifiable author and no supporting evidence are unreliable.' },
+      { id:'s1_9', s:'sources', t:2, scratch:'Compare: A newspaper printed DURING an event vs. a magazine article written 100 years LATER.', q:'A historian reads a newspaper printed in 1776 and a history book published in 2025. Which is which?', ch:['The 1776 newspaper is primary; the 2025 history book is secondary.','Both are primary sources.','The 1776 newspaper is secondary; the 2025 book is primary.','Both are unreliable sources.'], ans:'The 1776 newspaper is primary; the 2025 history book is secondary.', why:'A newspaper from the time is a primary source; a history book written years later is a secondary source.' },
+      { id:'s1_10', s:'sources', t:2, scratch:'Check Question #4 of the Reporter Checklist: Is it trying to inform me or ____ me?', q:'When checking if an article is reliable, why do reporters ask "Is this trying to inform me or persuade me?"', ch:['Because persuasive writing may share one-sided opinions instead of balanced facts.','Because informative articles never use evidence.','Because persuasive writing is always a primary source.','Because opinions are easier to prove than facts.'], ans:'Because persuasive writing may share one-sided opinions instead of balanced facts.', why:'Knowing whether an author wants to inform or persuade helps you spot bias and opinions.' },
+
+      { id:'s1_11', s:'sources', t:3, scratch:'An original object or firsthand account from the time being studied = ____ source.', q:'You uncover an ancient bronze coin at a dig site. Is this coin a PRIMARY or SECONDARY source? Type one word:', accept:['primary','primary source'], display:'Primary', why:'An original artifact from the time period being studied is a primary source.' },
+      { id:'s1_12', s:'sources', t:3, scratch:'Information created LATER by someone studying or explaining the past = ____ source.', q:'A professor writes a biography about Harriet Tubman today. Is this biography a PRIMARY or SECONDARY source? Type one word:', accept:['secondary','secondary source'], display:'Secondary', why:'A biography written later by someone researching the past is a secondary source.' },
+      { id:'s1_13', s:'sources', t:3, scratch:'Can "most exciting" be proven true or false with evidence?', q:'"History is the most exciting subject in school!" Is this statement a FACT or an OPINION? Type one word:', accept:['opinion'], display:'Opinion', why:'"Most exciting" is a personal feeling/belief, so it is an opinion.' },
+      { id:'s1_14', s:'sources', t:3, scratch:'Think: What makes a source trustworthy (supported by evidence)?', q:'What one-word term describes a source that provides accurate, trustworthy information supported by evidence?', accept:['reliable','reliable source'], display:'Reliable', why:'A reliable source provides accurate, trustworthy information backed by evidence.' },
+
+      // ==================== SECTOR 2: CHRONOS TIMELINES (14 Qs) ====================
+      { id:'s2_1', s:'timelines', t:1, q:'Which pair of timeline labels refers to the EXACT SAME time period (before year 1)?', ch:['BC and BCE','BC and CE','BCE and AD','AD and BCE'], ans:'BC and BCE', clue:'BC (religious) and BCE (Before Common Era, non-religious) mean the same era!', why:'BC and BCE both describe years before year 1; AD and CE both describe years from year 1 onward.' },
+      { id:'s2_2', s:'timelines', t:1, q:'How do BC / BCE dates count as they move closer to year 1 (AD 1 / 1 CE)?', ch:['Backward (from larger numbers to smaller numbers)','Forward (from smaller numbers to larger numbers)','By skipping every odd number','They stay at zero'], ans:'Backward (from larger numbers to smaller numbers)', clue:'Think of 500 BCE → 300 BCE → 100 BCE → 1 CE!', why:'BC and BCE dates count backward toward year 1; a larger BCE number is farther back in time.' },
+      { id:'s2_3', s:'timelines', t:1, q:'Which year does NOT exist on the BC/BCE and AD/CE timeline?', ch:['Year 0','Year 1 BCE','Year 1 CE','Year 100 CE'], ans:'Year 0', clue:'The timeline jumps directly from 1 BCE to 1 CE!', why:'There is NO year zero between 1 BC/BCE and AD 1/1 CE.' },
+      { id:'s2_4', s:'timelines', t:1, q:'Is 450 BCE BEFORE or AFTER 200 BCE?', ch:['Before','After','The exact same year','Neither'], ans:'Before', clue:'Larger BCE number = farther back in time (older)!', why:'Because BCE counts backward, 450 BCE happened 250 years BEFORE 200 BCE.' },
+      { id:'s2_5', s:'timelines', t:1, q:'What does the non-religious abbreviation "CE" stand for?', ch:['Common Era','Century End','Calendar Earth','Colonial Era'], ans:'Common Era', clue:'BCE = Before Common Era, so CE = ...', why:'CE stands for Common Era (matching the same period as AD).' },
+
+      { id:'s2_6', s:'timelines', t:2, scratch:'Draw a quick arrow on scratch paper: 800 BCE → 250 BCE → 1 CE → 120 CE → 600 CE.', q:'Which list places these dates in order from OLDEST to MOST RECENT?', ch:['800 BCE, 250 BCE, 120 CE, 600 CE','250 BCE, 800 BCE, 120 CE, 600 CE','600 CE, 120 CE, 250 BCE, 800 BCE','120 CE, 250 BCE, 600 CE, 800 BCE'], ans:'800 BCE, 250 BCE, 120 CE, 600 CE', why:'BCE dates go largest-to-smallest (800 BCE → 250 BCE), then CE dates go smallest-to-largest (120 CE → 600 CE).' },
+      { id:'s2_7', s:'timelines', t:2, scratch:'Compare 50 BCE vs. 150 BCE on your paper timeline.', q:'Is 50 BCE BEFORE or AFTER 150 BCE?', ch:['After (more recent)','Before (older)','At year 0','Both are in the Common Era'], ans:'After (more recent)', why:'150 BCE is farther back in time; 50 BCE comes 100 years AFTER 150 BCE.' },
+      { id:'s2_8', s:'timelines', t:2, scratch:'Remember: There is NO year 0! Count from 1 BCE directly to 1 CE.', q:'An artifact was made in 2 BCE and found in 2 CE. Remembering there is NO year zero, how many years passed?', ch:['3 years','4 years','0 years','2 years'], ans:'3 years', why:'2 BCE → 1 BCE (1 yr) → 1 CE (2 yrs) → 2 CE (3 yrs). No year zero!' },
+      { id:'s2_9', s:'timelines', t:2, scratch:'Check which date is the FARTHEST BACK in time (largest BCE number).', q:'Which of these four historical dates is the OLDEST?', ch:['1200 BCE','300 BCE','1500 CE','2026 CE'], ans:'1200 BCE', why:'Any BCE date is older than any CE date, and 1200 BCE is older than 300 BCE.' },
+      { id:'s2_10', s:'timelines', t:2, scratch:'Match religious (BC / AD) to non-religious (BCE / CE).', q:'A museum label reads "AD 450." How would a historian write that same year using the non-religious label?', ch:['450 CE','450 BCE','450 BC','0 CE'], ans:'450 CE', why:'AD and CE cover the exact same time period (Common Era).' },
+
+      { id:'s2_11', s:'timelines', t:3, fr:'order', scratch:'Write the 4 dates on scratch paper from OLDEST (largest BCE) to MOST RECENT (largest CE).', q:'Tap the dates in order from OLDEST (1) to MOST RECENT (4):', items:['300 BCE','50 BCE','AD 100','AD 400'], display:'300 BCE → 50 BCE → AD 100 → AD 400', why:'BCE counts backward (300 BCE → 50 BCE), then AD/CE counts forward (AD 100 → AD 400).' },
+      { id:'s2_12', s:'timelines', t:3, fr:'order', scratch:'Put the largest BCE number first, then smaller BCE, then smallest CE, then largest CE!', q:'Tap the 5 dates in order from OLDEST (1) to MOST RECENT (5):', items:['600 BCE','150 BCE','1 CE','250 CE','900 CE'], display:'600 BCE → 150 BCE → 1 CE → 250 CE → 900 CE', why:'600 BCE is oldest, followed by 150 BCE, then 1 CE, 250 CE, and 900 CE.' },
+      { id:'s2_13', s:'timelines', t:3, scratch:'Remember the rule between 1 BC and AD 1!', q:'What number year does NOT exist between 1 BC and AD 1? Type the number or word:', accept:['0','zero','year 0','year zero'], display:'Zero (0)', why:'There is no year zero between 1 BC/BCE and AD 1/1 CE.' },
+      { id:'s2_14', s:'timelines', t:3, scratch:'Check: 120 BCE vs. 300 BCE — which came later (AFTER)?', q:'Is 120 BCE BEFORE or AFTER 300 BCE? Type BEFORE or AFTER:', accept:['after'], display:'AFTER', why:'Because BCE counts backward, 120 BCE happened 180 years AFTER 300 BCE.' },
+
+      // ==================== SECTOR 3: EXCAVATION & ARCHAEOLOGY (14 Qs) ====================
+      { id:'s3_1', s:'archaeology', t:1, q:'What is the study of ancient life through FOSSILS called?', ch:['Paleontology','Archaeology','Anthropology','Excavation'], ans:'Paleontology', clue:'Think of dinosaur bones and ancient fossils!', why:'Paleontology studies ancient life through fossils; archaeology studies past human cultures through objects.' },
+      { id:'s3_2', s:'archaeology', t:1, q:'An object made, changed, or used by people in the past (like a clay pot or arrowhead) is called an:', ch:['Artifact','Fossil','Equator','Peninsula'], ans:'Artifact', clue:'Made or used by HUMANS in the past!', why:'An artifact is any object made, changed, or used by people in the past.' },
+      { id:'s3_3', s:'archaeology', t:1, q:'Which tool helps an archaeologist CAREFULLY remove SMALL amounts of soil around a fragile pot?', ch:['Trowel','Shovel','Pick','Calculator'], ans:'Trowel', clue:'A shovel moves large piles of dirt; this small flat tool is for delicate digging!', why:'A trowel carefully removes small amounts of soil without damaging fragile artifacts.' },
+      { id:'s3_4', s:'archaeology', t:1, q:'What does the term "Aboriginal" mean?', ch:['Indigenous or original inhabitants of a place and their descendants','A tool used to measure angles','A fossilized sea shell','A type of secondary source'], ans:'Indigenous or original inhabitants of a place and their descendants', clue:'Think of the very first original people of a land.', why:'Aboriginal refers to the indigenous or original inhabitants of a place and their descendants.' },
+      { id:'s3_5', s:'archaeology', t:1, q:'Which tool helps an archaeologist break up hard ground or rock?', ch:['Pick','Files','Compass','Protractor'], ans:'Pick', clue:'Heavy pointed tool for breaking hard packed earth or rock!', why:'A pick breaks up hard ground or rock; files smooth or clean surfaces.' },
+
+      { id:'s3_6', s:'archaeology', t:2, scratch:'Compare on paper: Anthropology (humans & cultures) vs. Archaeology (past people through objects) vs. Paleontology (fossils).', q:'How is ARCHAEOLOGY different from PALEONTOLOGY?', ch:['Archaeology studies past human cultures through artifacts; paleontology studies ancient life through fossils.','Archaeology only studies dinosaurs; paleontology studies modern cities.','They are the exact same science.','Archaeology never involves digging.'], ans:'Archaeology studies past human cultures through artifacts; paleontology studies ancient life through fossils.', why:'Archaeologists study past human societies via artifacts; paleontologists study ancient life via fossils.' },
+      { id:'s3_7', s:'archaeology', t:2, scratch:'Match the 8 tools on paper: Protractor = angles, Compass = directions, Files = smooth/clean, Maps = record sites.', q:'An archaeologist needs to measure the exact angle of an ancient stone wall and determine which direction it faces. Which TWO tools should they use?', ch:['Protractor and compass','Shovel and pick','Files and trowel','Calculator and shovel'], ans:'Protractor and compass', why:'A protractor measures angles and a compass determines directions.' },
+      { id:'s3_8', s:'archaeology', t:2, scratch:'Think: Why do archaeologists draw and use MAPS at a dig site?', q:'Why are MAPS essential tools for archaeologists working at an excavation site?', ch:['They show exact locations and help record where every artifact is found.','They break up hard rock faster than a pick.','They smooth rough stone surfaces.','They calculate ages automatically.'], ans:'They show exact locations and help record where every artifact is found.', why:'Maps show locations and let archaeologists accurately record where objects are discovered.' },
+      { id:'s3_9', s:'archaeology', t:2, scratch:'Match: Files = smooth/clean surfaces; Calculator = math calculations.', q:'After uncovering a stone tool, an archaeologist wants to gently smooth/clean a surface and then compute the total area of the dig grid. Which tools match?', ch:['Files and calculator','Pick and compass','Shovel and protractor','Trowel and compass'], ans:'Files and calculator', why:'Files smooth or clean certain surfaces, and a calculator helps with mathematical calculations.' },
+      { id:'s3_10', s:'archaeology', t:2, scratch:'What is the careful process of digging to uncover objects and evidence called?', q:'A team slowly digs layer by layer to uncover a buried village without damaging clues. What is this process called?', ch:['Excavation','Anthropology','Corroboration','Transportation'], ans:'Excavation', why:'Excavation is the careful process of digging to uncover objects and evidence from the past.' },
+
+      { id:'s3_11', s:'archaeology', t:3, scratch:'Careful process of digging to uncover objects and evidence = ?', q:'What one-word term means the careful process of digging to uncover objects and evidence from the past?', accept:['excavation'], display:'Excavation', why:'Excavation is the careful digging process used at archaeological sites.' },
+      { id:'s3_12', s:'archaeology', t:3, scratch:'Study of humans, their cultures, and how they live = ?', q:'What one-word science is the study of humans, their cultures, and how they live?', accept:['anthropology'], display:'Anthropology', why:'Anthropology is the study of humans, their cultures, and how they live.' },
+      { id:'s3_13', s:'archaeology', t:3, scratch:'Tool that carefully removes SMALL amounts of soil (not shovel!).', q:'Name the archaeologist’s tool that carefully removes small amounts of soil:', accept:['trowel'], display:'Trowel', why:'A trowel carefully removes small amounts of dirt; a shovel moves larger amounts.' },
+      { id:'s3_14', s:'archaeology', t:3, scratch:'Object made, changed, or used by people in the past = ?', q:'You dig up an ancient woven basket made by people 800 years ago. What one-word term describes this object?', accept:['artifact'], display:'Artifact', why:'Any object made, changed, or used by people in the past is an artifact.' },
+
+      // ==================== SECTOR 4: TERRAIN & HUMAN ATLAS (14 Qs) ====================
+      { id:'s4_1', s:'features', t:1, diag:'peninsula', q:'Look at the land marked "❓" (surrounded by water on THREE sides). What physical feature is it?', ch:['Peninsula','Island','Strait','Lake'], ans:'Peninsula', clue:'An island has water on ALL sides; this land has water on THREE sides (like Florida)!', why:'A peninsula is land surrounded by water on three sides.' },
+      { id:'s4_2', s:'features', t:1, diag:'strait', q:'Look at the narrow water channel marked "❓" connecting two larger bodies of water. What is it?', ch:['Strait','Bay','Valley','Canyon'], ans:'Strait', clue:'Narrow body of water connecting two larger bodies of water!', why:'A strait is a narrow body of water connecting two larger bodies of water.' },
+      { id:'s4_3', s:'features', t:1, q:'What is a deep, narrow valley with steep sides (like the Grand Canyon)?', ch:['Canyon','Plain','Bay','Island'], ans:'Canyon', clue:'Steep sides + deep narrow valley!', why:'A canyon is a deep, narrow valley with steep sides.' },
+      { id:'s4_4', s:'features', t:1, q:'Cars, trains, ships, and airplanes are examples of which HUMAN feature on a map?', ch:['Transportation','Economic goods','Capital','Physical feature'], ans:'Transportation', clue:'Ways people and goods move from place to place!', why:'Transportation is how people and goods move from place to place.' },
+      { id:'s4_5', s:'features', t:1, q:'Products that people make, buy, sell, or trade are called:', ch:['Economic goods','Population density','Capitals','Landforms'], ans:'Economic goods', clue:'Items bought, sold, or traded in an economy!', why:'Economic goods are products that people make, buy, sell, or trade.' },
+
+      { id:'s4_6', s:'features', t:2, diag:'plateau', scratch:'Look at the flat-topped high landform marked "❓" in the diagram.', q:'Look at the raised flat-topped landform marked "❓". Which physical feature is shown?', ch:['Plateau','Valley','Bay','Lake'], ans:'Plateau', why:'A plateau is a high, flat-topped area of land rising sharply above surrounding ground.' },
+      { id:'s4_7', s:'features', t:2, scratch:'Compare: Island (all sides) vs. Peninsula (3 sides); Bay (water partly surrounded by land) vs. Lake (water surrounded by land).', q:'What is the difference between a BAY and a LAKE?', ch:['A bay is partly surrounded by land; a lake is completely surrounded by land.','A bay is made of land; a lake is made of salt water.','A lake connects two oceans; a bay is on a mountain.','There is no difference.'], ans:'A bay is partly surrounded by land; a lake is completely surrounded by land.', why:'A bay is a body of water partly enclosed by land; a lake is surrounded by land.' },
+      { id:'s4_8', s:'features', t:2, scratch:'Think: Why do more people pack into a city than a small rural town?', q:'Why does a large city usually have a higher POPULATION DENSITY than a rural town?', ch:['Cities have many jobs, apartment buildings, schools, and transportation packed into a smaller land area.','Cities have no human features.','Rural towns have more skyscrapers than cities.','Population density only counts rivers and lakes.'], ans:'Cities have many jobs, apartment buildings, schools, and transportation packed into a smaller land area.', why:'Population density is the number of people living in a certain amount of land; cities concentrate jobs and housing.' },
+      { id:'s4_9', s:'features', t:2, scratch:'Sort Physical (natural) vs. Human (created/organized by people) on scratch paper.', q:'Which list contains ONLY HUMAN features on a map?', ch:['Country, capital, city, and transportation','Mountain, river, canyon, and island','Ocean, capital, strait, and valley','Lake, peninsula, economic goods, and sea'], ans:'Country, capital, city, and transportation', why:'Countries, capitals, cities, and transportation are all created or organized by people.' },
+      { id:'s4_10', s:'features', t:2, scratch:'Recall: A city where a country’s or state’s government is located = ?', q:'Washington, D.C., is the seat of the United States government. What human feature term describes this?', ch:['Capital','Continent','Economic good','Strait'], ans:'Capital', why:'A capital is the city where a country’s or state’s government is located.' },
+
+      { id:'s4_11', s:'features', t:3, scratch:'Land surrounded by water on THREE sides (like Florida) = ?', q:'What physical feature is land surrounded by water on THREE sides? Type one word:', accept:['peninsula'], display:'Peninsula', why:'A peninsula is surrounded by water on three sides (an island is surrounded on all sides).' },
+      { id:'s4_12', s:'features', t:3, scratch:'Narrow body of water connecting two larger bodies of water = ?', q:'What physical feature is a narrow body of water connecting two larger bodies of water? Type one word:', accept:['strait'], display:'Strait', why:'A strait is a narrow waterway connecting two larger bodies of water.' },
+      { id:'s4_13', s:'features', t:3, scratch:'Number of people living in a certain amount of land = ____ ____ (two words).', q:'What two-word human geography term means the number of people living in a certain amount of land?', accept:['population density'], display:'Population density', why:'Population density measures how many people live in a given area of land.' },
+      { id:'s4_14', s:'features', t:3, scratch:'Low land between hills or mountains = ?', q:'What physical feature is low land between hills or mountains? Type one word:', accept:['valley'], display:'Valley', why:'A valley is low land lying between hills or mountains.' },
+
+      // ==================== SECTOR 5: GLOBAL GRID COORDINATES (14 Qs) ====================
+      { id:'s5_1', s:'coordinates', t:1, diag:'globe_eq', q:'Look at the 0° horizontal line marked "❓" dividing Earth into Northern and Southern Hemispheres. What is it?', ch:['Equator','Prime Meridian','Longitude','Great Plains'], ans:'Equator', clue:'0° latitude dividing North and South!', why:'The Equator is at 0° latitude and divides Earth into the Northern and Southern Hemispheres.' },
+      { id:'s5_2', s:'coordinates', t:1, diag:'globe_pm', q:'Look at the 0° vertical line marked "❓" dividing Earth into Eastern and Western Hemispheres. What is it?', ch:['Prime Meridian','Equator','Latitude','Strait'], ans:'Prime Meridian', clue:'0° longitude dividing East and West!', why:'The Prime Meridian is at 0° longitude and divides Earth into Eastern and Western Hemispheres.' },
+      { id:'s5_3', s:'coordinates', t:1, q:'Which imaginary lines MEASURE distance NORTH or SOUTH of the Equator?', ch:['Latitude','Longitude','Meridians','Borders'], ans:'Latitude', clue:'Ladder rungs (Latitude) climb North and South!', why:'Latitude measures distance North or South of the Equator.' },
+      { id:'s5_4', s:'coordinates', t:1, q:'What direction does the coordinate "45° S" describe?', ch:['45 degrees South of the Equator','45 degrees East of the Prime Meridian','45 degrees North of the Equator','45 degrees West of the Prime Meridian'], ans:'45° S means 45 degrees South of the Equator'.includes('45 degrees South') ? '45 degrees South of the Equator' : '45 degrees South of the Equator', clue:'Look at the letter "S"!', why:'"45° S" is a latitude measuring 45 degrees South of the Equator.' },
+      { id:'s5_5', s:'coordinates', t:1, q:'Numbers used together (like 30°N, 90°W) to pinpoint an exact location on Earth are called:', ch:['Coordinates','Artifacts','Timelines','Climates'], ans:'Coordinates', clue:'Latitude + Longitude paired together!', why:'Coordinates are paired latitude and longitude numbers that identify an exact location.' },
+
+      { id:'s5_6', s:'coordinates', t:2, scratch:'Careful! Write on paper: Latitude lines RUN East–West, but MEASURE North–South!', q:'Which statement about LATITUDE lines is TRUE?', ch:['Latitude lines run East–West and measure distance North or South.','Latitude lines run North–South and measure distance East or West.','Latitude lines meet at the North Pole.','Latitude is measured from the Prime Meridian.'], ans:'Latitude lines run East–West and measure distance North or South.', why:'Latitude lines run horizontally (East–West) while measuring how far North or South you are from the Equator.' },
+      { id:'s5_7', s:'coordinates', t:2, scratch:'Write on paper: Longitude lines RUN North–South, and MEASURE East–West from the Prime Meridian.', q:'Which statement about LONGITUDE lines is TRUE?', ch:['Longitude lines run North–South and measure distance East or West.','Longitude lines run East–West and measure distance North or South.','Longitude is measured from the Equator.','Longitude only exists in the Northern Hemisphere.'], ans:'Longitude lines run North–South and measure distance East or West.', why:'Longitude lines run vertically (North–South) and measure East or West of the Prime Meridian.' },
+      { id:'s5_8', s:'coordinates', t:2, scratch:'Check both letters in 25°N, 80°W on your scratch paper.', q:'A ship reports its coordinates as 25°N, 80°W. Which TWO hemispheres is the ship in?', ch:['Northern and Western Hemispheres','Southern and Eastern Hemispheres','Northern and Eastern Hemispheres','Southern and Western Hemispheres'], ans:'Northern and Western Hemispheres', why:'N = Northern Hemisphere; W = Western Hemisphere.' },
+      { id:'s5_9', s:'coordinates', t:2, scratch:'Check 35°S, 140°E on your scratch paper.', q:'An expedition camp is at 35°S, 140°E. Which TWO hemispheres is the camp in?', ch:['Southern and Eastern Hemispheres','Northern and Western Hemispheres','Southern and Western Hemispheres','Northern and Eastern Hemispheres'], ans:'Southern and Eastern Hemispheres', why:'S = Southern Hemisphere; E = Eastern Hemisphere.' },
+      { id:'s5_10', s:'coordinates', t:2, scratch:'Compare distance from 0° Equator: 10°N vs. 40°N vs. 55°S.', q:'Which of these coordinates is CLOSEST to the Equator?', ch:['10°N, 40°W','40°N, 10°W','55°S, 20°E','30°S, 0°'], ans:'10°N, 40°W', why:'The Equator is at 0° latitude, so 10°N is only 10 degrees away (closest).' },
+
+      { id:'s5_11', s:'coordinates', t:3, scratch:'Imaginary line at 0° latitude dividing Northern and Southern Hemispheres = ?', q:'Name the imaginary line at 0° latitude that divides Earth into the Northern and Southern Hemispheres:', accept:['equator','the equator'], display:'Equator', why:'The Equator sits at 0° latitude.' },
+      { id:'s5_12', s:'coordinates', t:3, scratch:'Imaginary line at 0° longitude dividing Eastern and Western Hemispheres = ?', q:'Name the imaginary line at 0° longitude that divides Earth into the Eastern and Western Hemispheres:', accept:['prime meridian','the prime meridian'], display:'Prime Meridian', why:'The Prime Meridian sits at 0° longitude.' },
+      { id:'s5_13', s:'coordinates', t:3, scratch:'Latitude = N/S; Longitude = E/W. Which one measures East or West?', q:'Does LATITUDE or LONGITUDE measure distance East or West of the Prime Meridian? Type one word:', accept:['longitude'], display:'Longitude', why:'Longitude measures how far East or West a location is from the Prime Meridian.' },
+      { id:'s5_14', s:'coordinates', t:3, scratch:'Check the letter "W" in 60° W!', q:'What direction (North, South, East, or West) does 60° W describe?', accept:['west','western'], display:'West', why:'"W" stands for West (60 degrees West of the Prime Meridian).' },
+
+      // ==================== SECTOR 6: U.S. REGIONS, LANDFORMS & CLIMATE (14 Qs) ====================
+      { id:'s6_1', s:'us_geo', t:1, diag:'us_sw', q:'Look at the highlighted yellow region marked "❓" (containing AZ, NM, TX, OK). Which U.S. region is it?', ch:['Southwest','Midwest','Northeast','Southeast'], ans:'Southwest', clue:'Known for deserts, dry climates, warm temperatures—and includes Texas!', why:'Per Mr. James’s study guide, AZ, NM, TX, and OK make up the Southwest region.' },
+      { id:'s6_2', s:'us_geo', t:1, diag:'us_rockies', q:'Look at the tall mountain range in the WESTERN United States marked "❓". Which mountains are these?', ch:['Rocky Mountains','Appalachian Mountains','Great Plains','Grand Canyon'], ans:'Rocky Mountains', clue:'Western U.S. = Rocky Mountains; Eastern U.S. = Appalachian Mountains!', why:'The Rocky Mountains run through the Western United States.' },
+      { id:'s6_3', s:'us_geo', t:1, q:'Which U.S. region is known for farmland, the Great Plains, and the Great Lakes (including Illinois and Ohio)?', ch:['Midwest','Southwest','Northeast','Southeast'], ans:'Midwest', clue:'Heartland of the U.S. with farmland and the Great Lakes!', why:'The Midwest is known for farmland, plains, and the Great Lakes.' },
+      { id:'s6_4', s:'us_geo', t:1, q:'Which ocean borders the EASTERN coast of the United States?', ch:['Atlantic Ocean','Pacific Ocean','Gulf of Mexico','Indian Ocean'], ans:'Atlantic Ocean', clue:'East Coast = Atlantic; West Coast = Pacific!', why:'The Atlantic Ocean borders the East Coast; the Pacific Ocean borders the West Coast.' },
+      { id:'s6_5', s:'us_geo', t:1, q:'Which climate receives very little rainfall and is common in the Southwest?', ch:['Desert climate','Humid climate','Temperate climate','Mountain climate'], ans:'Desert climate', clue:'Hot, dry, and very little rain!', why:'A desert climate receives very little rainfall.' },
+
+      { id:'s6_6', s:'us_geo', t:2, scratch:'Check each state’s region on scratch paper: NY = Northeast, FL = Southeast, TX = Southwest, CA = West, IL = Midwest.', q:'Which state-to-region match is 100% CORRECT?', ch:['Florida → Southeast, and New York → Northeast','Texas → Midwest, and California → Southeast','Illinois → West, and Arizona → Northeast','Ohio → Southwest, and New Mexico → Midwest'], ans:'Florida → Southeast, and New York → Northeast', why:'Florida is in the Southeast (warm, humid) and New York is in the Northeast (historic cities, 4 seasons).' },
+      { id:'s6_7', s:'us_geo', t:2, scratch:'Check: Grand Canyon = Arizona; Appalachian Mtns = Eastern U.S.; Gulf of Mexico = South of U.S.', q:'Which U.S. geographic feature is located in ARIZONA?', ch:['Grand Canyon','Appalachian Mountains','Great Lakes','Atlantic Ocean'], ans:'Grand Canyon', why:'The Grand Canyon is carved by the Colorado River in Arizona (Southwest).' },
+      { id:'s6_8', s:'us_geo', t:2, scratch:'Compare Climate (usual weather over a long period) vs. Weather (short-term today).', q:'What type of climate would an explorer experience high up in the Rocky Mountains, and WHY?', ch:['Mountain climate; temperatures are cooler at higher elevations.','Humid climate; mountains always sit next to warm beaches.','Desert climate; mountains have zero snow.','Tropical climate; elevation makes air hotter.'], ans:'Mountain climate; temperatures are cooler at higher elevations.', why:'Higher elevations have cooler temperatures, creating a Mountain climate.' },
+      { id:'s6_9', s:'us_geo', t:2, scratch:'Think about why large cities grew near rivers like the Mississippi.', q:'Why are many large cities located near major RIVERS?', ch:['Rivers provide fresh water, transportation routes for ships, and trade connections.','Rivers prevent all rainfall in the area.','Rivers are made of salt water for oceans.','Rivers only exist in the West region.'], ans:'Rivers provide fresh water, transportation routes for ships, and trade connections.', why:'Rivers supply fresh water, fertile land, and easy transportation/trade routes.' },
+      { id:'s6_10', s:'us_geo', t:2, scratch:'Match the 4 climates: Desert (dry), Humid (moist air), Temperate (4 seasons), Mountain (cool high elevation).', q:'Which U.S. region is especially known for warm, HUMID climates, beaches, and forests?', ch:['Southeast','Southwest','Midwest','Arctic'], ans:'Southeast', why:'The Southeast is known for warm weather, humid climates, beaches, and forests.' },
+
+      { id:'s6_11', s:'us_geo', t:3, scratch:'Per Mr. James’s study guide: AZ, NM, TX, OK belong to which region?', q:'According to Mr. James’s study guide, which of the 5 U.S. regions includes TEXAS and ARIZONA?', accept:['southwest','southwest region','sw','the southwest'], display:'Southwest', why:'Texas, Arizona, New Mexico, and Oklahoma are in the Southwest region.' },
+      { id:'s6_12', s:'us_geo', t:3, scratch:'Western U.S. = Rocky Mountains; Eastern U.S. = ____ Mountains.', q:'Name the mountain range located in the EASTERN United States:', accept:['appalachian','appalachian mountains','appalachians','the appalachian mountains'], display:'Appalachian Mountains', why:'The Appalachian Mountains run along the eastern United States.' },
+      { id:'s6_13', s:'us_geo', t:3, scratch:'East Coast = Atlantic; West Coast = ____ Ocean.', q:'Which ocean borders the WESTERN coast of the United States (California, Oregon, Washington)?', accept:['pacific','pacific ocean','the pacific ocean'], display:'Pacific Ocean', why:'The Pacific Ocean borders the West Coast of the United States.' },
+      { id:'s6_14', s:'us_geo', t:3, scratch:'Jot one reason why people settle near rivers or oceans (water, trade, ships, food, transportation).', q:'Give ONE geographic reason why many large cities grew near rivers or oceans:', fr:'keywords', keywords:['water','trade','ship','boat','transport','food','fish','farm','travel','port','goods','drink'], display:'Fresh water, trade, shipping/transportation, or food', why:'Rivers and oceans provide water, food/fishing, and transportation routes for trade and travel.' }
+    ];
+
+    // =========================================================================
+    // 4. 12 VERIFIED COMMAND OPS LOGIC PUZZLES (6 RADAR SWEEPS + 6 CHRONOS VAULTS)
+    // =========================================================================
+    const LATS = ['40°N', '20°N', '10°N', '10°S', '20°S', '40°S'];
+    const LONS = ['60°W', '40°W', '20°W', '20°E', '40°E', '60°E'];
+
+    const COMMAND_OPS = [
+      // #1 (Unlocked at start) - Radar Grid Sweep
+      { id:1, type:'radar', name:'Op #1: Lost Shipwreck', target:[1, 1], // 20°N, 40°W
+        clues:[
+          '1. The shipwreck lies in the Northern Hemisphere and the Western Hemisphere.',
+          '2. It is NOT on the 40°N line and NOT closest to the Equator (10°N).',
+          '3. Its longitude is halfway between 60°W and 20°W.'
+        ],
+        hint:'Northern + not 40°N + not 10°N = 20°N! Halfway between 60°W and 20°W is 40°W.' },
+
+      // #2 (Unlocked at start) - Chronos Vault Lockpick
+      { id:2, type:'chronos', name:'Op #2: Temple Seal',
+        cards:[
+          { id:'a', name:'Bronze Dagger', clue:'Made 200 years BEFORE 150 BCE (350 BCE)', year:-350 },
+          { id:'b', name:'Clay Lamp', clue:'Made in 150 BCE', year:-150 },
+          { id:'c', name:'Silver Coin', clue:'Made in 50 CE', year:50 },
+          { id:'d', name:'Iron Compass', clue:'Made 300 years AFTER 50 CE (350 CE)', year:350 }
+        ],
+        hint:'BCE counts backward! 350 BCE is oldest, then 150 BCE, then 50 CE, then 350 CE.' },
+
+      // #3 - Radar
+      { id:3, type:'radar', name:'Op #3: Southern Reef', target:[4, 4], // 20°S, 40°E
+        clues:[
+          '1. The reef is located South of the Equator and East of the Prime Meridian.',
+          '2. It is farther from the Equator than 10°S, but closer than 40°S.',
+          '3. Its longitude is 20 degrees West of 60°E.'
+        ],
+        hint:'South + between 10°S and 40°S = 20°S. 20° West of 60°E is 40°E!' },
+
+      // #4 - Chronos
+      { id:4, type:'chronos', name:'Op #4: Pharaoh’s Scroll',
+        cards:[
+          { id:'a', name:'Papyrus Map', clue:'Written in 500 BCE', year:-500 },
+          { id:'b', name:'Gold Scarab', clue:'Made 300 years AFTER 500 BCE (200 BCE)', year:-200 },
+          { id:'c', name:'Glass Vial', clue:'Made in 1 BCE (just before 1 CE)', year:-1 },
+          { id:'d', name:'Stone Tablet', clue:'Carved in 120 CE', year:120 }
+        ],
+        hint:'300 years after 500 BCE brings you closer to year 1 → 200 BCE! Then 1 BCE, then 120 CE.' },
+
+      // #5 - Radar
+      { id:5, type:'radar', name:'Op #5: Equatorial Signal', target:[2, 3], // 10°N, 20°E
+        clues:[
+          '1. The beacon is in the Northern and Eastern Hemispheres.',
+          '2. It sits on the latitude line CLOSEST to the Equator.',
+          '3. It sits on the longitude line CLOSEST to the Prime Meridian.'
+        ],
+        hint:'Closest Northern latitude to 0° = 10°N; closest Eastern longitude to 0° = 20°E.' },
+
+      // #6 - Chronos
+      { id:6, type:'chronos', name:'Op #6: Silk Road Chest',
+        cards:[
+          { id:'a', name:'Jade Ring', clue:'Carved in 400 BCE', year:-400 },
+          { id:'b', name:'Brass Scale', clue:'Made in 100 BCE', year:-100 },
+          { id:'c', name:'Silk Banner', clue:'Woven in 1 CE (right after 1 BCE)', year:1 },
+          { id:'d', name:'Porcelain Vase', clue:'Painted in 650 CE', year:650 },
+          { id:'e', name:'Star Chart', clue:'Drawn 200 years AFTER 650 CE (850 CE)', year:850 }
+        ],
+        hint:'Order: 400 BCE → 100 BCE → 1 CE → 650 CE → 850 CE.' },
+
+      // #7 - Radar
+      { id:7, type:'radar', name:'Op #7: Polar Outpost', target:[0, 5], // 40°N, 60°E
+        clues:[
+          '1. The outpost is as far North as this grid goes.',
+          '2. It is in the Eastern Hemisphere.',
+          '3. It is as far East from the Prime Meridian as possible on this grid.'
+        ],
+        hint:'Farthest North = 40°N; farthest East = 60°E (top-right corner!).' },
+
+      // #8 - Chronos
+      { id:8, type:'chronos', name:'Op #8: Roman Vault',
+        cards:[
+          { id:'a', name:'Bronze Shield', clue:'Forged 150 years OLDER than 200 BCE (350 BCE)', year:-350 },
+          { id:'b', name:'Marble Bust', clue:'Sculpted in 200 BCE', year:-200 },
+          { id:'c', name:'Roman Coin', clue:'Minted in 44 BCE', year:-44 },
+          { id:'d', name:'Mosaic Tile', clue:'Laid in 79 CE', year:79 }
+        ],
+        hint:'150 years older than 200 BCE = 350 BCE! Then 200 BCE → 44 BCE → 79 CE.' },
+
+      // #9 - Radar
+      { id:9, type:'radar', name:'Op #9: Deep Trench', target:[5, 0], // 40°S, 60°W
+        clues:[
+          '1. The trench lies in the Southern and Western Hemispheres.',
+          '2. It is farthest from the Equator on this grid.',
+          '3. It is farthest from the Prime Meridian on this grid.'
+        ],
+        hint:'Farthest South = 40°S; farthest West = 60°W (bottom-left corner!).' },
+
+      // #10 - Chronos
+      { id:10, type:'chronos', name:'Op #10: Viking Hoard',
+        cards:[
+          { id:'a', name:'Amber Bead', clue:'Carved in 700 BCE', year:-700 },
+          { id:'b', name:'Iron Spear', clue:'Forged in 250 BCE', year:-250 },
+          { id:'c', name:'Runestone', clue:'Inscribed in 400 CE', year:400 },
+          { id:'d', name:'Longship Model', clue:'Built 450 years AFTER 400 CE (850 CE)', year:850 }
+        ],
+        hint:'700 BCE → 250 BCE → 400 CE → 850 CE.' },
+
+      // #11 - Radar
+      { id:11, type:'radar', name:'Op #11: Monsoon Buoy', target:[3, 2], // 10°S, 20°W
+        clues:[
+          '1. The buoy is just South of the Equator (10° away).',
+          '2. It is in the Western Hemisphere.',
+          '3. It is 40 degrees East of 60°W.'
+        ],
+        hint:'10° South of Equator = 10°S. Moving 40° East from 60°W lands on 20°W!' },
+
+      // #12 - Chronos
+      { id:12, type:'chronos', name:'Op #12: Grand Archive',
+        cards:[
+          { id:'a', name:'Obsidian Blade', clue:'Made in 1000 BCE', year:-1000 },
+          { id:'b', name:'Terracotta Pot', clue:'Made 500 years AFTER 1000 BCE (500 BCE)', year:-500 },
+          { id:'c', name:'Cedar Scroll', clue:'Written in 25 BCE', year:-25 },
+          { id:'d', name:'Brass Astrolabe', clue:'Built in 150 CE', year:150 },
+          { id:'e', name:'World Atlas', clue:'Printed in 1570 CE', year:1570 }
+        ],
+        hint:'1000 BCE → 500 BCE → 25 BCE → 150 CE → 1570 CE.' }
+    ];
+
+    // =========================================================================
+    // 5. 18 COLLECTIBLE EXPEDITION ARTIFACTS (INLINE SVG)
+    // =========================================================================
+    function mkArt(body) {
+      return `<svg viewBox="0 0 64 64" width="54" height="54">${body}</svg>`;
+    }
+    const ARTIFACTS = [
+      { id:'a1', name:'Brass Astrolabe', tag:'Coordinates', fact:'Ancient navigators used astrolabes to measure latitude from the stars.', svg:mkArt('<circle cx="32" cy="34" r="20" fill="#1e293b" stroke="#fbbf24" stroke-width="3.5"/><circle cx="32" cy="34" r="10" fill="none" stroke="#14b8a6" stroke-width="2"/><line x1="16" y1="34" x2="48" y2="34" stroke="#fbbf24" stroke-width="2.5"/><circle cx="32" cy="10" r="4" fill="none" stroke="#fbbf24" stroke-width="2.5"/>') },
+      { id:'a2', name:'Ancient Roman Coin', tag:'Primary Source', fact:'Original coins are primary sources showing rulers and dates from the past.', svg:mkArt('<circle cx="32" cy="32" r="20" fill="#d97706" stroke="#fde68a" stroke-width="3"/><circle cx="32" cy="32" r="14" fill="none" stroke="#78350f" stroke-width="2" stroke-dasharray="4 3"/><text x="32" y="38" text-anchor="middle" fill="#fef3c7" font-size="14" font-weight="900">XC</text>') },
+      { id:'a3', name:'Stone Arrowhead', tag:'Archaeology', fact:'Shaped by early Indigenous peoples, arrowheads are classic artifacts.', svg:mkArt('<polygon points="32,8 50,46 36,42 32,56 28,42 14,46" fill="#94a3b8" stroke="#f8fafc" stroke-width="2" stroke-linejoin="round"/>') },
+      { id:'a4', name:'Surveyor’s Compass', tag:'Toolbox', fact:'Archaeologists use compasses to record exact N/S/E/W site directions.', svg:mkArt('<circle cx="32" cy="32" r="21" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/><polygon points="32,14 27,32 37,32" fill="#ef4444"/><polygon points="32,50 27,32 37,32" fill="#e2e8f0"/>') },
+      { id:'a5', name:'Field Trowel', tag:'Toolbox', fact:'A trowel carefully removes small layers of dirt without harming artifacts.', svg:mkArt('<polygon points="32,10 46,34 32,40 18,34" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><rect x="29" y="40" width="6" height="16" rx="2" fill="#b45309"/>') },
+      { id:'a6', name:'Ammonite Fossil', tag:'Paleontology', fact:'Paleontologists study fossils to learn about ancient sea and land life.', svg:mkArt('<circle cx="32" cy="32" r="20" fill="#d97706" stroke="#fef3c7" stroke-width="2.5"/><path d="M32 32 m-12 0 a12 12 0 1 0 24 0 a8 8 0 1 0 -16 0 a4 4 0 1 0 8 0" fill="none" stroke="#451a03" stroke-width="3"/>') },
+      { id:'a7', name:'Maritime Sextant', tag:'Coordinates', fact:'Sailors measured angles to the sun and horizon to find their coordinates.', svg:mkArt('<path d="M16 46 L32 14 L48 46 Q32 54 16 46 Z" fill="none" stroke="#fbbf24" stroke-width="3.5"/><line x1="32" y1="14" x2="32" y2="50" stroke="#14b8a6" stroke-width="2.5"/>') },
+      { id:'a8', name:'Colonial Letter', tag:'Primary Source', fact:'Handwritten letters from the past give firsthand insight into daily life.', svg:mkArt('<rect x="14" y="12" width="36" height="40" rx="4" fill="#fefcf3" stroke="#b45309" stroke-width="2.5"/><line x1="20" y1="22" x2="44" y2="22" stroke="#92400e" stroke-width="2"/><line x1="20" y1="30" x2="44" y2="30" stroke="#92400e" stroke-width="2"/><circle cx="42" cy="42" r="5" fill="#dc2626"/>') },
+      { id:'a9', name:'Southwest Clay Pot', tag:'Southwest', fact:'Ancient pottery in the Southwest reveals how desert communities stored water.', svg:mkArt('<ellipse cx="32" cy="38" rx="18" ry="16" fill="#c2410c" stroke="#fed7aa" stroke-width="2.5"/><rect x="24" y="14" width="16" height="10" rx="3" fill="#c2410c" stroke="#fed7aa" stroke-width="2"/><polyline points="18,38 25,32 32,38 39,32 46,38" fill="none" stroke="#fef3c7" stroke-width="2.5"/>') },
+      { id:'a10', name:'Great Lakes Beacon', tag:'Midwest', fact:'Five massive freshwater lakes border the Midwest and Northeast.', svg:mkArt('<polygon points="24,54 28,22 36,22 40,54" fill="#f8fafc" stroke="#334155" stroke-width="2"/><rect x="26" y="14" width="12" height="8" fill="#fbbf24"/><polygon points="26,18 10,12 10,24" fill="#fde047" opacity="0.5"/><polygon points="38,18 54,12 54,24" fill="#fde047" opacity="0.5"/>') },
+      { id:'a11', name:'Rocky Peak Pickaxe', tag:'West', fact:'The Rocky Mountains stretch across the Western United States.', svg:mkArt('<line x1="32" y1="18" x2="32" y2="54" stroke="#b45309" stroke-width="5" stroke-linecap="round"/><path d="M12 24 Q32 10 52 24" fill="none" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>') },
+      { id:'a12', name:'Appalachian Lantern', tag:'Northeast', fact:'The Appalachian Mountains are the ancient mountain range of the East.', svg:mkArt('<rect x="20" y="22" width="24" height="28" rx="4" fill="#fef08a" stroke="#d97706" stroke-width="3"/><path d="M22 22 Q32 8 42 22" fill="none" stroke="#94a3b8" stroke-width="3"/>') },
+      { id:'a13', name:'Steamboat Wheel', tag:'Mississippi', fact:'Cities boomed along the Mississippi River thanks to steamboat trade.', svg:mkArt('<circle cx="32" cy="32" r="16" fill="none" stroke="#b45309" stroke-width="4"/><line x1="32" y1="10" x2="32" y2="54" stroke="#f59e0b" stroke-width="3"/><line x1="10" y1="32" x2="54" y2="32" stroke="#f59e0b" stroke-width="3"/><circle cx="32" cy="32" r="5" fill="#fbbf24"/>') },
+      { id:'a14', name:'Brass Protractor', tag:'Toolbox', fact:'Archaeologists use protractors to measure angles of walls and trenches.', svg:mkArt('<path d="M12 46 A20 20 0 0 1 52 46 Z" fill="rgba(251,191,36,0.25)" stroke="#fbbf24" stroke-width="3"/><line x1="32" y1="46" x2="32" y2="26" stroke="#fbbf24" stroke-width="2"/>') },
+      { id:'a15', name:'Chronos Hourglass', tag:'Timelines', fact:'BCE counts backward toward year 1, and CE counts forward—with no year 0!', svg:mkArt('<rect x="18" y="10" width="28" height="4" rx="2" fill="#fbbf24"/><rect x="18" y="50" width="28" height="4" rx="2" fill="#fbbf24"/><polygon points="20,14 44,14 32,32" fill="#38bdf8" opacity="0.45"/><polygon points="32,32 44,50 20,50" fill="#fbbf24" opacity="0.8"/>') },
+      { id:'a16', name:'Canyon Strata Core', tag:'Grand Canyon', fact:'The Colorado River carved Arizona’s Grand Canyon over millions of years.', svg:mkArt('<rect x="18" y="12" width="28" height="10" fill="#ef4444"/><rect x="18" y="22" width="28" height="10" fill="#f97316"/><rect x="18" y="32" width="28" height="10" fill="#fbbf24"/><rect x="18" y="42" width="28" height="10" fill="#b45309"/>') },
+      { id:'a17', name:'Trade Ledger Book', tag:'Human Atlas', fact:'Economic goods are products people make, buy, sell, or trade.', svg:mkArt('<rect x="16" y="10" width="32" height="44" rx="4" fill="#065f46" stroke="#fbbf24" stroke-width="2.5"/><line x1="23" y1="10" x2="23" y2="54" stroke="#fbbf24" stroke-width="2"/>') },
+      { id:'a18', name:'Commander’s Seal', tag:'Grand Atlas', fact:'Awarded to elite cartographers who master all 6 Expedition Sectors!', svg:mkArt('<polygon points="32,6 39,23 57,23 43,34 48,52 32,41 16,52 21,34 7,23 25,23" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/>') }
+    ];
+
+    // =========================================================================
+    // 6. PURE LOCALSTORAGE STATE (`atlas_expedition_v1`)
+    // =========================================================================
+    const STORE_KEY = 'atlas_expedition_v1';
+    let state = {
+      rating: 800,
+      streak: 0,
+      unlockedArtifacts: 0,
+      unlockedOps: 2, // Ops #1 & #2 unlocked right away!
+      solvedOps: [],
+      sectors: {},
+      missLog: [],
+      champBest: null,
+      champPassed: false,
+      settings: { sprintLen: 4, requirePaper: true, unlockAllOps: false, unlockChampEarly: false, muted: false }
+    };
+
+    function initSectors() {
+      SECTORS.forEach(s => {
+        if (!state.sectors[s.id]) state.sectors[s.id] = { tier: 1, stars: 0, secured: false };
+      });
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed, settings: { ...state.settings, ...(parsed.settings || {}) } };
+        }
+      } catch (e) {}
+      if (!state.unlockedOps || state.unlockedOps < 2) state.unlockedOps = 2;
+      initSectors();
+    }
+
+    function saveState(refresh = true) {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (refresh) renderAll();
+    }
+
+    function getMult() {
+      if (state.streak >= 6) return 2.0;
+      if (state.streak >= 4) return 1.5;
+      if (state.streak >= 2) return 1.25;
+      return 1.0;
+    }
+
+    function securedCount() {
+      return SECTORS.filter(s => state.sectors[s.id].secured).length;
+    }
+
+    // =========================================================================
+    // 7. NAVIGATION & HUD
+    // =========================================================================
+    let activeTab = 'sectors';
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+    }
+
+    function toggleSound() {
+      state.settings.muted = !state.settings.muted;
+      saveState(true);
+      if (!state.settings.muted) SFX.click();
+    }
+
+    function switchTab(tab) {
+      SFX.click();
+      stopChampTimer();
+      activeTab = tab;
+      document.getElementById('view-quiz').classList.add('hidden');
+      document.getElementById('main-nav').classList.remove('hidden');
+      ['sectors', 'ops', 'map'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
+      });
+      if (tab === 'sectors') renderSectors();
+      if (tab === 'ops') renderOpsView();
+      if (tab === 'map') renderStrategyMap();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderAll() {
+      document.getElementById('hud-rating').textContent = `⭐ ${state.rating}`;
+      document.getElementById('hud-streak').textContent = `🔥 ${getMult()}x`;
+      document.getElementById('hud-sectors').textContent = `🗺️ ${securedCount()}/6`;
+      document.getElementById('hud-arts').textContent = `🏛️ ${state.unlockedArtifacts}/18`;
+      document.getElementById('hud-ops').textContent = `🧭 ${state.solvedOps.length}/12`;
+      document.getElementById('btn-sound').textContent = state.settings.muted ? '🔇' : '🔊';
+      if (activeTab === 'sectors') renderSectors();
+      if (activeTab === 'ops') renderOpsView();
+      if (activeTab === 'map') renderStrategyMap();
+    }
+
+    function renderSectors() {
+      const sCount = securedCount();
+      const champOpen = sCount === 6 || state.settings.unlockChampEarly;
+      const cb = document.getElementById('champ-banner');
+      cb.innerHTML = `
+        <div>
+          <div style="font-weight:900;font-size:1.04rem;color:var(--gold-hi);">
+            🏆 Grand Finale: World Atlas Championship (${sCount}/6 Sectors Secured)
+          </div>
+          <div style="font-size:0.8rem;color:#fde68a;font-weight:600;">
+            ${champOpen
+              ? `12-Question Midterm Simulation (2 per sector, Tier 2 & 3). ${state.champBest !== null ? `Best Score: ${state.champBest}/12` : 'Score 10/12 (85%+) to earn your Commander Certificate!'}`
+              : 'Secure all 6 Mission Sectors to unlock the timed 12-question World Atlas Championship & Commander Certificate!'}
+          </div>
+        </div>
+        <button class="btn ${champOpen ? 'btn-gold' : 'btn-slate'}" ${champOpen ? '' : 'disabled'} onclick="startChampionship()">
+          ${champOpen ? '🏆 Launch Championship' : `🔒 Secure All 6 (${sCount}/6)`}
+        </button>
+      `;
+
+      const grid = document.getElementById('sectors-grid');
+      grid.innerHTML = '';
+      SECTORS.forEach(sec => {
+        const ss = state.sectors[sec.id];
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `sector-card ${ss.secured ? 'is-secured' : ''}`;
+        card.onclick = () => {
+          SFX.click();
+          if (ss.secured) showToast(`Review Mode: ${sec.name} (Sector Secured!)`);
+          startSectorSprint(sec.id);
+        };
+
+        const tierCells = [1, 2, 3].map(t => {
+          const done = ss.secured || ss.tier > t;
+          const act = !ss.secured && ss.tier === t;
+          const lbl = t === 1 ? 'T1 Recon' : (t === 2 ? 'T2 Paper' : 'T3 Exam');
+          const sub = done ? '✅ 2/2' : (act ? `⭐ ${ss.stars}/2` : '🔒 0/2');
+          return `<div class="tier-cell ${done ? 'done' : (act ? 'active' : '')}">${lbl}<br>${sub}</div>`;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="s-head">
+            <div class="s-icon">${sec.icon}</div>
+            ${ss.secured ? `<span class="secured-stamp">🔒 ✅ SECTOR SECURED</span>` : `<span class="s-tag">${sec.tag}</span>`}
+          </div>
+          <div>
+            <div class="s-title">${sec.name}</div>
+            <div class="s-desc">${sec.desc}</div>
+            <div class="tier-row">${tierCells}</div>
+          </div>
+          <div class="s-foot">
+            <span style="color:var(--muted);">${ss.secured ? 'Optional Review Mode' : `Tier ${ss.tier} • Need ${2 - ss.stars} ⭐`}</span>
+            <span style="color:var(--gold-hi);">${ss.secured ? 'Replay →' : 'Deploy →'}</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 8. 3-TIER SPRINT & WORLD ATLAS CHAMPIONSHIP ENGINE
+    // =========================================================================
+    let quiz = { isChamp: false, queue: [], idx: 0, ratingWon: 0, indepWins: 0, champScore: 0, sectorBreakdown: {} };
+    let qCtx = { q: null, usedClue: false, missed: false, paperDone: false, orderPicked: [] };
+    let champTimerId = null, champSec = 0;
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pickSectorQ(secId, usedIds) {
+      const ss = state.sectors[secId];
+      const tier = ss.secured ? 3 : ss.tier;
+      let pool = QUESTIONS.filter(q => q.s === secId && q.t === tier && !usedIds.includes(q.id));
+      if (pool.length === 0) pool = QUESTIONS.filter(q => q.s === secId && q.t === tier);
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function startSectorSprint(secId) {
+      const used = [], queue = [];
+      for (let i = 0; i < state.settings.sprintLen; i++) {
+        const q = pickSectorQ(secId, used);
+        used.push(q.id); queue.push(q);
+      }
+      launchQuiz(false, queue);
+    }
+
+    function startMixedSprint() {
+      SFX.click();
+      const unm = SECTORS.filter(s => !state.sectors[s.id].secured);
+      const poolS = unm.length > 0 ? unm : SECTORS;
+      const used = [], queue = [];
+      for (let i = 0; i < state.settings.sprintLen; i++) {
+        const sec = poolS[Math.floor(Math.random() * poolS.length)];
+        const q = pickSectorQ(sec.id, used);
+        used.push(q.id); queue.push(q);
+      }
+      launchQuiz(false, queue);
+    }
+
+    function startChampionship() {
+      SFX.fanfare();
+      const queue = [];
+      const bd = {};
+      SECTORS.forEach(sec => {
+        bd[sec.id] = { ok: 0, total: 2 };
+        const t2 = shuffle(QUESTIONS.filter(q => q.s === sec.id && q.t === 2))[0];
+        const t3 = shuffle(QUESTIONS.filter(q => q.s === sec.id && q.t === 3))[0];
+        if (t2) queue.push(t2);
+        if (t3) queue.push(t3);
+      });
+      launchQuiz(true, shuffle(queue), bd);
+    }
+
+    function stopChampTimer() {
+      if (champTimerId) { clearInterval(champTimerId); champTimerId = null; }
+      document.getElementById('champ-timer').classList.add('hidden');
+    }
+
+    function launchQuiz(isChamp, queue, bd = {}) {
+      stopChampTimer();
+      quiz = { isChamp, queue, idx: 0, ratingWon: 0, indepWins: 0, champScore: 0, sectorBreakdown: bd };
+      document.getElementById('main-nav').classList.add('hidden');
+      ['sectors', 'ops', 'map'].forEach(t => document.getElementById(`view-${t}`).classList.add('hidden'));
+      document.getElementById('view-quiz').classList.remove('hidden');
+
+      if (isChamp) {
+        champSec = 0;
+        const tEl = document.getElementById('champ-timer');
+        tEl.textContent = '⏱️ 00:00';
+        tEl.classList.remove('hidden');
+        champTimerId = setInterval(() => {
+          champSec += 1;
+          const m = String(Math.floor(champSec / 60)).padStart(2, '0');
+          const s = String(champSec % 60).padStart(2, '0');
+          tEl.textContent = `⏱️ ${m}:${s}`;
+        }, 1000);
+      }
+
+      loadQuizQuestion(queue[0]);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function exitQuiz() { switchTab('sectors'); }
+
+    function loadQuizQuestion(q) {
+      qCtx = { q, usedClue: false, missed: false, paperDone: false, orderPicked: [] };
+      const sObj = SECTORS.find(x => x.id === q.s);
+      const card = document.getElementById('q-card');
+      card.className = `q-card ${q.t === 2 ? 'tier-2' : (q.t === 3 ? 'tier-3' : '')}`;
+
+      document.getElementById('exam-ribbon').classList.toggle('hidden', q.t !== 3);
+      document.getElementById('quiz-hdr').textContent = quiz.isChamp ? '🏆 World Atlas Championship' : `${sObj.icon} ${sObj.name}`;
+      document.getElementById('quiz-count').textContent = `Question ${quiz.idx + 1} of ${quiz.queue.length}`;
+      document.getElementById('quiz-prog').style.width = `${((quiz.idx + 1) / quiz.queue.length) * 100}%`;
+
+      const tLbl = ['', 'Tier 1 • Recon Briefing', 'Tier 2 • Field Journal', 'Tier 3 • Exam Mode'];
+      document.getElementById('q-pill').textContent = `${sObj.icon} ${sObj.name.split(':')[0]} • ${tLbl[q.t]}`;
+      document.getElementById('q-mult-pill').textContent = `Multiplier: ${getMult()}x`;
+
+      const diag = document.getElementById('q-diagram');
+      if (q.diag && DIAGRAMS[q.diag]) {
+        diag.innerHTML = DIAGRAMS[q.diag];
+        diag.classList.remove('hidden');
+      } else {
+        diag.innerHTML = ''; diag.classList.add('hidden');
+      }
+
+      document.getElementById('q-prompt').textContent = q.q;
+
+      const needPaper = state.settings.requirePaper && (q.t === 2 || q.t === 3) && !quiz.isChamp;
+      const pBox = document.getElementById('paper-box');
+      if ((q.t === 2 || q.t === 3) && !quiz.isChamp) {
+        pBox.classList.remove('hidden');
+        pBox.classList.remove('checked');
+        document.getElementById('paper-text').textContent = q.scratch || 'Work out your answer on scratch paper before locking it in.';
+        const btn = document.getElementById('btn-paper');
+        btn.className = 'btn btn-gold';
+        btn.textContent = '✏️ I sketched/worked it on my scratch paper!';
+      } else {
+        pBox.classList.add('hidden');
+      }
+
+      document.getElementById('tools-row').classList.toggle('hidden', q.t !== 1);
+      document.getElementById('clue-box').classList.add('hidden');
+      document.getElementById('debrief-box').classList.add('hidden');
+      document.getElementById('feedback-bar').classList.add('hidden');
+
+      const grid = document.getElementById('choices-grid');
+      const frWrap = document.getElementById('fr-wrap');
+
+      if (q.t === 3) {
+        grid.classList.add('hidden');
+        frWrap.classList.remove('hidden');
+        frWrap.classList.toggle('locked', needPaper);
+        document.getElementById('btn-fr-submit').classList.remove('hidden');
+
+        if (q.fr === 'order') {
+          document.getElementById('fr-text-mode').classList.add('hidden');
+          document.getElementById('fr-order-mode').classList.remove('hidden');
+          qCtx.orderShuffled = shuffle(q.items);
+          renderOrderUI();
+        } else {
+          document.getElementById('fr-order-mode').classList.add('hidden');
+          document.getElementById('fr-text-mode').classList.remove('hidden');
+          document.getElementById('quick-chips').classList.toggle('hidden', !(q.s === 'timelines' || q.s === 'coordinates'));
+          document.getElementById('fr-inp').value = '';
+        }
+      } else {
+        frWrap.classList.add('hidden');
+        grid.classList.remove('hidden');
+        grid.classList.toggle('locked', needPaper);
+        grid.innerHTML = '';
+        shuffle(q.ch).forEach(txt => {
+          const row = document.createElement('div');
+          row.className = 'choice-row';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-btn';
+          btn.innerHTML = `<span class="c-lbl">${txt}</span>`;
+          btn.onclick = () => handleMCQ(row, btn, txt);
+          row.appendChild(btn);
+
+          if (q.t === 1) {
+            const xBtn = document.createElement('button');
+            xBtn.type = 'button';
+            xBtn.className = 'choice-x'; xBtn.textContent = '✕'; xBtn.title = 'Cross out';
+            xBtn.onclick = (e) => { e.stopPropagation(); if (!btn.disabled) { SFX.click(); row.classList.toggle('c-crossed'); } };
+            row.appendChild(xBtn);
+          }
+          grid.appendChild(row);
+        });
+      }
+    }
+
+    function renderOrderUI() {
+      const q = qCtx.q;
+      const slots = document.getElementById('fr-order-slots');
+      const pool = document.getElementById('fr-order-pool');
+      slots.innerHTML = ''; pool.innerHTML = '';
+
+      for (let i = 0; i < q.items.length; i++) {
+        const val = qCtx.orderPicked[i];
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `order-slot ${val ? 'filled' : ''}`;
+        b.textContent = val ? `${i + 1}. ${val}` : `Slot ${i + 1}`;
+        if (val) b.onclick = () => { SFX.click(); qCtx.orderPicked.splice(i, 1); renderOrderUI(); };
+        slots.appendChild(b);
+      }
+
+      qCtx.orderShuffled.forEach(item => {
+        const used = qCtx.orderPicked.includes(item);
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'order-chip';
+        b.disabled = used;
+        b.textContent = item;
+        b.onclick = () => { SFX.click(); qCtx.orderPicked.push(item); renderOrderUI(); };
+        pool.appendChild(b);
+      });
+    }
+
+    function confirmPaper() {
+      SFX.click();
+      qCtx.paperDone = true;
+      document.getElementById('paper-box').classList.add('checked');
+      const btn = document.getElementById('btn-paper');
+      btn.className = 'btn btn-emerald';
+      btn.textContent = '✅ Field Paper Logged!';
+      document.getElementById('choices-grid').classList.remove('locked');
+      document.getElementById('fr-wrap').classList.remove('locked');
+    }
+
+    function showClue() {
+      SFX.click();
+      if (!qCtx.usedClue) {
+        qCtx.usedClue = true;
+        state.streak = 0;
+        logMiss(qCtx.q, 'Used Field Intel Clue', qCtx.q.ans);
+        saveState(false);
+        document.getElementById('hud-streak').textContent = '🔥 1.0x';
+      }
+      const box = document.getElementById('clue-box');
+      box.textContent = `💡 Field Intel Clue: ${qCtx.q.clue}`;
+      box.classList.remove('hidden');
+    }
+
+    function insertChip(txt) {
+      SFX.click();
+      const inp = document.getElementById('fr-inp');
+      inp.value += txt;
+      inp.focus();
+    }
+
+    function levenshtein(a, b) {
+      const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+      for (let i = 0; i <= a.length; i++) dp[i][0] = i;
+      for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+      for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+          dp[i][j] = Math.min(dp[i-1][j]+1, dp[i][j-1]+1, dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+        }
+      }
+      return dp[a.length][b.length];
+    }
+
+    function submitFreeResponse() {
+      const q = qCtx.q;
+      let isCorrect = false;
+      let studentDisp = '';
+
+      if (q.fr === 'order') {
+        if (qCtx.orderPicked.length < q.items.length) { showToast('Fill all timeline slots first!'); return; }
+        studentDisp = qCtx.orderPicked.join(' → ');
+        isCorrect = q.items.every((val, i) => qCtx.orderPicked[i] === val);
+      } else {
+        const raw = (document.getElementById('fr-inp').value || '').trim();
+        if (!raw) { showToast('Type your answer first!'); return; }
+        studentDisp = raw;
+        const clean = raw.toLowerCase().replace(/[.,!?]+$/g, '').replace(/\s+/g, ' ').trim();
+        if (q.fr === 'keywords') {
+          isCorrect = q.keywords.some(k => clean.includes(k));
+        } else {
+          isCorrect = q.accept.some(a => clean === a || (a.length >= 5 && !a.includes(' ') && levenshtein(clean, a) <= 1));
+        }
+      }
+
+      document.getElementById('btn-fr-submit').classList.add('hidden');
+      if (isCorrect) {
+        SFX.ok();
+        handleWin(q, true);
+      } else {
+        SFX.err();
+        state.streak = 0;
+        logMiss(q, `Submitted "${studentDisp}"`, q.display);
+        saveState(false);
+        showDebrief(studentDisp, q.display, q.why);
+      }
+    }
+
+    function handleMCQ(row, btn, tapped) {
+      if (btn.disabled) return;
+      const q = qCtx.q;
+      if (tapped === q.ans) {
+        document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+        row.classList.remove('c-crossed');
+        row.classList.add('c-correct', 'c-locked');
+        SFX.ok();
+        handleWin(q, !qCtx.usedClue && !qCtx.missed);
+      } else {
+        SFX.err();
+        btn.disabled = true;
+        row.classList.add('c-wrong', 'c-locked', 'shake');
+        if (!qCtx.missed) {
+          qCtx.missed = true;
+          state.streak = 0;
+          logMiss(q, `Picked "${tapped}"`, q.ans);
+          saveState(false);
+          document.getElementById('hud-streak').textContent = '🔥 1.0x';
+        }
+        if (quiz.isChamp) {
+          document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+          showDebrief(tapped, q.ans, q.why);
+        } else {
+          const box = document.getElementById('clue-box');
+          box.textContent = `🧭 Debrief Hint: ${q.clue || q.why}`;
+          box.classList.remove('hidden');
+        }
+      }
+    }
+
+    function showDebrief(yours, correct, why) {
+      document.getElementById('db-yours').textContent = `Your answer: ${yours}`;
+      document.getElementById('db-correct').textContent = `Correct answer: ${correct}`;
+      document.getElementById('db-why').textContent = `Why: ${why}`;
+      document.getElementById('debrief-box').classList.remove('hidden');
+    }
+
+    function handleWin(q, independent) {
+      if (quiz.isChamp) {
+        quiz.champScore += 1;
+        if (quiz.sectorBreakdown[q.s]) quiz.sectorBreakdown[q.s].ok += 1;
+        state.rating += 15;
+        saveState(false);
+        document.getElementById('fb-title').textContent = `✅ Target Confirmed! (${quiz.champScore}/${quiz.idx + 1})`;
+        document.getElementById('fb-sub').textContent = '+15 Command Rating';
+        document.getElementById('btn-next').textContent = quiz.idx === quiz.queue.length - 1 ? 'View Championship Results 🏆' : 'Next →';
+        document.getElementById('feedback-bar').classList.remove('hidden');
+        return;
+      }
+
+      const ss = state.sectors[q.s];
+      const add = Math.round((q.t === 3 ? 20 : (q.t === 2 ? 15 : 10)) * (independent ? getMult() : 0.5));
+      state.rating += add;
+      quiz.ratingWon += add;
+
+      let msg = `+${add} Command Rating!`;
+      if (independent) {
+        state.streak += 1;
+        quiz.indepWins += 1;
+        if (!ss.secured) {
+          ss.stars += 1;
+          if (ss.stars >= 2) {
+            if (ss.tier < 3) {
+              ss.tier += 1; ss.stars = 0;
+              msg += ` 🚀 Promoted to Tier ${ss.tier}!`;
+            } else {
+              ss.secured = true; ss.stars = 2;
+              msg += ' 🔒 ✅ SECTOR SECURED!';
+            }
+          } else {
+            msg += ` Independent Star ${ss.stars}/2 in Tier ${ss.tier}.`;
+          }
+        }
+      } else {
+        msg += ' Answer independently on try 1 to earn a Tier Star!';
+      }
+
+      saveState(false);
+      document.getElementById('hud-rating').textContent = `⭐ ${state.rating}`;
+      document.getElementById('hud-streak').textContent = `🔥 ${getMult()}x`;
+      document.getElementById('fb-title').textContent = independent ? 'Target Confirmed! ✨' : 'Correct!';
+      document.getElementById('fb-sub').textContent = msg;
+      document.getElementById('btn-next').textContent = quiz.idx === quiz.queue.length - 1 ? 'Complete Expedition 🏆' : 'Next →';
+      document.getElementById('feedback-bar').classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      SFX.click();
+      if (quiz.idx >= quiz.queue.length - 1) {
+        if (quiz.isChamp) finishChampionship();
+        else finishSprint();
+      } else {
+        quiz.idx += 1;
+        const curS = quiz.queue[quiz.idx].s;
+        if (!quiz.isChamp && !state.sectors[curS].secured && quiz.queue[quiz.idx].t !== state.sectors[curS].tier) {
+          quiz.queue[quiz.idx] = pickSectorQ(curS, quiz.queue.map(x => x.id));
+        }
+        loadQuizQuestion(quiz.queue[quiz.idx]);
+      }
+    }
+
+    function finishSprint() {
+      let newArt = null, newOp = null;
+      if (state.unlockedArtifacts < ARTIFACTS.length) {
+        state.unlockedArtifacts += 1;
+        newArt = ARTIFACTS[state.unlockedArtifacts - 1];
+      }
+      if (state.unlockedOps < COMMAND_OPS.length) {
+        state.unlockedOps += 1;
+        newOp = COMMAND_OPS[state.unlockedOps - 1];
+      }
+      saveState(true);
+      SFX.fanfare();
+
+      const body = document.getElementById('sprint-modal-body');
+      body.innerHTML = `
+        <div style="font-size:2.8rem;margin-bottom:4px;">🧭</div>
+        <h2 style="font-size:1.5rem;font-weight:900;color:#fff;">Expedition Sprint Complete!</h2>
+        <p style="font-size:0.9rem;color:#cbd5e1;font-weight:700;margin:6px 0 14px;">+${quiz.ratingWon} Command Rating • ${quiz.indepWins} independent first-try wins!</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+          ${newOp ? `<div style="background:#0b1320;border:2px solid var(--teal);border-radius:14px;padding:10px;">
+            <div style="font-size:0.72rem;font-weight:900;color:#5eead4;">🧭 COMMAND OP PUZZLE UNLOCKED!</div>
+            <div style="font-size:1rem;font-weight:900;color:#fff;">${newOp.name}</div>
+          </div>` : ''}
+          ${newArt ? `<div style="background:#0b1320;border:2px solid var(--gold);border-radius:14px;padding:10px;display:flex;align-items:center;justify-content:center;gap:12px;">
+            ${newArt.svg}
+            <div style="text-align:left;">
+              <div style="font-size:0.72rem;font-weight:900;color:var(--gold-hi);">🏛️ ARTIFACT EXCAVATED!</div>
+              <div style="font-size:0.98rem;font-weight:900;color:#fff;">${newArt.name}</div>
+            </div>
+          </div>` : ''}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button class="btn btn-teal" onclick="closeSprintModal('ops')">🧭 Play Command Ops Puzzle</button>
+          <button class="btn btn-gold" onclick="closeSprintModal('map')">🏛️ View Strategy Map &amp; Vault</button>
+          <button class="btn btn-slate" onclick="closeSprintModal('sectors')">🗺️ Back to Mission Sectors</button>
+        </div>
+      `;
+      document.getElementById('sprint-modal').classList.remove('hidden');
+    }
+
+    function finishChampionship() {
+      stopChampTimer();
+      const score = quiz.champScore;
+      const pct = Math.round((score / 12) * 100);
+      if (state.champBest === null || score > state.champBest) state.champBest = score;
+      if (score >= 10) state.champPassed = true;
+      saveState(true);
+      SFX.fanfare();
+
+      const bdHtml = SECTORS.map(sec => {
+        const b = quiz.sectorBreakdown[sec.id] || { ok: 0, total: 2 };
+        return `<div style="display:flex;justify-content:space-between;font-size:0.8rem;padding:4px 8px;background:#0b1320;border-radius:8px;margin-bottom:4px;">
+          <span>${sec.icon} ${sec.name.split(':')[0]}</span>
+          <strong style="color:${b.ok === 2 ? '#34d399' : '#fbbf24'};">${b.ok}/${b.total}</strong>
+        </div>`;
+      }).join('');
+
+      document.getElementById('sprint-modal-body').innerHTML = `
+        <div style="font-size:2.8rem;margin-bottom:4px;">🏆</div>
+        <h2 style="font-size:1.5rem;font-weight:900;color:var(--gold-hi);">World Atlas Championship</h2>
+        <p class="mono" style="font-size:1.15rem;font-weight:900;color:#fff;margin:6px 0;">Score: ${score} / 12 (${pct}%) • Time: ${Math.floor(champSec/60)}m ${champSec%60}s</p>
+        <div style="text-align:left;margin:12px 0;">${bdHtml}</div>
+        ${score >= 10 ? `
+          <div class="cert-card">
+            <div style="font-size:0.7rem;font-weight:900;letter-spacing:0.12em;color:#b45309;text-transform:uppercase;">Official Expedition Credential</div>
+            <h3 style="font-size:1.4rem;margin:4px 0;color:#111827;">Grand Expedition Commander</h3>
+            <p style="font-size:0.86rem;color:#374151;">Awarded for achieving <strong>${score}/12 (${pct}%)</strong> on the 4th Grade Social Studies &amp; Geography Midterm Simulation.</p>
+          </div>
+        ` : '<p style="font-size:0.84rem;color:#cbd5e1;margin-bottom:12px;">Score 10/12 (85%+) to earn your Grand Expedition Commander Certificate!</p>'}
+        <button class="btn btn-gold" style="margin-top:14px;width:100%;" onclick="closeSprintModal('sectors')">Return to Command Hub</button>
+      `;
+      document.getElementById('sprint-modal').classList.remove('hidden');
+    }
+
+    function closeSprintModal(dest) {
+      document.getElementById('sprint-modal').classList.add('hidden');
+      switchTab(dest);
+    }
+
+    function logMiss(q, studentAns, correctAns) {
+      const sObj = SECTORS.find(x => x.id === q.s);
+      state.missLog.unshift({
+        sector: sObj ? sObj.name : q.s,
+        tier: q.t,
+        q: q.q,
+        student: studentAns,
+        correct: correctAns,
+        time: new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+      });
+      if (state.missLog.length > 60) state.missLog.pop();
+    }
+
+    document.getElementById('fr-inp').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !document.getElementById('fr-wrap').classList.contains('locked')) submitFreeResponse();
+    });
+
+    // =========================================================================
+    // 9. COMMAND OPS PUZZLES (6 RADAR GRID SWEEPS + 6 CHRONOS VAULT LOCKPICKS)
+    // =========================================================================
+    let activeOpId = 1;
+    let opState = {}; // per opId
+
+    function ensureOpState(op) {
+      if (!opState[op.id]) {
+        if (op.type === 'radar') {
+          opState[op.id] = { mode: 'probe', marked: [], probed: [], found: false, probesUsed: 0, checkedClues: [], status: 'Use ✕ Mark Out to eliminate cells, or 📍 Launch Sonar Probe to pinpoint the target!', statusKind: '' };
+        } else {
+          opState[op.id] = { slots: [], shuffled: shuffle(op.cards), solved: false, wrongIndices: [], status: 'Tap artifact cards from OLDEST (Slot 1) to MOST RECENT!', statusKind: '' };
+        }
+      }
+      return opState[op.id];
+    }
+
+    function isOpUnlocked(op) {
+      return state.settings.unlockAllOps || op.id <= state.unlockedOps;
+    }
+
+    function renderOpsView() {
+      const unlCount = state.settings.unlockAllOps ? COMMAND_OPS.length : state.unlockedOps;
+      document.getElementById('ops-unlocked-lbl').textContent = `${unlCount} / ${COMMAND_OPS.length} Unlocked`;
+
+      const list = document.getElementById('ops-list');
+      list.innerHTML = '';
+      COMMAND_OPS.forEach(op => {
+        const unl = isOpUnlocked(op);
+        const solved = state.solvedOps.includes(op.id);
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `op-btn ${op.id === activeOpId ? 'active' : ''} ${solved ? 'solved' : ''} ${unl ? '' : 'locked'}`;
+        b.innerHTML = `<div style="font-size:0.7rem;font-weight:900;color:${solved ? '#34d399' : 'var(--gold-hi)'};">${unl ? (solved ? '✅' : (op.type === 'radar' ? '📡' : '⏳')) : '🔒'} ${op.type === 'radar' ? 'Radar' : 'Chronos'}</div>
+                       <div style="font-size:0.8rem;font-weight:800;">${unl ? op.name : `Sprint #${op.id - 2}`}</div>`;
+        if (unl) b.onclick = () => { SFX.click(); activeOpId = op.id; renderOpsView(); };
+        list.appendChild(b);
+      });
+
+      const op = COMMAND_OPS.find(x => x.id === activeOpId);
+      const stage = document.getElementById('ops-stage');
+      if (op.type === 'radar') renderRadarOp(op, stage);
+      else renderChronosOp(op, stage);
+    }
+
+    function renderRadarOp(op, stage) {
+      const st = ensureOpState(op);
+      const solved = state.solvedOps.includes(op.id) || st.found;
+
+      let gridHtml = `<tr><th class="r-hdr">LAT \\ LON</th>${LONS.map((l, c) => `<th class="r-hdr ${c === 2 ? 'pm-line' : ''}">${l}</th>`).join('')}</tr>`;
+      for (let r = 0; r < 6; r++) {
+        gridHtml += `<tr><th class="r-hdr ${r === 2 ? 'eq-line' : ''}">${LATS[r]}</th>`;
+        for (let c = 0; c < 6; c++) {
+          const key = `${r}_${c}`;
+          const isM = st.marked.includes(key);
+          const isP = st.probed.includes(key);
+          const isF = solved && op.target[0] === r && op.target[1] === c;
+          const cls = `radar-cell ${isF ? 'found' : (isP ? 'probed' : (isM ? 'marked' : ''))}`;
+          gridHtml += `<td class="${r === 2 ? 'eq-line' : ''} ${c === 2 ? 'pm-line' : ''}">
+            <button type="button" class="${cls}" onclick="tapRadarCell(${r},${c})">
+              <span>${isF ? '🎯' : (isP ? '📡' : (isM ? '✕' : ''))}</span>
+            </button>
+          </td>`;
+        }
+        gridHtml += '</tr>';
+      }
+
+      stage.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div>
+            <h2 style="font-size:1.18rem;font-weight:900;color:#fff;">📡 ${op.name}</h2>
+            <div style="font-size:0.78rem;color:var(--teal);font-weight:800;">Gold Lines = Equator (0° Lat) &amp; Prime Meridian (0° Lon) • Probes: ${st.probesUsed}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn ${st.mode === 'mark' ? 'btn-gold' : 'btn-slate'}" style="min-height:36px;padding:5px 12px;font-size:0.78rem;" onclick="setRadarMode('mark')">✕ Mark Out</button>
+            <button type="button" class="btn ${st.mode === 'probe' ? 'btn-emerald' : 'btn-slate'}" style="min-height:36px;padding:5px 12px;font-size:0.78rem;" onclick="setRadarMode('probe')">📍 Launch Probe</button>
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          ${op.clues.map((cl, i) => `
+            <button type="button" class="clue-check ${st.checkedClues.includes(i) ? 'done' : ''}" onclick="toggleRadarClue(${i})">
+              <span>${st.checkedClues.includes(i) ? '☑️' : '⬜'}</span><span>${cl}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="radar-scroll"><table class="radar-table">${gridHtml}</table></div>
+        <div class="radar-status ${st.statusKind}">${st.status}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+          <button type="button" class="btn btn-slate" style="min-height:38px;font-size:0.8rem;" onclick="resetCurrentOp()">🔄 Reset Grid</button>
+          <button type="button" class="btn btn-slate" style="min-height:38px;font-size:0.8rem;" onclick="showOpHint()">💡 Radar Hint</button>
+        </div>
+      `;
+    }
+
+    function setRadarMode(m) {
+      SFX.click();
+      const op = COMMAND_OPS.find(x => x.id === activeOpId);
+      ensureOpState(op).mode = m;
+      renderOpsView();
+    }
+
+    function toggleRadarClue(idx) {
+      SFX.click();
+      const op = COMMAND_OPS.find(x => x.id === activeOpId);
+      const st = ensureOpState(op);
+      if (st.checkedClues.includes(idx)) st.checkedClues = st.checkedClues.filter(i => i !== idx);
+      else st.checkedClues.push(idx);
+      renderOpsView();
+    }
+
+    function tapRadarCell(r, c) {
+      const op = COMMAND_OPS.find(x => x.id === activeOpId);
+      const st = ensureOpState(op);
+      if (st.found) return;
+      const key = `${r}_${c}`;
+
+      if (st.mode === 'mark') {
+        SFX.click();
+        if (st.marked.includes(key)) st.marked = st.marked.filter(k => k !== key);
+        else st.marked.push(key);
+        renderOpsView();
+        return;
+      }
+
+      // Launch Sonar Probe!
+      SFX.sonar();
+      st.probesUsed += 1;
+      const [tr, tc] = op.target;
+      if (r === tr && c === tc) {
+        st.found = true;
+        SFX.fanfare();
+        let msg = `🎯 TARGET LOCKED at ${LATS[tr]}, ${LONS[tc]} in ${st.probesUsed} probe${st.probesUsed === 1 ? '' : 's'}!`;
+        if (!state.solvedOps.includes(op.id)) {
+          state.solvedOps.push(op.id);
+          state.rating += 35;
+          msg += ' +35 Command Rating!';
+          saveState(true);
+        }
+        st.status = msg;
+        st.statusKind = 'ok';
+        showToast(msg);
+      } else {
+        if (!st.probed.includes(key)) st.probed.push(key);
+        const dirs = [];
+        if (tr < r) dirs.push('NORTH');
+        if (tr > r) dirs.push('SOUTH');
+        if (tc < c) dirs.push('WEST');
+        if (tc > c) dirs.push('EAST');
+        st.status = `📡 Sonar Ping at ${LATS[r]}, ${LONS[c]}: Signal is farther ${dirs.join(' and ')}!`;
+        st.statusKind = 'warn';
+      }
+      renderOpsView();
+    }
+
+    function renderChronosOp(op, stage) {
+      const st = ensureOpState(op);
+      const n = op.cards.length;
+      let slotsHtml = '';
+      for (let i = 0; i < n; i++) {
+        const card = st.slots[i];
+        const isW = st.wrongIndices.includes(i);
+        const isR = st.solved;
+        slotsHtml += `<button type="button" class="v-slot ${card ? 'filled' : ''} ${isW ? 'wrong-slot' : ''} ${isR ? 'right-slot' : ''}" onclick="removeChronosSlot(${i})">
+          <span style="font-size:0.68rem;font-weight:900;color:var(--gold-hi);">SLOT ${i + 1} ${i === 0 ? '(OLDEST)' : (i === n - 1 ? '(RECENT)' : '')}</span>
+          <span style="font-size:0.84rem;font-weight:900;color:#fff;">${card ? card.name : 'Tap Card'}</span>
+        </button>`;
+      }
+
+      const cardsHtml = st.shuffled.map(card => {
+        const used = st.slots.some(s => s && s.id === card.id);
+        return `<button type="button" class="art-pick" ${used ? 'disabled' : ''} onclick="pickChronosCard('${card.id}')">
+          <span style="font-size:0.88rem;font-weight:900;color:var(--gold-hi);">${card.name}</span>
+          <span style="font-size:0.78rem;color:#cbd5e1;font-weight:600;">${card.clue}</span>
+        </button>`;
+      }).join('');
+
+      stage.innerHTML = `
+        <h2 style="font-size:1.18rem;font-weight:900;color:#fff;margin-bottom:4px;">⏳ ${op.name}</h2>
+        <div style="font-size:0.78rem;color:var(--teal);font-weight:800;margin-bottom:10px;">Tap cards from OLDEST (Slot 1) to MOST RECENT (Slot ${n}). Tap a filled slot to remove it.</div>
+        <div class="vault-slots">${slotsHtml}</div>
+        <div class="artifact-cards">${cardsHtml}</div>
+        <div class="radar-status ${st.statusKind}">${st.status}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+          <button type="button" class="btn btn-emerald" onclick="verifyChronosVault()">🔓 Crack Chronos Vault</button>
+          <button type="button" class="btn btn-slate" style="min-height:40px;font-size:0.8rem;" onclick="resetCurrentOp()">🔄 Clear Slots</button>
+          <button type="button" class="btn btn-slate" style="min-height:40px;font-size:0.8rem;" onclick="showOpHint()">💡 Logic Hint</button>
+        </div>
+      `;
+    }
+
+    function pickChronosCard(cardId) {
+      const op = COMMAND_OPS.find(x => x.id === activeOpId);
+      const st = ensureOpState(op);
+      if (st.solved || st.slots.length >= op.cards.length) return;
+      SFX.click();
+      const card = op.cards.find(c => c.id === cardId);
+      if (card) { st.slots.push(card); st.wrongIndices = []; }
+      renderOpsView();
+    }
+
+    function removeChronosSlot(idx) {
+      const op = COMMAND_OPS.find(x => x.id === activeOpId);
+      const st = ensureOpState(op);
+      if (st.solved || !st.slots[idx]) return;
+      SFX.click();
+      st.slots.splice(idx, 1);
+      st.wrongIndices = [];
+      renderOpsView();
+    }
+
+    function verifyChronosVault() {
+      const op = COMMAND_OPS.find(x => x.id === activeOpId);
+      const st = ensureOpState(op);
+      if (st.slots.length < op.cards.length) {
+        SFX.err();
+        st.status = 'Fill every vault slot before cracking the lock!';
+        st.statusKind = 'warn';
+        renderOpsView();
+        return;
+      }
+      const sorted = [...op.cards].sort((a, b) => a.year - b.year);
+      const wrong = [];
+      for (let i = 0; i < sorted.length; i++) {
+        if (st.slots[i].id !== sorted[i].id) wrong.push(i);
+      }
+      if (wrong.length === 0) {
+        st.solved = true;
+        st.wrongIndices = [];
+        SFX.fanfare();
+        let msg = '🔓 VAULT CRACKED! Perfect chronological order!';
+        if (!state.solvedOps.includes(op.id)) {
+          state.solvedOps.push(op.id);
+          state.rating += 35;
+          msg += ' +35 Command Rating!';
+          saveState(true);
+        }
+        st.status = msg;
+        st.statusKind = 'ok';
+        showToast(msg);
+      } else {
+        SFX.err();
+        st.wrongIndices = wrong;
+        st.status = `Not quite! Check Slot${wrong.length > 1 ? 's' : ''} ${wrong.map(i => i + 1).join(', ')} — remember BCE counts backward!`;
+        st.statusKind = 'warn';
+      }
+      renderOpsView();
+    }
+
+    function resetCurrentOp() {
+      SFX.click();
+      delete opState[activeOpId];
+      renderOpsView();
+    }
+
+    function showOpHint() {
+      SFX.click();
+      const op = COMMAND_OPS.find(x => x.id === activeOpId);
+      const st = ensureOpState(op);
+      st.status = `💡 Hint: ${op.hint}`;
+      st.statusKind = 'warn';
+      renderOpsView();
+    }
+
+    // =========================================================================
+    // 10. STRATEGY CONQUEST MAP & ARTIFACT VAULT
+    // =========================================================================
+    function renderStrategyMap() {
+      const sCount = securedCount();
+      const pwr = Math.round((sCount / 6) * 100);
+      document.getElementById('map-power').textContent = `Territory Power: ${pwr}%`;
+
+      const pin = (x, y, secId, lbl) => {
+        const ok = state.sectors[secId].secured;
+        return `<g>
+          <circle cx="${x}" cy="${y}" r="11" fill="${ok ? '#10b981' : '#334155'}" stroke="${ok ? '#fbbf24' : '#94a3b8'}" stroke-width="2.5"/>
+          <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">${ok ? '✓' : '•'}</text>
+          <text x="${x}" y="${y + 22}" text-anchor="middle" font-size="9" font-weight="900" fill="#f8fafc">${lbl}</text>
+        </g>`;
+      };
+
+      document.getElementById('strategy-map-host').innerHTML = `
+        <svg viewBox="0 0 640 310" style="width:100%;height:auto;background:#091e33;border:2.5px solid #263b5e;border-radius:16px;display:block;">
+          <!-- Oceans & Gulf Labels -->
+          <text x="36" y="160" font-size="11" font-weight="900" fill="#38bdf8" transform="rotate(-90 36 160)">PACIFIC OCEAN</text>
+          <text x="608" y="160" font-size="11" font-weight="900" fill="#38bdf8" transform="rotate(90 608 160)">ATLANTIC OCEAN</text>
+          <text x="380" y="294" text-anchor="middle" font-size="11" font-weight="900" fill="#38bdf8">GULF OF MEXICO</text>
+
+          <!-- 5 U.S. Regions (Texas solidly in Southwest!) -->
+          <!-- WEST -->
+          <path d="M64,34 L196,34 L196,192 L92,192 L64,126 Z" fill="#ea580c" opacity="0.82" stroke="#0b1320" stroke-width="2.5"/>
+          <text x="128" y="64" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">WEST</text>
+          <text x="128" y="80" text-anchor="middle" font-size="9" font-weight="700" fill="#ffedd5">CA • WA • OR • Rockies</text>
+
+          <!-- MIDWEST -->
+          <path d="M196,34 L394,34 L394,154 L196,154 Z" fill="#16a34a" opacity="0.82" stroke="#0b1320" stroke-width="2.5"/>
+          <text x="295" y="64" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">MIDWEST</text>
+          <text x="295" y="80" text-anchor="middle" font-size="9" font-weight="700" fill="#dcfce7">IL • OH • Great Plains • Great Lakes</text>
+
+          <!-- NORTHEAST -->
+          <path d="M394,34 L568,24 L582,118 L452,138 L394,122 Z" fill="#0284c7" opacity="0.85" stroke="#0b1320" stroke-width="2.5"/>
+          <text x="486" y="62" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">NORTHEAST</text>
+          <text x="486" y="78" text-anchor="middle" font-size="9" font-weight="700" fill="#e0f2fe">NY • PA • Historic Cities</text>
+
+          <!-- SOUTHWEST (TX, AZ, NM, OK) -->
+          <path d="M196,154 L360,154 L360,242 L286,274 L196,214 Z" fill="#d97706" opacity="0.9" stroke="#fbbf24" stroke-width="3"/>
+          <text x="278" y="182" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">SOUTHWEST</text>
+          <text x="278" y="198" text-anchor="middle" font-size="9" font-weight="800" fill="#fef3c7">TX • AZ • NM • OK</text>
+
+          <!-- SOUTHEAST -->
+          <path d="M360,154 L530,138 L552,256 L516,268 L480,224 L360,236 Z" fill="#e11d48" opacity="0.8" stroke="#0b1320" stroke-width="2.5"/>
+          <text x="454" y="176" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">SOUTHEAST</text>
+          <text x="454" y="192" text-anchor="middle" font-size="9" font-weight="700" fill="#ffe4e6">FL • VA • Humid &amp; Warm</text>
+
+          <!-- Mississippi River Line -->
+          <path d="M322,52 Q346,120 356,236" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="6 4"/>
+
+          <!-- 6 Sector Conquest Pins -->
+          ${pin(486, 102, 'sources', 'S1 Sources')}
+          ${pin(295, 118, 'timelines', 'S2 Chronos')}
+          ${pin(278, 230, 'archaeology', 'S3 Dig Site')}
+          ${pin(128, 128, 'features', 'S4 Terrain')}
+          ${pin(454, 218, 'coordinates', 'S5 Grid')}
+          ${pin(128, 166, 'us_geo', 'S6 U.S. Geo')}
+        </svg>
+      `;
+
+      document.getElementById('map-grid-status').innerHTML = SECTORS.map(sec => {
+        const ok = state.sectors[sec.id].secured;
+        return `<div class="territory-chip ${ok ? 'secured' : ''}">
+          <span>${sec.icon} ${sec.name.split(':')[0]}</span>
+          <span>${ok ? '✅ SECURED' : 'UNCONQUERED'}</span>
+        </div>`;
+      }).join('');
+
+      document.getElementById('vault-count').textContent = `${state.unlockedArtifacts} / ${ARTIFACTS.length} Excavated`;
+      document.getElementById('vault-grid').innerHTML = ARTIFACTS.map((art, idx) => {
+        const unl = idx < state.unlockedArtifacts;
+        return `<div class="art-card ${unl ? 'unlocked' : 'locked'}">
+          ${unl ? art.svg : '<div style="font-size:2rem;line-height:54px;">🔒</div>'}
+          <div style="font-size:0.84rem;font-weight:900;color:#fff;">${unl ? art.name : `Artifact #${idx + 1}`}</div>
+          <div style="font-size:0.7rem;font-weight:800;color:var(--teal);">${unl ? art.tag : 'Complete Sprint'}</div>
+          ${unl ? `<div style="font-size:0.72rem;color:#cbd5e1;font-weight:600;line-height:1.3;">${art.fact}</div>` : ''}
+        </div>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 11. 4-TAB PARENT PEEK DASHBOARD
+    // =========================================================================
+    let activePTab = 'mastery';
+    function openParentModal() { switchPTab(activePTab); document.getElementById('parent-modal').classList.remove('hidden'); }
+    function closeParentModal() { document.getElementById('parent-modal').classList.add('hidden'); }
+
+    function switchPTab(tab) {
+      activePTab = tab;
+      ['mastery', 'log', 'settings', 'ref'].forEach(t => document.getElementById(`ptab-${t}`).classList.toggle('active', t === tab));
+      const body = document.getElementById('parent-body');
+
+      if (tab === 'mastery') {
+        body.innerHTML = `
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <button class="btn btn-teal" style="min-height:36px;font-size:0.78rem;" onclick="state.settings.unlockAllOps=true;state.unlockedOps=12;saveState(true);showToast('All 12 Command Ops Unlocked!');">🔓 Unlock All 12 Command Ops</button>
+            <button class="btn btn-gold" style="min-height:36px;font-size:0.78rem;" onclick="state.settings.unlockChampEarly=true;saveState(true);showToast('World Atlas Championship Unlocked!');">🏆 Unlock Final Championship</button>
+          </div>
+          ${SECTORS.map(sec => {
+            const ss = state.sectors[sec.id];
+            return `<div style="background:#0b1320;border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div>
+                <strong>${sec.icon} ${sec.name}</strong>
+                <div style="font-size:0.76rem;color:var(--muted);">${ss.secured ? '✅ SECURED' : `Tier ${ss.tier} • ${ss.stars}/2 Stars`}</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-slate" style="min-height:32px;padding:4px 10px;font-size:0.74rem;" onclick="advanceSec('${sec.id}')">⬆️ Next Tier</button>
+                <button class="btn btn-slate" style="min-height:32px;padding:4px 10px;font-size:0.74rem;color:#34d399;" onclick="state.sectors['${sec.id}']={tier:3,stars:2,secured:true};saveState(true);switchPTab('mastery');">✅ Secure</button>
+                <button class="btn btn-slate" style="min-height:32px;padding:4px 10px;font-size:0.74rem;color:#f87171;" onclick="state.sectors['${sec.id}']={tier:1,stars:0,secured:false};saveState(true);switchPTab('mastery');">↺ Reset</button>
+              </div>
+            </div>`;
+          }).join('')}
+        `;
+      } else if (tab === 'log') {
+        body.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <span style="font-size:0.82rem;color:var(--muted);font-weight:700;">Missed questions &amp; clues requested:</span>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-slate" style="min-height:34px;padding:4px 12px;font-size:0.78rem;" onclick="copyMissLog()">📋 Copy Report</button>
+              <button class="btn btn-slate" style="min-height:34px;padding:4px 12px;font-size:0.78rem;color:#f87171;" onclick="state.missLog=[];saveState(false);switchPTab('log');">🗑️ Clear Log</button>
+            </div>
+          </div>
+          ${state.missLog.length === 0 ? '<p style="text-align:center;padding:24px;color:var(--muted);font-weight:700;">No misses logged yet!</p>' : state.missLog.map(m => `
+            <div style="background:#1c1917;border:1px solid #7f1d1d;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:0.83rem;">
+              <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:#fca5a5;font-weight:800;margin-bottom:3px;">
+                <span>${m.sector} • Tier ${m.tier}</span><span>${m.time}</span>
+              </div>
+              <div style="font-weight:700;color:#fff;margin-bottom:2px;">${m.q}</div>
+              <div style="font-weight:800;color:#f87171;">${m.student} • Correct: <span style="color:#4ade80;">${m.correct}</span></div>
+            </div>
+          `).join('')}
+        `;
+      } else if (tab === 'settings') {
+        body.innerHTML = `
+          <div style="display:flex;flex-direction:column;gap:12px;font-size:0.86rem;font-weight:800;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:#0b1320;padding:12px;border-radius:12px;border:1px solid var(--border);">
+              <span>Sprint Length:</span>
+              <div style="display:flex;gap:6px;">
+                ${[4,5].map(n => `<button class="btn ${state.settings.sprintLen === n ? 'btn-gold' : 'btn-slate'}" style="min-height:34px;padding:4px 14px;" onclick="state.settings.sprintLen=${n};saveState(false);switchPTab('settings');">${n} Qs</button>`).join('')}
+              </div>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;background:#0b1320;padding:12px;border-radius:12px;border:1px solid var(--border);cursor:pointer;">
+              <input type="checkbox" ${state.settings.requirePaper ? 'checked' : ''} onchange="state.settings.requirePaper=this.checked;saveState(false);" />
+              Require Field Paper Check-In Gate on Tier 2 &amp; Tier 3
+            </label>
+            <div style="padding-top:12px;border-top:1px solid var(--border);text-align:center;">
+              <button class="btn btn-danger" onclick="openResetConfirm()">⚠️ Reset All Progress</button>
+            </div>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div style="display:grid;gap:10px;font-size:0.84rem;color:#cbd5e1;line-height:1.5;">
+            <div style="background:#0b1320;border:1px solid var(--border);border-radius:12px;padding:12px;">
+              <strong style="color:var(--gold-hi);">Parts 1–2: Sources</strong><br/>
+              Reliable (evidence-based) vs. Unreliable. Primary = firsthand from that time (diary, photo, artifact); Secondary = created later (textbook, documentary, biography).
+            </div>
+            <div style="background:#0b1320;border:1px solid var(--border);border-radius:12px;padding:12px;">
+              <strong style="color:var(--gold-hi);">Part 3: Timelines</strong><br/>
+              BC/BCE count <strong>backward</strong> toward year 1 (larger BCE = older). AD/CE count <strong>forward</strong>. <strong>NO year zero</strong> between 1 BCE and 1 CE.
+            </div>
+            <div style="background:#0b1320;border:1px solid var(--border);border-radius:12px;padding:12px;">
+              <strong style="color:var(--gold-hi);">Part 4: Archaeology &amp; 8 Tools</strong><br/>
+              6 Terms: Anthropology, Archaeology, Artifact, Excavation, Paleontology (fossils), Aboriginal.<br/>
+              8 Tools: Shovel (large dirt), Trowel (small delicate dirt), Files (smooth/clean), Pick (break rock), Maps (record sites), Protractor (angles), Calculator (math), Compass (directions).
+            </div>
+            <div style="background:#0b1320;border:1px solid var(--border);border-radius:12px;padding:12px;">
+              <strong style="color:var(--gold-hi);">Parts 5–10: Geography, Coordinates &amp; 5 U.S. Regions</strong><br/>
+              Latitude runs E–W, measures N/S of Equator (0°). Longitude runs N–S, measures E/W of Prime Meridian (0°).<br/>
+              <strong>Important Note:</strong> Per Mr. James's guide, <strong>Texas = Southwest</strong> (AZ, NM, TX, OK). 4 Climates: Desert (dry), Humid (moist), Temperate (4 seasons), Mountain (cooler at higher elevations).
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function advanceSec(id) {
+      const ss = state.sectors[id];
+      if (ss.tier < 3) { ss.tier += 1; ss.stars = 0; }
+      else { ss.secured = true; ss.stars = 2; }
+      saveState(true); switchPTab('mastery');
+    }
+
+    function copyMissLog() {
+      const txt = state.missLog.map(m => `[${m.time}] ${m.sector} (T${m.tier}): ${m.q} | ${m.student} -> Correct: ${m.correct}`).join('\n') || 'No misses logged.';
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('📋 Miss Report copied!'); } catch (e) {}
+      ta.remove();
+    }
+
+    function openResetConfirm() {
+      document.getElementById('conf-title').textContent = 'Reset Expedition Command?';
+      document.getElementById('conf-desc').textContent = 'This clears all Command Rating, secured sectors, artifacts, solved Command Ops, and miss logs.';
+      document.getElementById('conf-ok').onclick = () => { localStorage.removeItem(STORE_KEY); location.reload(); };
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+    function closeConfirm() { document.getElementById('confirm-modal').classList.add('hidden'); }
+
+    window.onload = function () {
+      loadState();
+      renderAll();
+    };
+  </script>
+</body>
+</html>
