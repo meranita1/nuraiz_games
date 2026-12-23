@@ -1,0 +1,2565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>NEXUS PROTOCOL — 5th–6th Grade ELAR Arcade</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nexus Protocol" />
+  <meta name="theme-color" content="#070b14" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #10182b;
+      --panel-2: #16223b;
+      --border: #233354;
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --amber: #fbbf24;
+      --emerald: #34d399;
+      --crimson: #fb7185;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --serif: Georgia, "Palatino Linotype", "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; overflow-x: hidden; }
+
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(34, 211, 238, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 90% 12%, rgba(167, 139, 250, 0.1) 0%, transparent 42%),
+        linear-gradient(rgba(35, 51, 84, 0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(35, 51, 84, 0.22) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      background-attachment: fixed;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior: none;
+      line-height: 1.5;
+    }
+
+    button { font-family: inherit; border: none; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+    button:disabled { cursor: not-allowed; opacity: 0.45; }
+    .hidden { display: none !important; }
+    .mono { font-family: var(--mono); }
+
+    /* Tactile Cyber Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 44px; padding: 10px 16px; border-radius: 12px;
+      font-weight: 800; font-size: 0.9rem; user-select: none; -webkit-user-select: none;
+      transition: transform 0.08s ease, filter 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:active:not(:disabled) { transform: translateY(2px); }
+    .btn-cyan { background: linear-gradient(135deg, #22d3ee, #0284c7); color: #041c2c; border-bottom: 3px solid #0369a1; box-shadow: 0 4px 16px rgba(34, 211, 238, 0.22); }
+    .btn-violet { background: linear-gradient(135deg, #a78bfa, #7c3aed); color: #fff; border-bottom: 3px solid #5b21b6; box-shadow: 0 4px 16px rgba(167, 139, 250, 0.25); }
+    .btn-amber { background: linear-gradient(135deg, #fbbf24, #d97706); color: #1c1002; border-bottom: 3px solid #92400e; }
+    .btn-emerald { background: linear-gradient(135deg, #34d399, #059669); color: #022c22; border-bottom: 3px solid #047857; }
+    .btn-crimson { background: linear-gradient(135deg, #fb7185, #e11d48); color: #fff; border-bottom: 3px solid #9f1239; }
+    .btn-slate { background: var(--panel-2); color: var(--text); border: 1.5px solid var(--border); border-bottom: 3px solid #090e1c; }
+    .btn-slate:hover:not(:disabled) { border-color: var(--cyan); }
+    .btn-sm { min-height: 38px; padding: 6px 12px; font-size: 0.8rem; border-radius: 10px; }
+
+    /* ==================== HEADER ==================== */
+    header {
+      position: sticky; top: 0; z-index: 45;
+      background: rgba(7, 11, 20, 0.95);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(34, 211, 238, 0.45);
+      padding: 10px 14px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+    }
+    .hdr-inner {
+      max-width: 1220px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .hdr-left, .hdr-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px; min-height: 38px;
+      padding: 5px 12px; border-radius: 10px;
+      background: var(--panel); border: 1.5px solid var(--border);
+      color: #cbd5e1; text-decoration: none; font-size: 0.78rem; font-weight: 800;
+    }
+    .back-link:hover { border-color: var(--cyan); color: #fff; }
+    .brand { display: flex; align-items: center; gap: 9px; text-align: left; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #7c3aed);
+      border: 2px solid var(--cyan);
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.35);
+    }
+    .brand-title { font-size: 1.08rem; font-weight: 900; letter-spacing: 0.06em; color: #fff; line-height: 1.1; }
+    .brand-sub { font-size: 0.7rem; font-weight: 700; color: var(--cyan); font-family: var(--mono); }
+
+    .hud-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; font-family: var(--mono);
+      background: var(--panel); border: 1.5px solid var(--border); color: #e2e8f0;
+    }
+    .hud-pill.cyan { border-color: rgba(34,211,238,0.55); color: var(--cyan); }
+    .hud-pill.amber { border-color: rgba(251,191,36,0.55); color: var(--amber); }
+    .hud-pill.emerald { border-color: rgba(52,211,153,0.55); color: var(--emerald); }
+
+    /* ==================== MAIN NAV TABS ==================== */
+    .nav-bar {
+      max-width: 1220px; width: 100%; margin: 14px auto 0; padding: 0 14px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    }
+    @media (max-width: 640px) { .nav-bar { grid-template-columns: 1fr; gap: 8px; } }
+    .nav-tab {
+      min-height: 48px; padding: 8px 14px; border-radius: 14px;
+      background: var(--panel); border: 1.5px solid var(--border);
+      color: var(--muted); font-weight: 800; font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover { color: #fff; border-color: #3b5280; }
+    .nav-tab.active {
+      background: linear-gradient(135deg, rgba(34,211,238,0.18), rgba(167,139,250,0.2));
+      border-color: var(--cyan); color: #fff;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.2);
+    }
+
+    main { flex: 1; width: 100%; max-width: 1220px; margin: 0 auto; padding: 16px 14px 48px; }
+
+    /* Toast */
+    #toast {
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%) translateY(-14px);
+      z-index: 120; background: #0b1224; color: var(--cyan);
+      border: 2px solid var(--cyan); padding: 10px 22px; border-radius: 999px;
+      font-weight: 800; font-size: 0.88rem; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: 92vw; text-align: center;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ==================== TAB 1: MISSION SECTORS ==================== */
+    .hero-banner {
+      background: linear-gradient(135deg, #10182b 0%, #192445 55%, #1f1742 100%);
+      border: 2px solid var(--border); border-left: 5px solid var(--cyan);
+      border-radius: 20px; padding: 18px 20px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .sectors-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+    }
+    @media (max-width: 960px) { .sectors-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px) { .sectors-grid { grid-template-columns: 1fr; } }
+
+    .sector-card {
+      background: var(--panel); border: 2px solid var(--border); border-bottom: 5px solid #090e1c;
+      border-radius: 20px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .sector-card:hover { transform: translateY(-3px); border-color: var(--cyan); box-shadow: 0 10px 26px rgba(34, 211, 238, 0.14); }
+    .sector-card.rank-s { border-color: var(--amber); box-shadow: 0 0 20px rgba(251, 191, 36, 0.18); }
+
+    .sc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .sc-num { font-size: 0.72rem; font-weight: 900; color: var(--cyan); font-family: var(--mono); text-transform: uppercase; }
+    .sc-title { font-size: 1.15rem; font-weight: 900; color: #fff; margin: 2px 0; }
+    .sc-teks { font-size: 0.72rem; font-weight: 800; color: var(--violet); font-family: var(--mono); }
+    .sc-desc { font-size: 0.82rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
+
+    .rank-badge {
+      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem; font-weight: 900; font-family: var(--mono);
+      background: #0b1120; border: 2px solid var(--border); color: var(--muted);
+    }
+    .rank-badge.S { background: linear-gradient(135deg, #fbbf24, #d97706); color: #1c1002; border-color: #fef08a; box-shadow: 0 0 14px rgba(251, 191, 36, 0.45); }
+    .rank-badge.A { background: rgba(52, 211, 153, 0.2); color: var(--emerald); border-color: var(--emerald); }
+    .rank-badge.B { background: rgba(34, 211, 238, 0.16); color: var(--cyan); border-color: var(--cyan); }
+
+    .sc-unlock {
+      background: #0b1120; border: 1.5px dashed var(--border); border-radius: 12px;
+      padding: 8px 10px; font-size: 0.78rem; font-weight: 800; color: #cbd5e1;
+    }
+    .sc-unlock.open { border-style: solid; border-color: rgba(52, 211, 153, 0.5); color: var(--emerald); }
+
+    /* ==================== MISSION SPLIT-PANE VIEW ==================== */
+    .mission-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .scanner-warn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(251, 191, 36, 0.18); border: 1.5px solid var(--amber);
+      color: var(--amber); padding: 5px 12px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 900; font-family: var(--mono);
+    }
+    .split-pane {
+      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 16px; align-items: start;
+    }
+    @media (max-width: 880px) { .split-pane { grid-template-columns: 1fr; } }
+
+    .dossier-panel {
+      background: var(--panel); border: 2px solid var(--border); border-radius: 20px;
+      padding: 18px; max-height: 76vh; overflow-y: auto; position: sticky; top: 76px;
+    }
+    @media (max-width: 880px) { .dossier-panel { position: static; max-height: 44vh; } }
+    .dossier-hdr {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1.5px solid var(--border);
+    }
+    .dossier-title { font-size: 1.12rem; font-weight: 900; color: var(--cyan); }
+    .source-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .src-tab {
+      padding: 6px 12px; border-radius: 10px; font-size: 0.78rem; font-weight: 800;
+      background: #0b1120; border: 1.5px solid var(--border); color: var(--muted);
+    }
+    .src-tab.active { background: rgba(34, 211, 238, 0.16); border-color: var(--cyan); color: #fff; }
+
+    .para-row { display: flex; gap: 10px; margin-bottom: 13px; font-size: 0.96rem; line-height: 1.68; color: #e2e8f0; }
+    .para-num {
+      font-family: var(--mono); font-size: 0.74rem; font-weight: 900;
+      color: var(--violet); background: #0b1120; border: 1px solid var(--border);
+      border-radius: 6px; padding: 2px 6px; height: fit-content; margin-top: 3px; flex-shrink: 0;
+    }
+    .clue-lit {
+      background: rgba(251, 191, 36, 0.28);
+      color: #fef3c7;
+      border-bottom: 2px solid var(--amber);
+      border-radius: 4px;
+      padding: 1px 3px;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
+    }
+    .split-sources { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 1020px) { .split-sources { grid-template-columns: 1fr; } }
+
+    .q-terminal {
+      background: var(--panel); border: 2px solid var(--border); border-radius: 20px; padding: 20px;
+    }
+    .q-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .q-type-tag {
+      font-family: var(--mono); font-size: 0.74rem; font-weight: 900; padding: 4px 10px;
+      border-radius: 999px; background: rgba(167, 139, 250, 0.16); color: var(--violet); border: 1px solid rgba(167, 139, 250, 0.45);
+    }
+    .q-type-tag.boss { background: rgba(251, 113, 133, 0.18); color: var(--crimson); border-color: var(--crimson); }
+    .q-prompt { font-size: 1.08rem; font-weight: 800; color: #fff; margin-bottom: 14px; line-height: 1.5; }
+
+    .choices-col { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+    .choice-btn {
+      width: 100%; min-height: 52px; padding: 11px 14px; border-radius: 14px; text-align: left;
+      background: var(--panel-2); border: 2px solid var(--border); border-bottom: 4px solid #090e1c;
+      font-size: 0.93rem; font-weight: 700; color: #f1f5f9;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .choice-btn:hover:not(:disabled) { border-color: var(--cyan); background: #1c2c4d; }
+    .choice-btn.selected { border-color: var(--cyan); background: rgba(34, 211, 238, 0.16); }
+    .choice-btn.ok { background: rgba(52, 211, 153, 0.22) !important; border-color: var(--emerald) !important; color: #d1fae5 !important; }
+    .choice-btn.err { background: rgba(251, 113, 133, 0.2) !important; border-color: var(--crimson) !important; color: #ffe4e6 !important; }
+    .ch-letter {
+      width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
+      background: #0b1120; border: 1px solid var(--border); color: var(--cyan);
+      font-family: var(--mono); font-size: 0.8rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Sequence Ordering */
+    .seq-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .seq-item {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--panel-2); border: 2px solid var(--border); border-radius: 14px; padding: 10px 12px;
+    }
+    .seq-idx {
+      width: 28px; height: 28px; border-radius: 8px; background: #0b1120; color: var(--amber);
+      font-family: var(--mono); font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .seq-text { flex: 1; font-size: 0.9rem; font-weight: 700; }
+    .seq-arrows { display: flex; gap: 4px; }
+    .seq-arr {
+      width: 38px; height: 38px; border-radius: 10px; background: #0b1120;
+      border: 1.5px solid var(--border); color: var(--cyan); font-weight: 900;
+    }
+    .seq-arr:hover:not(:disabled) { border-color: var(--cyan); }
+
+    /* Boss Free-Response */
+    .boss-area {
+      width: 100%; min-height: 120px; padding: 12px 14px; border-radius: 14px;
+      background: #0b1120; border: 2px solid var(--violet); color: #fff;
+      font-family: inherit; font-size: 0.96rem; line-height: 1.5; resize: vertical; outline: none;
+    }
+    .boss-area:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2); }
+    .boss-meta { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); font-family: var(--mono); margin: 6px 0 12px; }
+
+    /* Debrief Box */
+    .debrief-box {
+      border-radius: 16px; padding: 15px; margin-top: 12px;
+      background: #0b1120; border: 2px solid var(--emerald);
+    }
+    .debrief-box.miss { border-color: var(--crimson); }
+    .rubric-list { display: flex; flex-direction: column; gap: 5px; margin: 8px 0; font-size: 0.84rem; font-weight: 700; }
+
+    /* ==================== TAB 2: ARCADE VAULT ==================== */
+    .vault-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+    }
+    @media (max-width: 960px) { .vault-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .vault-grid { grid-template-columns: 1fr; } }
+
+    .game-tile {
+      background: var(--panel); border: 2px solid var(--border); border-radius: 20px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 11px;
+    }
+    .game-tile.locked { opacity: 0.6; border-style: dashed; }
+    .game-tile.overdrive { border-color: var(--amber); box-shadow: 0 0 18px rgba(251, 191, 36, 0.2); }
+
+    /* Active Game Stage */
+    .game-stage-wrap { max-width: 860px; margin: 0 auto; }
+    .game-stage-hdr {
+      background: var(--panel); border: 2px solid var(--border); border-radius: 18px;
+      padding: 12px 16px; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .game-stage-body {
+      background: var(--panel); border: 2px solid var(--border); border-radius: 22px; padding: 16px;
+    }
+    .canvas-box {
+      position: relative; width: 100%; max-width: 720px; margin: 0 auto;
+      aspect-ratio: 16 / 10; min-height: 300px; border-radius: 16px; overflow: hidden;
+      background: #050811; border: 2px solid var(--border);
+      touch-action: none; user-select: none; -webkit-user-select: none;
+    }
+    .canvas-box canvas { display: block; width: 100%; height: 100%; }
+    .ctrl-bar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
+
+    /* Lights-Out Grid */
+    .lo-grid { display: grid; gap: 7px; max-width: 400px; margin: 12px auto; }
+    .lo-cell {
+      aspect-ratio: 1 / 1; border-radius: 12px; border: 2px solid var(--border);
+      background: #0b1120; transition: all 0.14s ease;
+    }
+    .lo-cell.on {
+      background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+      border-color: #a5f3fc; box-shadow: 0 0 16px rgba(34, 211, 238, 0.65);
+    }
+
+    /* Nonogram Grid */
+    .nono-scroll { overflow-x: auto; padding-bottom: 6px; }
+    .nono-table { border-collapse: collapse; margin: 0 auto; user-select: none; -webkit-user-select: none; }
+    .nono-table th, .nono-table td { border: 1px solid #2b3d63; padding: 0; text-align: center; vertical-align: middle; }
+    .nono-clue {
+      background: #0b1120; color: #cbd5e1; font-family: var(--mono); font-size: 0.72rem; font-weight: 900; padding: 4px 6px !important;
+    }
+    .nono-clue.done { color: var(--emerald); background: rgba(52, 211, 153, 0.12); }
+    .nono-btn {
+      width: 34px; height: 34px; background: #0f172a; font-size: 0.95rem; font-weight: 900; color: var(--crimson);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nono-btn.filled { background: linear-gradient(135deg, #22d3ee, #818cf8); }
+    .nono-btn.wrong { box-shadow: inset 0 0 0 3px var(--crimson); }
+
+    /* Minesweeper Grid */
+    .ms-grid { display: grid; gap: 3px; margin: 12px auto; width: fit-content; max-width: 100%; overflow-x: auto; }
+    .ms-cell {
+      width: 36px; height: 36px; border-radius: 7px;
+      background: #1e2d4d; border: 1.5px solid #324a7a;
+      font-family: var(--mono); font-size: 0.95rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+    @media (max-width: 520px) { .ms-cell { width: 28px; height: 28px; font-size: 0.8rem; } }
+    .ms-cell.rev { background: #0b1120; border-color: #1a2642; }
+    .ms-cell.mine { background: #9f1239; border-color: var(--crimson); }
+
+    /* Snake D-Pad */
+    .dpad { display: grid; grid-template-columns: repeat(3, 54px); gap: 6px; justify-content: center; margin-top: 12px; }
+    .dpad-btn {
+      height: 50px; border-radius: 12px; background: var(--panel-2);
+      border: 2px solid var(--border); color: var(--cyan); font-size: 1.25rem; font-weight: 900;
+    }
+    .dpad-btn:active { background: #22355c; }
+
+    /* ==================== TAB 3: PARENT PEEK ==================== */
+    .p-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .p-tab {
+      padding: 8px 14px; border-radius: 12px; font-size: 0.82rem; font-weight: 800;
+      background: var(--panel); border: 1.5px solid var(--border); color: var(--muted);
+    }
+    .p-tab.active { background: rgba(34, 211, 238, 0.16); border-color: var(--cyan); color: #fff; }
+    .p-card { background: var(--panel); border: 2px solid var(--border); border-radius: 20px; padding: 18px; }
+    .p-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .p-table th { text-align: left; padding: 8px 10px; background: #0b1120; color: var(--amber); border-bottom: 2px solid var(--border); }
+    .p-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); font-weight: 700; }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(4, 7, 15, 0.8); backdrop-filter: blur(5px);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-box {
+      background: var(--panel); border: 2px solid var(--cyan); border-radius: 22px;
+      max-width: 480px; width: 100%; padding: 24px; text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==================== HEADER ==================== -->
+  <header>
+    <div class="hdr-inner">
+      <div class="hdr-left">
+        <a class="back-link" href="./index.html">← Strategy Arcade</a>
+        <button class="brand" onclick="switchMainTab('missions')">
+          <div class="brand-logo">⚡</div>
+          <div>
+            <div class="brand-title">NEXUS PROTOCOL</div>
+            <div class="brand-sub">5th–6th Grade TEKS ELAR Arcade</div>
+          </div>
+        </button>
+      </div>
+      <div class="hdr-right">
+        <span class="hud-pill cyan" id="hud-sectors">Sectors 0/6</span>
+        <span class="hud-pill amber" id="hud-sranks">S-Ranks 0/6</span>
+        <span class="hud-pill emerald" id="hud-games">Vault 0/6</span>
+        <button class="btn btn-slate btn-sm" id="btn-mute" onclick="toggleMute()" title="Toggle Sound">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 3 MAIN TABS ==================== -->
+  <nav class="nav-bar" id="main-nav">
+    <button class="nav-tab active" id="nav-missions" onclick="switchMainTab('missions')">🎯 Mission Sectors</button>
+    <button class="nav-tab" id="nav-vault" onclick="switchMainTab('vault')">🕹️ Arcade Vault</button>
+    <button class="nav-tab" id="nav-parent" onclick="switchMainTab('parent')">📊 Parent Peek</button>
+  </nav>
+
+  <main>
+
+    <!-- ==================== TAB 1: MISSION SECTORS ==================== -->
+    <section id="view-missions">
+      <div class="hero-banner">
+        <div>
+          <div class="mono" style="font-size:0.74rem;font-weight:900;color:var(--cyan);text-transform:uppercase;">
+            Advanced Reading Ops • 1000L–1200L Dossiers • 5th–6th TEKS
+          </div>
+          <h2 style="font-size:1.38rem;font-weight:900;color:#fff;margin:2px 0 4px;">Select an ELAR Mission Sector</h2>
+          <p style="font-size:0.84rem;color:var(--muted);font-weight:600;max-width:680px;">
+            Score 4/6+ to unlock that sector's playable Arcade or Logic Game. Score <strong>6/6 with ZERO Clue Scanner uses</strong> for <strong>S-RANK</strong> — permanently unlocking Overdrive / Hard Mode!
+          </p>
+        </div>
+      </div>
+
+      <div class="sectors-grid" id="sectors-grid"></div>
+    </section>
+
+    <!-- ==================== ACTIVE MISSION SPLIT-PANE ==================== -->
+    <section id="view-mission-run" class="hidden">
+      <div class="mission-top">
+        <button class="btn btn-slate btn-sm" onclick="exitMission()">← Abort Mission</button>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="hud-pill cyan" id="mr-title">Sector 1</span>
+          <span class="hud-pill emerald" id="mr-prog">Q 1 / 6</span>
+          <span class="scanner-warn hidden" id="mr-scanner-warn">⚠️ SCANNER USED — S-RANK LOCKED</span>
+        </div>
+      </div>
+
+      <div class="split-pane">
+        <!-- Left: Dossier / Passage Panel -->
+        <div class="dossier-panel" id="dossier-panel">
+          <div class="dossier-hdr">
+            <div class="dossier-title" id="dos-title">Dossier Title</div>
+            <span class="mono" style="font-size:0.72rem;color:var(--muted);" id="dos-meta">1150L</span>
+          </div>
+          <div id="dos-source-tabs" class="source-tabs hidden"></div>
+          <div id="dos-body"></div>
+        </div>
+
+        <!-- Right: Question Terminal -->
+        <div class="q-terminal" id="q-terminal">
+          <div class="q-meta">
+            <span class="q-type-tag" id="q-type-tag">ANALYTICAL MCQ</span>
+            <button class="btn btn-amber btn-sm" id="btn-scanner" onclick="activateClueScanner()">🔍 Clue Scanner (Costs S-Rank)</button>
+          </div>
+          <div class="q-prompt" id="q-prompt">Loading...</div>
+          <div id="q-input-area"></div>
+          <div id="q-debrief" class="debrief-box hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ARCADE VAULT ==================== -->
+    <section id="view-vault" class="hidden">
+      <div class="hero-banner" style="border-left-color:var(--violet);">
+        <div>
+          <div class="mono" style="font-size:0.74rem;font-weight:900;color:var(--violet);text-transform:uppercase;">
+            Playable Arcade &amp; Hard Logic Vault
+          </div>
+          <h2 style="font-size:1.35rem;font-weight:900;color:#fff;">6 Unlockable Games &amp; Puzzles</h2>
+          <p style="font-size:0.84rem;color:var(--muted);font-weight:600;">
+            Clear each sector to unlock its game. Earn S-Rank (6/6, no Clue Scanner) to unlock Overdrive / Master Modes!
+          </p>
+        </div>
+      </div>
+      <div class="vault-grid" id="vault-grid"></div>
+    </section>
+
+    <!-- ==================== ACTIVE ARCADE GAME STAGE ==================== -->
+    <section id="view-game-stage" class="hidden game-stage-wrap">
+      <div class="game-stage-hdr">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-slate btn-sm" onclick="exitGameStage()">← Arcade Vault</button>
+          <div>
+            <div style="font-size:1.12rem;font-weight:900;color:#fff;" id="gs-title">Game</div>
+            <div style="font-size:0.76rem;color:var(--cyan);font-family:var(--mono);" id="gs-mode-lbl">Standard Mode</div>
+          </div>
+        </div>
+        <div id="gs-extra-controls" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+      </div>
+      <div class="game-stage-body" id="gs-body"></div>
+    </section>
+
+    <!-- ==================== TAB 3: PARENT PEEK ==================== -->
+    <section id="view-parent" class="hidden">
+      <div class="p-tabs">
+        <button class="p-tab active" id="ptab-overview" onclick="renderParentTab('overview')">📊 Overview</button>
+        <button class="p-tab" id="ptab-skills" onclick="renderParentTab('skills')">🎯 TEKS Skill Breakdown</button>
+        <button class="p-tab" id="ptab-boss" onclick="renderParentTab('boss')">✍️ Boss Written Responses</button>
+        <button class="p-tab" id="ptab-log" onclick="renderParentTab('log')">📋 Miss Log &amp; Controls</button>
+      </div>
+      <div class="p-card" id="parent-body"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== SECTOR COMPLETE / CONFIRM MODAL ==================== -->
+  <div id="modal-bg" class="modal-bg hidden">
+    <div class="modal-box" id="modal-box"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO SYNTHESIZER
+    // =========================================================================
+    let audioCtx = null;
+    function getAC() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function playTone(freq, dur = 0.14, type = 'triangle', vol = 0.12, delay = 0) {
+      if (state.muted) return;
+      const ctx = getAC(); if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(freq, now);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(vol, now + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(now); o.stop(now + dur + 0.02);
+    }
+    const SFX = {
+      click: () => playTone(560, 0.05, 'sine', 0.08),
+      ok: () => { playTone(523.25, 0.12, 'triangle', 0.13, 0); playTone(783.99, 0.18, 'sine', 0.13, 0.07); },
+      err: () => { playTone(195, 0.14, 'sawtooth', 0.07, 0); playTone(150, 0.18, 'sine', 0.09, 0.08); },
+      laser: () => {
+        if (state.muted) return;
+        const ctx = getAC(); if (!ctx) return;
+        const now = ctx.currentTime;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(880, now);
+        o.frequency.exponentialRampToValueAtTime(220, now + 0.11);
+        g.gain.setValueAtTime(0.07, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.13);
+      },
+      boom: () => playTone(110, 0.18, 'square', 0.1, 0),
+      fanfare: () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.25, 'triangle', 0.14, i * 0.09))
+    };
+
+    // =========================================================================
+    // 2. 6 SECTORS, AUTHENTIC 1000L–1200L PASSAGES & 36 VERIFIED QUESTIONS
+    // =========================================================================
+    const SECTORS = [
+      {
+        id: 's1', num: 1, name: 'Lexicon Breaker', teks: 'TEKS 5.3B, 6.2B, 6.2C',
+        skill: 'Context Clues & Unknown Words',
+        desc: 'Decode unfamiliar Tier-2/3 words using contrast, appositive, root, and cause-effect clues.',
+        gameId: 'asteroids', gameName: '👾 Neon Asteroid Defense',
+        overdriveDesc: 'Twin Plasma Cannons + Boss Cruiser every 3 waves',
+        passageTitle: 'The Glass Archive of Kestrel Deep', lexile: '1160L • Sci-Fi Expedition',
+        paragraphs: [
+          'Three kilometers beneath the Pacific, the research submersible <em>Nautilus-9</em> glided past a jagged tectonic ridge. Unlike the massive basalt cliffs that had stood unchanged for millions of years, <span data-clue="s1_q1">the glowing hydrothermal plumes were <strong>ephemeral</strong>, flaring brightly for mere minutes before vanishing back into the black current.</span>',
+          'Pilot Maya Chen angled the floodlights toward an impossible silhouette: a sunken cylindrical observatory built from reinforced quartz. Inside its <span data-clue="s1_q2"><strong>austere</strong> control deck—a bare, undecorated chamber containing only three bolted steel stools and a single console—</span>no personal belongings remained.',
+          '<span data-clue="s1_q3">Although Maya felt a rush of excitement, she <strong>tempered</strong> her enthusiasm with caution</span>, knowing that any hairline fracture in the glass hull could flood the chamber in seconds. When she pulled the backup data drives, <span data-clue="s1_q4">the sonar logs <strong>corroborated</strong> her commander’s earlier theory, providing independent proof that the station had been evacuated during a 1994 underwater tremor.</span>',
+          'Only one sealed locker resisted the robotic claw. <span data-clue="s1_q5">Its <strong>recalcitrant</strong> titanium latch refused to budge even after three blasts of hydraulic pressure</span>, forcing Maya to cut the bolts by hand. Inside lay a waterproof ledger stamped with no agency emblem—<span data-clue="s1_q6">a <strong>clandestine</strong> project kept strictly hidden from every public maritime registry so rival nations would never learn of the deep-sea archive.</span>'
+        ],
+        questions: [
+          {
+            id: 's1_q1', type: 'mcq', skill: 'Context Clues (Contrast)',
+            prompt: 'In paragraph 1, what does the word "ephemeral" mean based on the contrast clue in the sentence?',
+            choices: ['Lasting for only a very short time', 'Dangerously hot and toxic', 'Permanently carved into solid rock', 'Impossible to see without floodlights'],
+            ans: 0,
+            debrief: 'The signal word "Unlike" contrasts the plumes with basalt cliffs that stood "for millions of years," and the sentence explains they flare "for mere minutes before vanishing."'
+          },
+          {
+            id: 's1_q2', type: 'mcq', skill: 'Context Clues (Appositive)',
+            prompt: 'In paragraph 2, which phrase defines the word "austere" as it describes the control deck?',
+            choices: ['Plain, bare, and without decoration', 'Damaged by years of saltwater', 'Packed with advanced futuristic screens', 'Built to survive deep-sea earthquakes'],
+            ans: 0,
+            debrief: 'The dashes set off an appositive definition right after the word: "a bare, undecorated chamber containing only three bolted steel stools and a single console."'
+          },
+          {
+            id: 's1_q3', type: 'mcq', skill: 'Multiple-Meaning Words',
+            prompt: 'In paragraph 3, what does the word "tempered" mean in the phrase "she tempered her enthusiasm with caution"?',
+            choices: ['Balanced or moderated a strong feeling', 'Heated metal to make it stronger', 'Lost her patience and grew angry', 'Recorded her thoughts in a logbook'],
+            ans: 0,
+            debrief: 'While "temper" can refer to anger or heat-treating steel, here Maya balances her excitement with caution because of the fragile glass hull.'
+          },
+          {
+            id: 's1_q4', type: 'mcq', skill: 'Roots & Context Clues',
+            prompt: 'Using the root "robor" (strength) and context in paragraph 3, what does "corroborated" mean?',
+            choices: ['Confirmed or supported with additional evidence', 'Replaced an outdated piece of equipment', 'Disproved a commander’s earlier mistake', 'Delayed an emergency evacuation'],
+            ans: 0,
+            debrief: 'The sentence explicitly explains that the sonar logs provided "independent proof" supporting the commander’s theory.'
+          },
+          {
+            id: 's1_q5', type: 'twopart', skill: 'Context Clues + Evidence',
+            promptA: 'Part A: In paragraph 4, what does the word "recalcitrant" mean?',
+            choicesA: ['Stubbornly refusing to cooperate or yield', 'Rusted into fragile powder', 'Designed to open automatically', 'Too small for a robotic claw to grip'],
+            ansA: 0,
+            promptB: 'Part B: Which exact detail from paragraph 4 best proves your answer to Part A?',
+            choicesB: [
+              '"refused to budge even after three blasts of hydraulic pressure"',
+              '"Inside lay a waterproof ledger stamped with no agency emblem"',
+              '"forcing Maya to cut the bolts by hand"',
+              '"rival nations would never learn of the deep-sea archive"'
+            ],
+            ansB: 0,
+            debrief: 'Refusing to budge even after three blasts of hydraulic pressure directly shows stubborn resistance ("recalcitrant").'
+          },
+          {
+            id: 's1_q6', type: 'boss', skill: 'Boss: Context Clues',
+            prompt: '⚠️ BOSS TRANSMISSION: Define the word "clandestine" as used in paragraph 4, and cite the specific context clue from the passage that proves its meaning.',
+            rubric: [
+              { label: 'Defines "clandestine" as secret / hidden / concealed', keys: ['secret', 'hidden', 'conceal', 'covert', 'private', 'undercover', 'not public'] },
+              { label: 'Cites text clue (no agency emblem / hidden from registry / rival nations)', keys: ['registry', 'emblem', 'rival', 'public', 'never learn', 'kept strictly'] }
+            ],
+            model: '"Clandestine" means kept secret or hidden. The passage proves this by stating the ledger had "no agency emblem" and was "kept strictly hidden from every public maritime registry so rival nations would never learn" about it.'
+          }
+        ]
+      },
+
+      {
+        id: 's2', num: 2, name: 'Structure Grid', teks: 'TEKS 5.10B, 6.8Diii, 6.9B',
+        skill: 'Compare/Contrast, Cause/Effect, Problem/Solution',
+        desc: 'Diagnose text structures, trace multi-step causal chains, and evaluate engineering tradeoffs.',
+        gameId: 'lightsout', gameName: '⚡ Circuit Lights-Out',
+        overdriveDesc: 'Unlocks 6×6 Quantum Grid Levels (9–12)',
+        passageTitle: 'Two Outposts of Ice: Svalbard Vault vs. Concordia Station', lexile: '1180L • Informational Dossier',
+        paragraphs: [
+          '<span data-clue="s2_q3">Both Norway’s Svalbard Global Seed Vault and Antarctica’s Concordia Research Station rely on extreme polar cold, yet their missions and locations differ sharply.</span> Svalbard is carved 120 meters deep into an Arctic sandstone mountain to safeguard over one million crop seed samples. In contrast, Concordia sits atop a 3,200-meter Antarctic ice dome where winter temperatures plunge to −80°C and crews study human isolation and deep ice cores.',
+          '<span data-clue="s2_q1">In 2016, Svalbard faced an unexpected engineering crisis.</span> <span data-clue="s2_q2">Unusually warm Arctic rainfall melted the surrounding permafrost, which sent torrents of meltwater pouring straight down the vault’s sloping concrete entrance tunnel.</span> Although the inner seed chambers stayed frozen, <span data-clue="s2_q5">engineers realized that rising Arctic temperatures meant passive permafrost alone could no longer seal the tunnel.</span>',
+          '<span data-clue="s2_q6">To solve this vulnerability, Norwegian engineers excavated a new waterproof concrete trench, removed heat-generating electrical transformers from inside the tunnel, and installed deep drainage channels to divert runoff before it reaches the doorway.</span>',
+          '<span data-clue="s2_q4">Concordia Station, however, cannot copy Svalbard’s mountain-trench design because there is no solid bedrock within three kilometers of the surface—only shifting snowpack.</span> Instead, Concordia’s twin towers rest on adjustable hydraulic legs that lift the entire building above drifting snow, while backup generators burn specially treated jet fuel that resists freezing.'
+        ],
+        questions: [
+          {
+            id: 's2_q1', type: 'mcq', skill: 'Text Structure',
+            prompt: 'What is the primary organizational structure of paragraphs 2 and 3 together?',
+            choices: ['Problem and Solution', 'Chronological Biography', 'Pure Compare and Contrast', 'Spatial Description'],
+            ans: 0,
+            debrief: 'Paragraph 2 presents Svalbard’s meltwater crisis (Problem), and paragraph 3 details the waterproof trench, transformer removal, and drainage channels (Solution).'
+          },
+          {
+            id: 's2_q2', type: 'mcq', skill: 'Cause and Effect',
+            prompt: 'Which causal chain accurately traces the 2016 incident at Svalbard?',
+            choices: [
+              'Warm Arctic rain → melting permafrost → meltwater flooding the entrance tunnel',
+              'Electrical transformers failed → seeds thawed → engineers built hydraulic legs',
+              'Extreme −80°C cold → concrete cracked → jet fuel froze in the generators',
+              'Shifting snowpack → mountain collapsed → crews evacuated the ice dome'
+            ],
+            ans: 0,
+            debrief: 'Paragraph 2 explicitly chains these three events: unusually warm rainfall melted the permafrost, sending meltwater down the sloping entrance tunnel.'
+          },
+          {
+            id: 's2_q3', type: 'mcq', skill: 'Compare and Contrast',
+            prompt: 'How does the author contrast Svalbard Vault and Concordia Station in paragraph 1?',
+            choices: [
+              'Both use polar cold, but Svalbard preserves seeds inside rock while Concordia hosts live crews on an ice dome.',
+              'Svalbard is much colder than Concordia because it is closer to the South Pole.',
+              'Both stations are built on adjustable hydraulic legs above drifting snow.',
+              'Concordia stores crop seeds while Svalbard studies human isolation.'
+            ],
+            ans: 0,
+            debrief: 'Paragraph 1 notes their shared polar cold, then contrasts Svalbard’s rock-carved seed storage with Concordia’s high-altitude ice-dome crew station.'
+          },
+          {
+            id: 's2_q4', type: 'mcq', skill: 'Problem & Solution Evaluation',
+            prompt: 'Why would Svalbard’s waterproof mountain-trench solution FAIL at Concordia Station?',
+            choices: [
+              'Concordia sits on 3 kilometers of shifting snowpack with no nearby bedrock.',
+              'Concordia does not have any electrical transformers to relocate.',
+              'Concordia receives too much warm summer rainfall for drainage channels.',
+              'Concordia’s crew is not allowed to dig into Antarctic ice.'
+            ],
+            ans: 0,
+            debrief: 'Paragraph 4 explains that Concordia has no solid bedrock within three kilometers—only shifting snowpack—so it uses hydraulic legs instead.'
+          },
+          {
+            id: 's2_q5', type: 'twopart', skill: 'Cause/Effect + Evidence',
+            promptA: 'Part A: What deeper realization forced Svalbard’s engineers to redesign the entrance even though the seeds were unharmed?',
+            choicesA: [
+              'Warming Arctic conditions meant natural permafrost could no longer be trusted alone.',
+              'The concrete tunnel was too narrow for seed delivery trucks.',
+              'The electrical transformers were using too much jet fuel.',
+              'The sandstone mountain was slowly sliding into the ocean.'
+            ],
+            ansA: 0,
+            promptB: 'Part B: Which sentence from the dossier best supports Part A?',
+            choicesB: [
+              '"engineers realized that rising Arctic temperatures meant passive permafrost alone could no longer seal the tunnel."',
+              '"Svalbard is carved 120 meters deep into an Arctic sandstone mountain"',
+              '"Concordia’s twin towers rest on adjustable hydraulic legs"',
+              '"backup generators burn specially treated jet fuel that resists freezing."'
+            ],
+            ansB: 0,
+            debrief: 'That exact sentence in paragraph 2 explains why engineers redesigned the tunnel despite the inner chambers remaining frozen.'
+          },
+          {
+            id: 's2_q6', type: 'boss', skill: 'Boss: Problem & Solution',
+            prompt: '⚠️ BOSS TRANSMISSION: Explain ONE major environmental problem from the dossier, the specific engineering solution used to fix it, and WHY that solution fits its outpost.',
+            rubric: [
+              { label: 'Identifies a specific problem (meltwater/permafrost OR drifting snow/freezing fuel)', keys: ['melt', 'water', 'permafrost', 'rain', 'flood', 'snow', 'drift', 'freez', 'bedrock'] },
+              { label: 'Explains the engineering solution (trench/drainage/transformers OR hydraulic legs/jet fuel)', keys: ['trench', 'drain', 'transformer', 'waterproof', 'hydraulic', 'legs', 'lift', 'jet fuel'] }
+            ],
+            model: 'At Svalbard, warm Arctic rain melted permafrost and flooded the entrance tunnel. Engineers solved this by building a waterproof trench, adding drainage channels, and moving heat-producing transformers out of the tunnel so meltwater could not reach the vault.'
+          }
+        ]
+      },
+
+      {
+        id: 's3', num: 3, name: 'Chrono-Spatial Lab', teks: 'TEKS 5.9D, 6.7C',
+        skill: 'Time vs. Space & Sequencing',
+        desc: 'Separate temporal (when) from spatial (where) relationships and reconstruct non-linear timelines.',
+        gameId: 'snake', gameName: '🐍 Cyber-Grid Snake',
+        overdriveDesc: 'Hyper-Grid Arena with Warp Portals & 3x Golden Cores',
+        passageTitle: 'The Clockwork Vault of Meridian Tower', lexile: '1150L • Architectural Mystery',
+        paragraphs: [
+          'In 2026, architect Devon Park stepped into Meridian Tower to locate a missing bronze pendulum. <span data-clue="s3_q1">Directly beneath the cracked marble foyer lay the flooded Lower Cistern; three iron flights above the foyer rose the Gear Mezzanine, and perched directly overhead at the summit sat the glass-domed North Observatory.</span>',
+          '<span data-clue="s3_q3">Forty-four years after the tower’s 1898 opening, a fierce 1942 coastal storm had shattered the observatory dome.</span> During that blackout, the chief clockmaker hid the bronze pendulum so looters could not steal its platinum core, leaving only a brass schematic taped inside the Gear Mezzanine.',
+          '<span data-clue="s3_q2">Reading the schematic, Devon noticed that the drainage valve sat along the eastern wall of the Lower Cistern, exactly two levels below the mezzanine’s counterweight shaft.</span> <span data-clue="s3_q5">Because the only stairwell connecting the foyer to the cistern had been sealed behind a brick partition in 1965, Devon could not descend directly from the lobby.</span>',
+          '<span data-clue="s3_q4">Instead, he climbed up to the Gear Mezzanine, lowered a magnetic grapple straight down the open counterweight shaft, and—eighty-four years after the 1942 storm—pulled the gleaming pendulum up into the light.</span>'
+        ],
+        questions: [
+          {
+            id: 's3_q1', type: 'mcq', skill: 'Time vs. Space',
+            prompt: 'In paragraph 1, what type of relationship do the signal phrases "Directly beneath," "three iron flights above," and "perched directly overhead" establish?',
+            choices: ['A spatial relationship (where rooms sit in physical space)', 'A temporal relationship (the order in which rooms were built)', 'A cause-and-effect chain showing storm damage', 'A comparison between two different towers'],
+            ans: 0,
+            debrief: '"Beneath," "above," and "overhead" map physical vertical positions in space (spatial), not moments in time (temporal).'
+          },
+          {
+            id: 's3_q2', type: 'mcq', skill: 'Spatial Deduction',
+            prompt: 'Based on paragraphs 1 and 3, where is the drainage valve located relative to the Gear Mezzanine?',
+            choices: ['Two levels below the Gear Mezzanine, along the eastern wall of the Lower Cistern', 'Directly above the Gear Mezzanine inside the North Observatory', 'On the same floor as the Gear Mezzanine behind a brick wall', 'Outside the tower next to the coastal harbor'],
+            ans: 0,
+            debrief: 'Paragraph 3 states the drainage valve sits on the eastern wall of the Lower Cistern, "exactly two levels below the mezzanine’s counterweight shaft."'
+          },
+          {
+            id: 's3_q3', type: 'mcq', skill: 'Temporal Shifts (Flashback)',
+            prompt: 'Why does the author shift backward in time to 1898 and 1942 in paragraph 2?',
+            choices: [
+              'To explain how and why the bronze pendulum went missing before Devon arrived in 2026',
+              'To describe the exact height of the glass-domed North Observatory',
+              'To prove that Devon helped design the tower in 1898',
+              'To show that the 1965 brick wall was built before the 1942 storm'
+            ],
+            ans: 0,
+            debrief: 'The flashback provides the historical cause (the 1942 storm and clockmaker’s hiding of the pendulum) that explains Devon’s 2026 mystery.'
+          },
+          {
+            id: 's3_q4', type: 'sequence', skill: 'Chronological Sequencing',
+            prompt: 'Reconstruct the TRUE chronological order of events (1 = Earliest, 5 = Most Recent) using the Up/Down arrows:',
+            items: [
+              { id: 'e1', text: 'Meridian Tower officially opens (1898).' },
+              { id: 'e2', text: 'A coastal storm shatters the dome and the clockmaker hides the pendulum (1942).' },
+              { id: 'e3', text: 'Workers seal the cistern stairwell behind a brick partition (1965).' },
+              { id: 'e4', text: 'Devon Park studies the brass schematic in the Gear Mezzanine (2026).' },
+              { id: 'e5', text: 'Devon lowers a magnetic grapple down the shaft to retrieve the pendulum.' }
+            ],
+            debrief: 'True timeline: 1898 opening → 1942 storm/hiding → 1965 brick wall → 2026 schematic discovery → magnetic grapple retrieval.'
+          },
+          {
+            id: 's3_q5', type: 'twopart', skill: 'Spatial Analysis + Evidence',
+            promptA: 'Part A: What physical obstacle prevented Devon from walking straight down to the Lower Cistern?',
+            choicesA: [
+              'The stairwell from the foyer had been bricked off decades earlier.',
+              'The North Observatory dome had collapsed onto the mezzanine.',
+              'The magnetic grapple was too short to reach the foyer.',
+              'The eastern wall was guarded by security sensors.'
+            ],
+            ansA: 0,
+            promptB: 'Part B: Which exact detail from paragraph 3 proves Part A?',
+            choicesB: [
+              '"the only stairwell connecting the foyer to the cistern had been sealed behind a brick partition in 1965"',
+              '"the drainage valve sat along the eastern wall of the Lower Cistern"',
+              '"three iron flights above the foyer rose the Gear Mezzanine"',
+              '"leaving only a brass schematic taped inside the Gear Mezzanine"'
+            ],
+            ansB: 0,
+            debrief: 'The sealed 1965 brick partition blocked the only stairwell, forcing Devon to use the vertical counterweight shaft instead.'
+          },
+          {
+            id: 's3_q6', type: 'boss', skill: 'Boss: Time vs. Space',
+            prompt: '⚠️ BOSS TRANSMISSION: Explain the difference between how the author uses a TIME shift (temporal) and a SPACE description (spatial) in "Meridian Tower" to make the puzzle solvable.',
+            rubric: [
+              { label: 'Explains the TIME/temporal role (1898/1942/1965 explains why pendulum is hidden/blocked)', keys: ['time', 'when', '1942', '1965', '1898', 'flashback', 'past', 'storm', 'history'] },
+              { label: 'Explains the SPACE/spatial role (vertical layout/shaft/rooms shows how to reach it)', keys: ['space', 'where', 'layout', 'below', 'above', 'shaft', 'cistern', 'mezzanine', 'room', 'wall'] }
+            ],
+            model: 'The author uses time shifts (1898, 1942, 1965) to explain why the pendulum was hidden and why the stairs were blocked. The spatial description (how the Mezzanine shaft aligns directly above the Cistern) gives Devon the physical blueprint to solve the puzzle with a grapple.'
+          }
+        ]
+      },
+
+      {
+        id: 's4', num: 4, name: 'Signal vs. Core', teks: 'TEKS 5.6G, 6.5G, 5.8A, 6.7A',
+        skill: 'Main Idea vs. Theme',
+        desc: 'Separate objective summaries from deeper universal themes and infer coexisting messages.',
+        gameId: 'nonograms', gameName: '🔢 Logic Picross / Nonograms',
+        overdriveDesc: 'Unlocks 3 Master 10×10 Nonogram Puzzles',
+        passageTitle: 'The Last Signal Keeper', lexile: '1170L • Literary Sci-Fi',
+        paragraphs: [
+          'On the storm-lashed moon of Io-4, sixteen-year-old Corin maintained Solar Relay Seven for the Helios Syndicate. <span data-clue="s4_q1">His commander’s standing order was blunt: "Never share bandwidth with the rival Vesta Guild—let their haulers wait out the solar flares on their own."</span>',
+          'At midnight, an ionizing squall shredded the upper atmosphere. Through the static, Corin caught a faint, repeating distress beacon: a Vesta cargo skiff had lost steering thrusters and was drifting toward a jagged canyon rim. <span data-clue="s4_q3">Corin stared at his console, knowing that unlocking the emergency channel would leave a permanent log entry and likely cost him his promotion.</span>',
+          '<span data-clue="s4_q4">Yet as the skiff’s oxygen countdown ticked lower, Corin thought of how thin the glass domes were on every outpost across Io-4.</span> <span data-clue="s4_q5">"A storm doesn’t check which badge is stitched on your sleeve," he muttered, overriding the lock and broadcasting a clean navigation beam that guided the Vesta pilot safely to the landing pad.</span>',
+          '<span data-clue="s4_q2">Two mornings later, when a power surge knocked out Helios’s own water recycler, a Vesta mechanic arrived at the airlock carrying a spare regulator—no invoice, no argument.</span> <span data-clue="s4_q6">Corin’s commander still reprimanded him for breaking protocol, yet for the first time in a decade, both guilds began sharing storm telemetry across the ridge.</span>'
+        ],
+        questions: [
+          {
+            id: 's4_q1', type: 'mcq', skill: 'Main Idea vs. Theme',
+            prompt: 'Which statement is the MAIN IDEA (passage-specific summary) rather than a universal THEME?',
+            choices: [
+              'Corin defies his commander’s rule to guide a rival Vesta ship through a solar storm, sparking cooperation between the two guilds.',
+              'True courage often means choosing human decency over rigid rules.',
+              'Rivalries fade when people recognize their shared vulnerability.',
+              'Doing what is right may carry a personal cost.'
+            ],
+            ans: 0,
+            debrief: 'A main idea names the specific characters and events of the passage (Corin, Vesta ship, guilds); the other three choices are universal themes.'
+          },
+          {
+            id: 's4_q2', type: 'mcq', skill: 'Objective Summary',
+            prompt: 'Which sentence would be BEST to include in an objective summary of the story?',
+            choices: [
+              'After Corin breaks protocol to rescue a stranded Vesta skiff, Vesta helps repair Helios’s water recycler and both guilds begin sharing storm data.',
+              'Corin’s commander is a terrible, selfish leader who never deserved his job.',
+              'Io-4 has very cool glass domes and exciting ionizing squalls at midnight.',
+              'The Vesta mechanic should have charged Helios for the spare regulator.'
+            ],
+            ans: 0,
+            debrief: 'An objective summary covers the key plot outcomes without personal opinions ("terrible," "cool," "should have").'
+          },
+          {
+            id: 's4_q3', type: 'mcq', skill: 'Coexisting Themes',
+            prompt: 'Beyond cooperation, which SECONDARY theme is supported by Corin’s hesitation in paragraph 2?',
+            choices: [
+              'Ethical choices often require accepting personal risk or sacrifice.',
+              'Technology always fails during extreme weather.',
+              'Promotions are the most important goal in any career.',
+              'Following every order without question guarantees safety.'
+            ],
+            ans: 0,
+            debrief: 'Corin knows unlocking the channel will leave a log entry and likely cost him his promotion, yet he acts anyway—showing ethical choices carry personal risk.'
+          },
+          {
+            id: 's4_q4', type: 'mcq', skill: 'Theme Development',
+            prompt: 'How does Corin’s thought about "how thin the glass domes were on every outpost" develop the story’s central theme?',
+            choices: [
+              'It shows he realizes both guilds face the exact same fragility and need each other to survive.',
+              'It proves Helios built cheaper domes than the Vesta Guild.',
+              'It explains why the water recycler broke two mornings later.',
+              'It hints that Corin plans to quit Helios and join Vesta.'
+            ],
+            ans: 0,
+            debrief: 'Recognizing that every outpost is equally fragile under the storms shifts Corin from corporate rivalry to shared survival.'
+          },
+          {
+            id: 's4_q5', type: 'twopart', skill: 'Theme + Text Evidence',
+            promptA: 'Part A: What is the central theme of "The Last Signal Keeper"?',
+            choicesA: [
+              'Shared survival and compassion matter more than artificial rivalries.',
+              'Strict rules should always be broken whenever possible.',
+              'Competing guilds can never trust one another.',
+              'Working alone is safer than relying on neighbors.'
+            ],
+            ansA: 0,
+            promptB: 'Part B: Which quote from the story best expresses this theme?',
+            choicesB: [
+              '"A storm doesn’t check which badge is stitched on your sleeve,"',
+              '"Never share bandwidth with the rival Vesta Guild"',
+              '"At midnight, an ionizing squall shredded the upper atmosphere."',
+              '"Corin’s commander still reprimanded him for breaking protocol"'
+            ],
+            ansB: 0,
+            debrief: 'Corin’s line directly states that danger ignores rival badges, crystallizing the theme of shared humanity over rivalry.'
+          },
+          {
+            id: 's4_q6', type: 'boss', skill: 'Boss: Theme & Evidence',
+            prompt: '⚠️ BOSS TRANSMISSION: State a universal THEME of "The Last Signal Keeper" (do NOT name Corin or Io-4 in the theme statement), then explain ONE specific decision Corin made that proves it.',
+            rubric: [
+              { label: 'States a universal theme (cooperation / helping rivals / doing right despite risk)', keys: ['cooperat', 'help', 'rival', 'surviv', 'compassion', 'rule', 'right', 'risk', 'kind', 'together', 'human'] },
+              { label: 'Cites Corin’s specific action (overrode lock / shared beam / rescued Vesta skiff)', keys: ['beam', 'overrid', 'lock', 'channel', 'rescu', 'guid', 'vesta', 'skiff', 'protocol', 'signal'] }
+            ],
+            model: 'Theme: Shared survival and compassion are more important than rivalry or rigid rules. Corin proves this when he overrides the locked emergency channel—risking his promotion—to broadcast a navigation beam that saves the stranded Vesta pilot.'
+          }
+        ]
+      },
+
+      {
+        id: 's5', num: 5, name: 'Character & World', teks: 'TEKS 5.8B, 6.7B, 5.8D, 6.7D',
+        skill: 'Character Development & Setting Analysis',
+        desc: 'Track internal vs. external character change and analyze how setting actively drives plot conflict.',
+        gameId: 'brickbreaker', gameName: '🧱 Laser Brick-Breaker',
+        overdriveDesc: 'Laser Paddle + 2 Titan Fortress Stages',
+        passageTitle: 'Dust Over Fort Caldera', lexile: '1175L • Historical Adventure (1935)',
+        paragraphs: [
+          'In April 1935, the Texas Panhandle had not seen measurable rain in eleven months. <span data-clue="s5_q1">At the Fort Caldera telegraph shack, fifteen-year-old Tomas padlocked the cistern lid every evening, privately proud that his meticulous rationing kept his station supplied while neighboring farms withered.</span> When sixteen-year-old Elena from the ridge farm asked to borrow a spare oil lantern, Tomas stiffly refused, calling her family "unprepared."',
+          '<span data-clue="s5_q3">At noon, the northern horizon turned the color of bruised ink: a Black Blizzard—a wall of static-charged topsoil towering two thousand feet high—swallowed the sun in three minutes.</span> Visibility dropped to zero. <span data-clue="s5_q2">Through the howling grit, the telegraph key clattered an urgent wire: a repair crew’s handcar had derailed half a mile east, and the men were lost in the blinding dust.</span>',
+          'Tomas grabbed a rope and stepped onto the porch, only to be spun sideways by fifty-mile-per-hour gusts; within ten paces, he could not even see his own boots. <span data-clue="s5_q5">Suddenly, Elena’s gloved hand gripped his sleeve—she had tied knotted twine along every fence post from her ridge to the rail line months ago, reading the wind angle by touch.</span>',
+          '<span data-clue="s5_q4">Swallowing his pride, Tomas tied his rope to Elena’s waist and followed her lead step by blind step until they reached the stranded rail workers and guided all four back to the shack.</span> <span data-clue="s5_q6">Once inside, Tomas unlocked the cistern padlock without being asked, ladling water into tin cups for Elena and the crew before pouring a drop for himself.</span>'
+        ],
+        questions: [
+          {
+            id: 's5_q1', type: 'mcq', skill: 'Character Motivation',
+            prompt: 'In paragraph 1, what does Tomas’s refusal to lend Elena a lantern reveal about his initial character?',
+            choices: [
+              'He is overly proud of his own preparation and unfairly judgmental of neighbors.',
+              'He secretly has no oil lanterns left in the telegraph shack.',
+              'He is terrified of the dark and cannot spare any light.',
+              'He is following a strict railroad law against helping farmers.'
+            ],
+            ans: 0,
+            debrief: 'Paragraph 1 notes he was "privately proud" of his rationing and "stiffly refused, calling her family \'unprepared.\'"'
+          },
+          {
+            id: 's5_q2', type: 'mcq', skill: 'Character Catalyst',
+            prompt: 'What exact event acts as the catalyst that forces Tomas to confront his own limitations?',
+            choices: [
+              'Receiving the distress wire about the derailed rail crew during the Black Blizzard',
+              'Padlocking the cistern lid every evening in April',
+              'Watching neighboring farms wither during the eleven-month drought',
+              'Listening to Elena explain how to tie knotted twine'
+            ],
+            ans: 0,
+            debrief: 'The emergency wire during zero-visibility dust pushes Tomas outside, where he immediately discovers his own planning isn’t enough.'
+          },
+          {
+            id: 's5_q3', type: 'mcq', skill: 'Setting Analysis',
+            prompt: 'How does the 1935 Dust Bowl setting function in this story?',
+            choices: [
+              'As an active antagonist that creates the life-or-death conflict and strips away Tomas’s self-sufficiency',
+              'As decorative background scenery that has little effect on the characters’ decisions',
+              'As a minor inconvenience that delays the mail train by ten minutes',
+              'As a symbol of Tomas’s excitement about living in Texas'
+            ],
+            ans: 0,
+            debrief: 'The Black Blizzard’s zero visibility and 50-mph winds directly cause the derailment crisis and force Tomas to rely on Elena.'
+          },
+          {
+            id: 's5_q4', type: 'mcq', skill: 'Character Development',
+            prompt: 'How has Tomas changed from the beginning of the passage to the end?',
+            choices: [
+              'From rigid, self-centered pride to humble gratitude and generosity',
+              'From reckless carelessness to strict, solitary rationing',
+              'From trusting everyone to locking away all his supplies',
+              'From wanting to leave Texas to becoming a ridge farmer'
+            ],
+            ans: 0,
+            debrief: 'He moves from padlocking water and judging Elena to "swallowing his pride," following her lead, and serving everyone water before himself.'
+          },
+          {
+            id: 's5_q5', type: 'twopart', skill: 'Setting + Text Evidence',
+            promptA: 'Part A: Why was Elena’s preparation more valuable than Tomas’s during the rescue?',
+            choicesA: [
+              'Her tactile fence-post twine system worked even when the dust eliminated all visibility.',
+              'She owned a faster handcar that could outrun the storm.',
+              'She had a brighter oil lantern that cut through two thousand feet of dust.',
+              'She knew how to operate the telegraph key faster than Tomas.'
+            ],
+            ansA: 0,
+            promptB: 'Part B: Which detail from paragraph 3 proves Part A?',
+            choicesB: [
+              '"she had tied knotted twine along every fence post from her ridge to the rail line months ago, reading the wind angle by touch."',
+              '"Tomas grabbed a rope and stepped onto the porch"',
+              '"Visibility dropped to zero."',
+              '"the telegraph key clattered an urgent wire"'
+            ],
+            ansB: 0,
+            debrief: 'Elena’s touch-based twine system was specifically adapted to zero-visibility dust storms.'
+          },
+          {
+            id: 's5_q6', type: 'boss', skill: 'Boss: Character & Setting',
+            prompt: '⚠️ BOSS TRANSMISSION: Explain how Tomas changes from the start to the end of "Dust Over Fort Caldera," AND explain how the 1935 Dust Bowl setting specifically forced that change.',
+            rubric: [
+              { label: 'Describes Tomas’s change (proud/selfish → humble/generous, unlocking water)', keys: ['proud', 'pride', 'selfish', 'humble', 'generous', 'share', 'unlock', 'water', 'cistern', 'rely', 'trust'] },
+              { label: 'Connects change to the Dust Bowl setting (Black Blizzard / zero visibility / wind)', keys: ['dust', 'blizzard', 'storm', 'visibility', 'blind', 'wind', 'setting', '1935', 'drought'] }
+            ],
+            model: 'Tomas changes from proud and judgmental—padlocking his water and refusing Elena a lantern—to humble and generous, unlocking the cistern to serve everyone first. The 1935 Black Blizzard forced this change by blinding him in zero-visibility dust, proving he could not survive or rescue the crew without Elena’s help.'
+          }
+        ]
+      },
+
+      {
+        id: 's6', num: 6, name: 'Dual-Core Synthesis', teks: 'TEKS 5.6F, 6.5F, 5.6H, 6.5H, 6.6B',
+        skill: 'Inference & Multi-Text Synthesis',
+        desc: 'Compare paired primary and scientific sources to infer motives and synthesize new conclusions.',
+        gameId: 'minesweeper', gameName: '💣 Tactical Minesweeper',
+        overdriveDesc: 'Unlocks 12×12 Pro Sector (24 Mines)',
+        paired: true,
+        passageTitle: 'Paired Dossier: The Emerald Cavern Anomaly', lexile: '1190L • Paired Texts',
+        sourceA: {
+          title: 'SOURCE A: Field Log of Dr. Aris Vance (Oct 14, 1924)',
+          paragraphs: [
+            '<span data-clue="s6_q1">At 400 feet below the limestone rim, our expedition encountered an uncanny phenomenon no map warned us about.</span> <span data-clue="s6_q5">The moment we entered the lower gallery, both of our brass pocket compasses began spinning wildly before locking nearly forty degrees off magnetic north.</span>',
+            '<span data-clue="s6_q4">Even stranger, when we doused our carbide lamps to conserve fuel, a ghostly emerald luminescence pulsed steadily along the damp mineral ledges where water seeped from the ceiling.</span> <span data-clue="s6_q2">Having exhausted every geological explanation known to our 1924 survey team, I can only conclude that an ancient, undiscovered magnetic force guards this cavern.</span>'
+          ]
+        },
+        sourceB: {
+          title: 'SOURCE B: Geophysical Survey Bulletin #408 (2025)',
+          paragraphs: [
+            '<span data-clue="s6_q3">Modern core-drilling in southwestern limestone caverns has mapped dense subsurface veins of magnetite—a naturally magnetic iron ore.</span> <span data-clue="s6_q5">When explorers pass within ten meters of a concentrated magnetite seam, standard needle compasses deflect by 35 to 45 degrees from true magnetic north.</span>',
+            '<span data-clue="s6_q4">Separately, biologists surveying the same wet mineral ledges identified colonies of <em>Mycena</em>, a bioluminescent cave fungus.</span> <span data-clue="s6_q6">Fed by mineral-rich water runoff in total darkness, these fungi emit a steady green glow visible to human eyes once artificial lights are switched off.</span>'
+          ]
+        },
+        questions: [
+          {
+            id: 's6_q1', type: 'mcq', skill: 'Inference (Source A)',
+            prompt: 'Based on Dr. Vance’s 1924 field log (Source A), what can the reader infer about his mindset?',
+            choices: [
+              'He was genuinely baffled and jumped to a mysterious explanation when his 1924 knowledge fell short.',
+              'He intentionally invented a fake story to keep other explorers away from iron ore.',
+              'He already knew about bioluminescent fungi but forgot their scientific name.',
+              'He refused to bring compasses or lamps into the limestone cavern.'
+            ],
+            ans: 0,
+            debrief: 'Vance notes he "exhausted every geological explanation known to our 1924 survey team" before concluding an "ancient, undiscovered magnetic force" was responsible.'
+          },
+          {
+            id: 's6_q2', type: 'mcq', skill: 'Author Perspective',
+            prompt: 'How does the author’s purpose in Source A differ from the author’s purpose in Source B?',
+            choices: [
+              'Source A records a dramatic firsthand account of an unexplained mystery; Source B provides objective modern scientific explanations.',
+              'Source A argues against cave exploration; Source B persuades tourists to visit the cavern.',
+              'Both sources try to prove that an ancient magnetic force guards the cavern.',
+              'Source A uses modern core-drilling data; Source B relies on 1924 carbide lamps.'
+            ],
+            ans: 0,
+            debrief: 'Source A is a 1924 firsthand explorer’s journal speculating about a mystery; Source B is a 2025 scientific bulletin explaining the physical and biological causes.'
+          },
+          {
+            id: 's6_q3', type: 'mcq', skill: 'Cross-Text Synthesis',
+            prompt: 'Synthesizing BOTH Source A and Source B, which conclusion is supported by combining the two texts?',
+            choices: [
+              'Dr. Vance walked within ten meters of a dense magnetite seam without realizing it was ordinary iron ore.',
+              'Carbide lamps from 1924 caused the Mycena fungi to stop glowing permanently.',
+              'Magnetite veins are the direct biological cause of the green glow on the ledges.',
+              'Modern 2025 scientists confirmed that Dr. Vance’s compasses were broken before he entered the cave.'
+            ],
+            ans: 0,
+            debrief: 'Source A reports a ~40° compass deflection; Source B states magnetite seams within 10 meters cause a 35°–45° deflection. Together, they show Vance passed right by a magnetite seam.'
+          },
+          {
+            id: 's6_q4', type: 'mcq', skill: 'Evaluating Evidence',
+            prompt: 'Which fact from Source B directly explains why Dr. Vance only saw the "ghostly emerald luminescence" after dousing his carbide lamps?',
+            choices: [
+              'Bioluminescent Mycena fungi emit a steady green glow visible in total darkness once artificial lights are off.',
+              'Core-drilling mapped dense magnetite iron-ore veins beneath the limestone.',
+              'Magnetite deflects needle compasses by up to 45 degrees.',
+              'Limestone caverns lie 400 feet below the surface rim.'
+            ],
+            ans: 0,
+            debrief: 'Source B explains that Mycena fungi glow steadily in total darkness once artificial lights are switched off, matching Vance’s observation.'
+          },
+          {
+            id: 's6_q5', type: 'twopart', skill: 'Synthesis + Dual Evidence',
+            promptA: 'Part A: Putting Source A and Source B together, what actually caused the TWO anomalies Dr. Vance witnessed?',
+            choicesA: [
+              'Two unrelated natural phenomena: magnetite iron ore (compasses) and Mycena cave fungi (green glow).',
+              'A single underground magnetic storm that made the water glow green.',
+              'Defective 1924 brass compasses leaking green chemical fuel.',
+              'An ancient civilization hiding magnetic lanterns in the ledges.'
+            ],
+            ansA: 0,
+            promptB: 'Part B: Which pair of details from BOTH sources proves Part A?',
+            choicesB: [
+              'Source A’s 40° compass lock + green ledges, paired with Source B’s magnetite seams + bioluminescent Mycena fungi.',
+              'Source A’s 1924 date, paired with Source B’s 2025 bulletin number.',
+              'Source A’s carbide lamps, paired with Source B’s core-drilling equipment.',
+              'Source A’s limestone rim, paired with Source B’s southwestern location.'
+            ],
+            ansB: 0,
+            debrief: 'Linking Vance’s two observations to Source B’s two separate causes (geological magnetite + biological Mycena) solves the entire mystery.'
+          },
+          {
+            id: 's6_q6', type: 'boss', skill: 'Boss: Multi-Text Synthesis',
+            prompt: '⚠️ BOSS TRANSMISSION: Synthesize Source A and Source B to explain (1) what Dr. Vance actually encountered in 1924, and (2) why his conclusion made sense for his era even though it proved inaccurate.',
+            rubric: [
+              { label: 'Explains magnetite caused the compass deflection', keys: ['magnetite', 'iron', 'ore', 'compass', 'seam', 'vein'] },
+              { label: 'Explains bioluminescent Mycena fungi caused the green glow', keys: ['fungi', 'fungus', 'mycena', 'bioluminesc', 'glow', 'green', 'emerald'] },
+              { label: 'Explains 1924 limits (no modern core-drilling/biology tools yet)', keys: ['1924', 'era', 'modern', 'tool', 'drill', 'didn\'t know', 'did not know', 'science', 'unexplained'] }
+            ],
+            model: 'Dr. Vance actually encountered two natural phenomena: subsurface magnetite iron-ore veins deflecting his compasses by 40 degrees, and bioluminescent Mycena fungi glowing green on wet ledges. His "ancient magnetic force" theory made sense in 1924 because he lacked modern core-drilling and biological surveys to identify the true causes.'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. PERSISTENT LOCALSTORAGE STATE (`nexus_protocol_v1`)
+    // =========================================================================
+    const STORE_KEY = 'nexus_protocol_v1';
+    let state = {
+      muted: false,
+      previewAllGames: false,
+      sectors: {},   // s1..s6: { cleared, bestScore, rank ('S'|'A'|'B'|null), sRank, runs }
+      skills: {},    // skillName: { right, total }
+      bossResponses: [], // { sector, prompt, text, passed, hits, time }
+      missLog: [],       // { sector, skill, prompt, picked, correct, time }
+      arcade: {
+        asteroidsHigh: 0,
+        lightsOutCleared: [],
+        snakeHigh: 0,
+        nonoSolved: [],
+        brickHigh: 0,
+        mineBestStd: null,
+        mineBestPro: null
+      }
+    };
+
+    function initSectorMap() {
+      SECTORS.forEach(s => {
+        if (!state.sectors[s.id]) {
+          state.sectors[s.id] = { cleared: false, bestScore: 0, rank: null, sRank: false, runs: 0 };
+        }
+      });
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          state = { ...state, ...p, arcade: { ...state.arcade, ...(p.arcade || {}) } };
+        }
+      } catch (e) {}
+      initSectorMap();
+    }
+
+    function saveState(refresh = true) {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (refresh) updateHUD();
+    }
+
+    function isGameUnlocked(sectorId) {
+      return state.previewAllGames || !!(state.sectors[sectorId] && state.sectors[sectorId].cleared);
+    }
+
+    function isOverdriveUnlocked(sectorId) {
+      return state.previewAllGames || !!(state.sectors[sectorId] && state.sectors[sectorId].sRank);
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION, TOAST & HUD
+    // =========================================================================
+    let activeMainTab = 'missions';
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2900);
+    }
+
+    function toggleMute() {
+      state.muted = !state.muted;
+      saveState(true);
+      if (!state.muted) SFX.click();
+    }
+
+    function updateHUD() {
+      const cleared = SECTORS.filter(s => state.sectors[s.id].cleared).length;
+      const sranks = SECTORS.filter(s => state.sectors[s.id].sRank).length;
+      const unlocked = SECTORS.filter(s => isGameUnlocked(s.id)).length;
+      document.getElementById('hud-sectors').textContent = `Sectors ${cleared}/6`;
+      document.getElementById('hud-sranks').textContent = `S-Ranks ${sranks}/6`;
+      document.getElementById('hud-games').textContent = `Vault ${unlocked}/6`;
+      document.getElementById('btn-mute').textContent = state.muted ? '🔇' : '🔊';
+    }
+
+    function switchMainTab(tab) {
+      SFX.click();
+      stopActiveGame();
+      activeMainTab = tab;
+      document.getElementById('main-nav').classList.remove('hidden');
+      ['missions', 'mission-run', 'vault', 'game-stage', 'parent'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tab);
+      });
+      ['missions', 'vault', 'parent'].forEach(t => {
+        document.getElementById(`nav-${t}`).classList.toggle('active', t === tab);
+      });
+      if (tab === 'missions') renderSectorsHub();
+      if (tab === 'vault') renderArcadeVault();
+      if (tab === 'parent') renderParentTab('overview');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 5. TAB 1: MISSION SECTORS HUB
+    // =========================================================================
+    function renderSectorsHub() {
+      const grid = document.getElementById('sectors-grid');
+      grid.innerHTML = '';
+      SECTORS.forEach(s => {
+        const ss = state.sectors[s.id];
+        const unl = isGameUnlocked(s.id);
+        const card = document.createElement('div');
+        card.className = `sector-card ${ss.sRank ? 'rank-s' : ''}`;
+        card.innerHTML = `
+          <div>
+            <div class="sc-top">
+              <div>
+                <div class="sc-num">SECTOR 0${s.num}</div>
+                <div class="sc-title">${s.name}</div>
+                <div class="sc-teks">${s.teks}</div>
+              </div>
+              <div class="rank-badge ${ss.rank || ''}">${ss.rank || '—'}</div>
+            </div>
+            <div class="sc-desc">${s.desc}</div>
+          </div>
+          <div class="sc-unlock ${unl ? 'open' : ''}">
+            ${unl ? '🔓 Unlocked: ' : '🔒 Unlocks: '}<strong>${s.gameName}</strong>
+            <div style="font-size:0.72rem;color:${ss.sRank ? 'var(--amber)' : 'var(--muted)'};margin-top:2px;">
+              ${ss.sRank ? '⚡ S-RANK OVERDRIVE ACTIVE' : `S-Rank Bonus: ${s.overdriveDesc}`}
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-cyan" style="flex:1;" onclick="startSector('${s.id}')">${ss.cleared ? '🔄 Replay for S-Rank' : '▶ Launch Mission'}</button>
+            ${unl ? `<button class="btn btn-violet btn-sm" onclick="launchArcadeGame('${s.id}')">🕹️ Play</button>` : ''}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 6. MISSION ENGINE (SPLIT-PANE, CLUE SCANNER, MCQ, 2-PART, SEQUENCE, BOSS)
+    // =========================================================================
+    let mr = {
+      sector: null, idx: 0, score: 0, scannerUsed: false,
+      answered: false, partA: null, partB: null, seqOrder: [], sourceView: 'A'
+    };
+
+    function startSector(secId) {
+      SFX.click();
+      const sector = SECTORS.find(x => x.id === secId);
+      mr = { sector, idx: 0, score: 0, scannerUsed: false, answered: false, partA: null, partB: null, seqOrder: [], sourceView: 'A' };
+
+      document.getElementById('main-nav').classList.add('hidden');
+      ['missions', 'vault', 'game-stage', 'parent'].forEach(v => document.getElementById(`view-${v}`).classList.add('hidden'));
+      document.getElementById('view-mission-run').classList.remove('hidden');
+
+      document.getElementById('mr-title').textContent = `Sector 0${sector.num}: ${sector.name}`;
+      document.getElementById('mr-scanner-warn').classList.add('hidden');
+      renderDossier();
+      loadMissionQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function exitMission() {
+      SFX.click();
+      switchMainTab('missions');
+    }
+
+    function renderDossier() {
+      const s = mr.sector;
+      document.getElementById('dos-title').textContent = s.passageTitle;
+      document.getElementById('dos-meta').textContent = s.lexile;
+      const tabsEl = document.getElementById('dos-source-tabs');
+      const bodyEl = document.getElementById('dos-body');
+
+      if (s.paired) {
+        tabsEl.classList.remove('hidden');
+        tabsEl.innerHTML = `
+          <button class="src-tab ${mr.sourceView === 'A' ? 'active' : ''}" onclick="setSourceView('A')">📄 SOURCE A: 1924 Field Log</button>
+          <button class="src-tab ${mr.sourceView === 'B' ? 'active' : ''}" onclick="setSourceView('B')">🔬 SOURCE B: 2025 Bulletin</button>
+          <button class="src-tab ${mr.sourceView === 'BOTH' ? 'active' : ''}" onclick="setSourceView('BOTH')">⚡ Split Both</button>
+        `;
+        const renderSrc = (src) => `
+          <div style="background:#0b1120;border:1.5px solid var(--border);border-radius:14px;padding:12px;">
+            <div style="font-size:0.84rem;font-weight:900;color:var(--amber);margin-bottom:8px;">${src.title}</div>
+            ${src.paragraphs.map((p, i) => `<div class="para-row"><span class="para-num">P${i + 1}</span><div>${p}</div></div>`).join('')}
+          </div>`;
+        if (mr.sourceView === 'A') bodyEl.innerHTML = renderSrc(s.sourceA);
+        else if (mr.sourceView === 'B') bodyEl.innerHTML = renderSrc(s.sourceB);
+        else bodyEl.innerHTML = `<div class="split-sources">${renderSrc(s.sourceA)}${renderSrc(s.sourceB)}</div>`;
+      } else {
+        tabsEl.classList.add('hidden');
+        bodyEl.innerHTML = s.paragraphs.map((p, i) => `<div class="para-row"><span class="para-num">P${i + 1}</span><div>${p}</div></div>`).join('');
+      }
+    }
+
+    function setSourceView(v) {
+      SFX.click();
+      mr.sourceView = v;
+      renderDossier();
+    }
+
+    function clearClueHighlights() {
+      document.querySelectorAll('.clue-lit').forEach(el => el.classList.remove('clue-lit'));
+    }
+
+    function highlightClue(qId) {
+      if (mr.sector.paired) {
+        mr.sourceView = 'BOTH';
+        renderDossier();
+      }
+      clearClueHighlights();
+      const targets = document.querySelectorAll(`[data-clue="${qId}"]`);
+      targets.forEach(el => el.classList.add('clue-lit'));
+      if (targets.length > 0) {
+        targets[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function activateClueScanner() {
+      SFX.click();
+      const q = mr.sector.questions[mr.idx];
+      mr.scannerUsed = true;
+      document.getElementById('mr-scanner-warn').classList.remove('hidden');
+      highlightClue(q.id);
+      showToast('🔍 Clue Scanner engaged — evidence highlighted! (S-Rank locked for this run)');
+    }
+
+    function loadMissionQuestion() {
+      const q = mr.sector.questions[mr.idx];
+      mr.answered = false;
+      mr.partA = null; mr.partB = null;
+      clearClueHighlights();
+
+      document.getElementById('mr-prog').textContent = `Q ${mr.idx + 1} / 6`;
+      const tag = document.getElementById('q-type-tag');
+      tag.className = `q-type-tag ${q.type === 'boss' ? 'boss' : ''}`;
+      tag.textContent = q.type === 'mcq' ? 'ANALYTICAL MCQ'
+        : (q.type === 'twopart' ? 'TWO-PART CLAIM + EVIDENCE'
+        : (q.type === 'sequence' ? 'CHRONOLOGICAL SEQUENCE' : '⚠️ BOSS TRANSMISSION'));
+
+      document.getElementById('btn-scanner').disabled = false;
+      document.getElementById('q-prompt').textContent = q.type === 'twopart' ? q.promptA : q.prompt;
+      document.getElementById('q-debrief').classList.add('hidden');
+
+      const area = document.getElementById('q-input-area');
+      area.innerHTML = '';
+
+      if (q.type === 'mcq') {
+        const col = document.createElement('div');
+        col.className = 'choices-col';
+        const letters = ['A', 'B', 'C', 'D'];
+        q.choices.forEach((txt, i) => {
+          const b = document.createElement('button');
+          b.className = 'choice-btn';
+          b.innerHTML = `<span class="ch-letter">${letters[i]}</span><span>${txt}</span>`;
+          b.onclick = () => gradeMCQ(i, b);
+          col.appendChild(b);
+        });
+        area.appendChild(col);
+      } else if (q.type === 'twopart') {
+        const letters = ['A', 'B', 'C', 'D'];
+        area.innerHTML = `
+          <div class="choices-col" id="tp-a"></div>
+          <div style="font-size:1rem;font-weight:800;color:var(--cyan);margin:12px 0 8px;">${q.promptB}</div>
+          <div class="choices-col" id="tp-b"></div>
+          <button class="btn btn-cyan" id="btn-tp-submit" onclick="gradeTwoPart()">Lock In Both Parts ✓</button>
+        `;
+        const colA = document.getElementById('tp-a');
+        q.choicesA.forEach((txt, i) => {
+          const b = document.createElement('button');
+          b.className = 'choice-btn';
+          b.innerHTML = `<span class="ch-letter">${letters[i]}</span><span>${txt}</span>`;
+          b.onclick = () => { if (mr.answered) return; SFX.click(); mr.partA = i; colA.querySelectorAll('.choice-btn').forEach((x, idx) => x.classList.toggle('selected', idx === i)); };
+          colA.appendChild(b);
+        });
+        const colB = document.getElementById('tp-b');
+        q.choicesB.forEach((txt, i) => {
+          const b = document.createElement('button');
+          b.className = 'choice-btn';
+          b.innerHTML = `<span class="ch-letter">${letters[i]}</span><span>${txt}</span>`;
+          b.onclick = () => { if (mr.answered) return; SFX.click(); mr.partB = i; colB.querySelectorAll('.choice-btn').forEach((x, idx) => x.classList.toggle('selected', idx === i)); };
+          colB.appendChild(b);
+        });
+      } else if (q.type === 'sequence') {
+        mr.seqOrder = [...q.items].sort(() => Math.random() - 0.5);
+        // Ensure not already in exact solved order
+        if (mr.seqOrder.every((it, i) => it.id === q.items[i].id)) {
+          [mr.seqOrder[0], mr.seqOrder[1]] = [mr.seqOrder[1], mr.seqOrder[0]];
+        }
+        renderSequenceUI();
+      } else if (q.type === 'boss') {
+        area.innerHTML = `
+          <textarea id="boss-input" class="boss-area" placeholder="Type your analytical response here..."></textarea>
+          <div class="boss-meta">
+            <span id="boss-wc">0 words • 0 chars</span>
+            <span>Address all key parts of the prompt</span>
+          </div>
+          <button class="btn btn-violet" id="btn-boss-submit" onclick="gradeBoss()">⚡ Transmit Boss Response</button>
+        `;
+        document.getElementById('boss-input').addEventListener('input', (e) => {
+          const v = e.target.value.trim();
+          const words = v ? v.split(/\s+/).length : 0;
+          document.getElementById('boss-wc').textContent = `${words} words • ${e.target.value.length} chars`;
+        });
+      }
+    }
+
+    function renderSequenceUI() {
+      const area = document.getElementById('q-input-area');
+      area.innerHTML = `
+        <div class="seq-list">
+          ${mr.seqOrder.map((it, i) => `
+            <div class="seq-item">
+              <span class="seq-idx">${i + 1}</span>
+              <span class="seq-text">${it.text}</span>
+              <div class="seq-arrows">
+                <button class="seq-arr" ${i === 0 || mr.answered ? 'disabled' : ''} onclick="moveSeq(${i}, -1)">▲</button>
+                <button class="seq-arr" ${i === mr.seqOrder.length - 1 || mr.answered ? 'disabled' : ''} onclick="moveSeq(${i}, 1)">▼</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        ${!mr.answered ? '<button class="btn btn-cyan" onclick="gradeSequence()">Lock In Timeline ✓</button>' : ''}
+      `;
+    }
+
+    function moveSeq(idx, dir) {
+      SFX.click();
+      const target = idx + dir;
+      if (target < 0 || target >= mr.seqOrder.length) return;
+      [mr.seqOrder[idx], mr.seqOrder[target]] = [mr.seqOrder[target], mr.seqOrder[idx]];
+      renderSequenceUI();
+    }
+
+    function recordSkill(skillName, isRight) {
+      if (!state.skills[skillName]) state.skills[skillName] = { right: 0, total: 0 };
+      state.skills[skillName].total += 1;
+      if (isRight) state.skills[skillName].right += 1;
+    }
+
+    function logMiss(skill, prompt, picked, correct) {
+      state.missLog.unshift({
+        sector: mr.sector.name, skill, prompt, picked, correct,
+        time: new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+      });
+      if (state.missLog.length > 60) state.missLog.pop();
+    }
+
+    function showDebrief(isRight, title, bodyHtml) {
+      mr.answered = true;
+      document.getElementById('btn-scanner').disabled = true;
+      const q = mr.sector.questions[mr.idx];
+      highlightClue(q.id);
+
+      const box = document.getElementById('q-debrief');
+      box.className = `debrief-box ${isRight ? '' : 'miss'}`;
+      box.innerHTML = `
+        <div style="font-weight:900;font-size:1.05rem;color:${isRight ? 'var(--emerald)' : 'var(--crimson)'};margin-bottom:6px;">${title}</div>
+        <div style="font-size:0.88rem;color:#e2e8f0;margin-bottom:12px;">${bodyHtml}</div>
+        <button class="btn btn-cyan btn-sm" onclick="nextMissionQ()">${mr.idx === 5 ? 'Complete Sector 🏆' : 'Next Question →'}</button>
+      `;
+      box.classList.remove('hidden');
+      saveState(false);
+    }
+
+    function gradeMCQ(idx, btnEl) {
+      if (mr.answered) return;
+      const q = mr.sector.questions[mr.idx];
+      const allBtns = document.querySelectorAll('#q-input-area .choice-btn');
+      allBtns.forEach(b => b.disabled = true);
+
+      const isRight = idx === q.ans;
+      recordSkill(q.skill, isRight);
+      allBtns[q.ans].classList.add('ok');
+      if (isRight) {
+        SFX.ok(); mr.score += 1;
+        showDebrief(true, '✅ TARGET CONFIRMED', q.debrief);
+      } else {
+        SFX.err(); btnEl.classList.add('err');
+        logMiss(q.skill, q.prompt, q.choices[idx], q.choices[q.ans]);
+        showDebrief(false, '❌ SIGNAL MISMATCH', q.debrief);
+      }
+    }
+
+    function gradeTwoPart() {
+      if (mr.answered) return;
+      if (mr.partA === null || mr.partB === null) { showToast('Select an answer for BOTH Part A and Part B!'); return; }
+      const q = mr.sector.questions[mr.idx];
+      const aBtns = document.querySelectorAll('#tp-a .choice-btn');
+      const bBtns = document.querySelectorAll('#tp-b .choice-btn');
+      aBtns.forEach(b => b.disabled = true);
+      bBtns.forEach(b => b.disabled = true);
+      document.getElementById('btn-tp-submit').classList.add('hidden');
+
+      const okA = mr.partA === q.ansA;
+      const okB = mr.partB === q.ansB;
+      const bothOk = okA && okB;
+
+      aBtns[q.ansA].classList.add('ok');
+      bBtns[q.ansB].classList.add('ok');
+      if (!okA) aBtns[mr.partA].classList.add('err');
+      if (!okB) bBtns[mr.partB].classList.add('err');
+
+      recordSkill(q.skill, bothOk);
+      if (bothOk) {
+        SFX.ok(); mr.score += 1;
+        showDebrief(true, '✅ BOTH PARTS VERIFIED', q.debrief);
+      } else {
+        SFX.err();
+        const detail = `Part A: ${okA ? 'Correct' : 'Missed'} • Part B: ${okB ? 'Correct' : 'Missed'}. ${q.debrief}`;
+        logMiss(q.skill, q.promptA, `A:${mr.partA} B:${mr.partB}`, `A:${q.ansA} B:${q.ansB}`);
+        showDebrief(false, '❌ TWO-PART MISMATCH (Both Parts Required)', detail);
+      }
+    }
+
+    function gradeSequence() {
+      if (mr.answered) return;
+      const q = mr.sector.questions[mr.idx];
+      const isRight = mr.seqOrder.every((it, i) => it.id === q.items[i].id);
+      recordSkill(q.skill, isRight);
+      mr.answered = true;
+      renderSequenceUI();
+      if (isRight) {
+        SFX.ok(); mr.score += 1;
+        showDebrief(true, '✅ TIMELINE RECONSTRUCTED', q.debrief);
+      } else {
+        SFX.err();
+        logMiss(q.skill, q.prompt, mr.seqOrder.map(x => x.id).join('>'), q.items.map(x => x.id).join('>'));
+        showDebrief(false, '❌ CHRONOLOGY ERROR', q.debrief);
+      }
+    }
+
+    function gradeBoss() {
+      if (mr.answered) return;
+      const q = mr.sector.questions[mr.idx];
+      const raw = (document.getElementById('boss-input').value || '').trim();
+      if (raw.length < 15) { showToast('Write a complete thought (at least a few words) before transmitting!'); return; }
+
+      document.getElementById('boss-input').disabled = true;
+      document.getElementById('btn-boss-submit').classList.add('hidden');
+
+      const low = raw.toLowerCase();
+      let hits = 0;
+      const rubricHtml = q.rubric.map(r => {
+        const hit = r.keys.some(k => low.includes(k));
+        if (hit) hits += 1;
+        return `<div style="color:${hit ? 'var(--emerald)' : 'var(--amber)'};">${hit ? '✅' : '○'} ${r.label}</div>`;
+      }).join('');
+
+      const passed = hits >= 2;
+      recordSkill(q.skill, passed);
+      state.bossResponses.unshift({
+        sector: mr.sector.name, prompt: q.prompt, text: raw, passed,
+        hits: `${hits}/${q.rubric.length}`,
+        time: new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+      });
+      if (state.bossResponses.length > 40) state.bossResponses.pop();
+
+      const bodyHtml = `
+        <div class="rubric-list">${rubricHtml}</div>
+        <div style="background:#10182b;border:1px solid var(--border);border-radius:10px;padding:10px;margin-top:8px;">
+          <strong style="color:var(--cyan);">Model Analytical Answer:</strong><br/>${q.model}
+        </div>
+      `;
+
+      if (passed) {
+        SFX.ok(); mr.score += 1;
+        showDebrief(true, `⚡ BOSS TRANSMISSION ACCEPTED (${hits}/${q.rubric.length} Checkpoints)`, bodyHtml);
+      } else {
+        SFX.err();
+        logMiss(q.skill, q.prompt, raw.slice(0, 60), q.model.slice(0, 60));
+        showDebrief(false, `⚠️ BOSS TRANSMISSION NEEDS MORE EVIDENCE (${hits}/${q.rubric.length})`, bodyHtml);
+      }
+    }
+
+    function nextMissionQ() {
+      SFX.click();
+      if (mr.idx < 5) {
+        mr.idx += 1;
+        loadMissionQuestion();
+      } else {
+        completeSector();
+      }
+    }
+
+    function completeSector() {
+      const s = mr.sector;
+      const ss = state.sectors[s.id];
+      ss.runs += 1;
+      if (mr.score > ss.bestScore) ss.bestScore = mr.score;
+
+      let runRank = null;
+      if (mr.score === 6 && !mr.scannerUsed) {
+        runRank = 'S'; ss.sRank = true; ss.cleared = true; ss.rank = 'S';
+      } else if (mr.score >= 5) {
+        runRank = 'A'; ss.cleared = true; if (ss.rank !== 'S') ss.rank = 'A';
+      } else if (mr.score >= 4) {
+        runRank = 'B'; ss.cleared = true; if (!ss.rank) ss.rank = 'B';
+      }
+
+      saveState(true);
+      SFX.fanfare();
+
+      const modal = document.getElementById('modal-box');
+      modal.innerHTML = `
+        <div style="font-size:3rem;margin-bottom:4px;">${runRank === 'S' ? '🏆' : (runRank ? '🔓' : '⚠️')}</div>
+        <h2 style="font-size:1.55rem;font-weight:900;color:${runRank === 'S' ? 'var(--amber)' : 'var(--cyan)'};">
+          ${runRank ? `SECTOR CLEARED — RANK ${runRank}!` : 'SECTOR INCOMPLETE'}
+        </h2>
+        <p class="mono" style="font-size:1rem;color:#fff;margin:8px 0;">Score: ${mr.score} / 6 (${Math.round((mr.score/6)*100)}%) ${mr.scannerUsed ? '• Scanner Used' : '• Zero Hints'}</p>
+        ${runRank ? `
+          <div style="background:#0b1120;border:2px solid ${runRank === 'S' ? 'var(--amber)' : 'var(--emerald)'};border-radius:14px;padding:12px;margin:12px 0;">
+            <div style="font-size:0.74rem;font-weight:900;color:var(--emerald);">🕹️ ARCADE VAULT UNLOCKED</div>
+            <div style="font-size:1.1rem;font-weight:900;color:#fff;margin-top:2px;">${s.gameName}</div>
+            ${runRank === 'S' ? `<div style="font-size:0.8rem;color:var(--amber);font-weight:800;margin-top:4px;">⚡ S-RANK OVERDRIVE ACTIVATED: ${s.overdriveDesc}!</div>` : `<div style="font-size:0.76rem;color:var(--muted);margin-top:4px;">Replay for 6/6 with zero Clue Scanner uses to unlock S-Rank Overdrive!</div>`}
+          </div>
+        ` : `<p style="font-size:0.86rem;color:var(--muted);margin:10px 0;">Score at least 4/6 (67%) to unlock ${s.gameName}.</p>`}
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
+          ${runRank ? `<button class="btn btn-violet" onclick="closeModal();launchArcadeGame('${s.id}')">🕹️ Play ${s.gameName} Now!</button>` : ''}
+          <button class="btn btn-cyan" onclick="closeModal();startSector('${s.id}')">🔄 Replay Sector</button>
+          <button class="btn btn-slate" onclick="closeModal();switchMainTab('missions')">Back to Sectors</button>
+        </div>
+      `;
+      document.getElementById('modal-bg').classList.remove('hidden');
+    }
+
+    function closeModal() { document.getElementById('modal-bg').classList.add('hidden'); }
+
+    // =========================================================================
+    // 7. TAB 2: ARCADE VAULT & LIFECYCLE CONTROLLER
+    // =========================================================================
+    let activeRaf = null;
+    let activeIntervals = [];
+    let activeCleanup = null;
+
+    function stopActiveGame() {
+      if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf = null; }
+      activeIntervals.forEach(id => clearInterval(id));
+      activeIntervals = [];
+      if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+    }
+
+    function renderArcadeVault() {
+      const grid = document.getElementById('vault-grid');
+      grid.innerHTML = '';
+      SECTORS.forEach(s => {
+        const unl = isGameUnlocked(s.id);
+        const od = isOverdriveUnlocked(s.id);
+        let statTxt = '';
+        if (s.gameId === 'asteroids') statTxt = `High Score: ${state.arcade.asteroidsHigh}`;
+        if (s.gameId === 'lightsout') statTxt = `Cleared: ${state.arcade.lightsOutCleared.length}/${od ? 12 : 8}`;
+        if (s.gameId === 'snake') statTxt = `High Score: ${state.arcade.snakeHigh}`;
+        if (s.gameId === 'nonograms') statTxt = `Solved: ${state.arcade.nonoSolved.length}/${od ? 9 : 6}`;
+        if (s.gameId === 'brickbreaker') statTxt = `High Score: ${state.arcade.brickHigh}`;
+        if (s.gameId === 'minesweeper') statTxt = `Best: ${state.arcade.mineBestStd ? state.arcade.mineBestStd + 's' : '—'}`;
+
+        const tile = document.createElement('div');
+        tile.className = `game-tile ${unl ? '' : 'locked'} ${od ? 'overdrive' : ''}`;
+        tile.innerHTML = `
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="mono" style="font-size:0.72rem;color:var(--cyan);">SECTOR 0${s.num}</span>
+              <span class="mono" style="font-size:0.72rem;font-weight:900;color:${od ? 'var(--amber)' : (unl ? 'var(--emerald)' : 'var(--muted)')};">
+                ${od ? '⚡ S-RANK OVERDRIVE' : (unl ? '🔓 UNLOCKED' : '🔒 LOCKED')}
+              </span>
+            </div>
+            <div style="font-size:1.15rem;font-weight:900;color:#fff;margin-bottom:4px;">${s.gameName}</div>
+            <div style="font-size:0.78rem;color:var(--muted);font-weight:600;margin-bottom:6px;">Overdrive: ${s.overdriveDesc}</div>
+            <div class="mono" style="font-size:0.78rem;color:var(--violet);">${statTxt}</div>
+          </div>
+          ${unl
+            ? `<button class="btn btn-cyan" onclick="launchArcadeGame('${s.id}')">▶ Play Game</button>`
+            : `<button class="btn btn-slate" onclick="startSector('${s.id}')">Clear Sector 0${s.num} to Unlock</button>`}
+        `;
+        grid.appendChild(tile);
+      });
+    }
+
+    function exitGameStage() {
+      SFX.click();
+      switchMainTab('vault');
+    }
+
+    function launchArcadeGame(secId) {
+      stopActiveGame();
+      const s = SECTORS.find(x => x.id === secId);
+      const od = isOverdriveUnlocked(secId);
+
+      document.getElementById('main-nav').classList.add('hidden');
+      ['missions', 'mission-run', 'vault', 'parent'].forEach(v => document.getElementById(`view-${v}`).classList.add('hidden'));
+      document.getElementById('view-game-stage').classList.remove('hidden');
+
+      document.getElementById('gs-title').textContent = s.gameName;
+      document.getElementById('gs-mode-lbl').textContent = od ? `⚡ S-RANK OVERDRIVE ACTIVE (${s.overdriveDesc})` : 'Standard Mode (Earn S-Rank for Overdrive!)';
+      document.getElementById('gs-extra-controls').innerHTML = '';
+
+      if (s.gameId === 'asteroids') initAsteroids(od);
+      else if (s.gameId === 'lightsout') initLightsOut(od);
+      else if (s.gameId === 'snake') initSnake(od);
+      else if (s.gameId === 'nonograms') initNonograms(od);
+      else if (s.gameId === 'brickbreaker') initBrickBreaker(od);
+      else if (s.gameId === 'minesweeper') initMinesweeper(od);
+    }
+
+    // =========================================================================
+    // GAME 1: 👾 NEON ASTEROID DEFENSE
+    // =========================================================================
+    function initAsteroids(overdrive) {
+      const body = document.getElementById('gs-body');
+      body.innerHTML = `
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-weight:900;font-family:var(--mono);font-size:0.88rem;">
+          <span>SCORE: <strong id="ast-sc" style="color:var(--cyan);">0</strong></span>
+          <span>WAVE: <strong id="ast-wv" style="color:var(--amber);">1</strong></span>
+          <span>SHIELD: <strong id="ast-hp" style="color:var(--emerald);">3</strong></span>
+          <span>BEST: <strong id="ast-hi" style="color:var(--violet);">${state.arcade.asteroidsHigh}</strong></span>
+        </div>
+        <div class="canvas-box"><canvas id="ast-cv" width="720" height="450"></canvas></div>
+        <div class="ctrl-bar">
+          <button class="btn btn-slate" id="ast-l">◀ Left</button>
+          <button class="btn btn-crimson" id="ast-f">⚡ FIRE</button>
+          <button class="btn btn-slate" id="ast-r">Right ▶</button>
+          <button class="btn btn-cyan btn-sm" onclick="initAsteroids(${overdrive})">🔄 Restart</button>
+        </div>
+      `;
+      const cv = document.getElementById('ast-cv'), ctx = cv.getContext('2d');
+      let score = 0, wave = 1, hp = 3, over = false, tick = 0, rapid = 0;
+      let shipX = 360, keys = { l: false, r: false, f: false };
+      let bullets = [], roids = [], drops = [], boss = null;
+
+      function spawnWave() {
+        const count = 4 + wave * 2;
+        for (let i = 0; i < count; i++) {
+          roids.push({ x: 40 + Math.random() * 640, y: -30 - Math.random() * 220, r: 22 + Math.random() * 14, vx: (Math.random() - 0.5) * 1.6, vy: 1.1 + wave * 0.18 });
+        }
+        if (overdrive && wave % 3 === 0) {
+          boss = { x: 360, y: 62, vx: 2.6, hp: 18 + wave * 2, maxHp: 18 + wave * 2 };
+        }
+      }
+      spawnWave();
+
+      function fire() {
+        if (over) return;
+        SFX.laser();
+        if (overdrive) {
+          bullets.push({ x: shipX - 12, y: 394, vy: -9.5 }, { x: shipX + 12, y: 394, vy: -9.5 });
+        } else {
+          bullets.push({ x: shipX, y: 392, vy: -9.5 });
+        }
+      }
+
+      const kd = (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a') keys.l = true;
+        if (e.key === 'ArrowRight' || e.key === 'd') keys.r = true;
+        if (e.code === 'Space') { e.preventDefault(); keys.f = true; }
+      };
+      const ku = (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a') keys.l = false;
+        if (e.key === 'ArrowRight' || e.key === 'd') keys.r = false;
+        if (e.code === 'Space') keys.f = false;
+      };
+      window.addEventListener('keydown', kd); window.addEventListener('keyup', ku);
+
+      const bindHold = (id, prop) => {
+        const el = document.getElementById(id);
+        el.onpointerdown = (e) => { e.preventDefault(); keys[prop] = true; };
+        el.onpointerup = el.onpointerleave = () => { keys[prop] = false; };
+      };
+      bindHold('ast-l', 'l'); bindHold('ast-r', 'r'); bindHold('ast-f', 'f');
+
+      cv.onpointermove = (e) => {
+        if (e.buttons || e.pointerType === 'touch') {
+          const r = cv.getBoundingClientRect();
+          shipX = Math.max(26, Math.min(694, ((e.clientX - r.left) / r.width) * 720));
+        }
+      };
+      cv.onpointerdown = (e) => {
+        const r = cv.getBoundingClientRect();
+        shipX = Math.max(26, Math.min(694, ((e.clientX - r.left) / r.width) * 720));
+        fire();
+      };
+
+      function loop() {
+        tick++;
+        ctx.fillStyle = '#050811'; ctx.fillRect(0, 0, 720, 450);
+
+        if (!over) {
+          if (keys.l) shipX = Math.max(26, shipX - 6.5);
+          if (keys.r) shipX = Math.min(694, shipX + 6.5);
+          if (rapid > 0) rapid--;
+          const cd = rapid > 0 ? 6 : 12;
+          if (keys.f && tick % cd === 0) fire();
+
+          if (roids.length === 0 && !boss) {
+            wave += 1; document.getElementById('ast-wv').textContent = wave;
+            spawnWave();
+          }
+        }
+
+        // Bullets
+        ctx.fillStyle = overdrive ? '#fbbf24' : '#22d3ee';
+        for (let i = bullets.length - 1; i >= 0; i--) {
+          const b = bullets[i];
+          b.y += b.vy;
+          ctx.fillRect(b.x - 2, b.y - 10, 4, 14);
+          if (b.y < -15) { bullets.splice(i, 1); continue; }
+
+          if (boss && Math.abs(b.x - boss.x) < 46 && Math.abs(b.y - boss.y) < 22) {
+            bullets.splice(i, 1); boss.hp -= 1; score += 20;
+            if (boss.hp <= 0) { SFX.fanfare(); score += 300; boss = null; }
+            document.getElementById('ast-sc').textContent = score;
+            continue;
+          }
+
+          for (let j = roids.length - 1; j >= 0; j--) {
+            const a = roids[j];
+            if (Math.hypot(b.x - a.x, b.y - a.y) < a.r + 5) {
+              bullets.splice(i, 1);
+              SFX.boom();
+              score += 25;
+              if (a.r > 24) {
+                roids.push({ x: a.x - 10, y: a.y, r: 14, vx: -1.8, vy: a.vy + 0.5 }, { x: a.x + 10, y: a.y, r: 14, vx: 1.8, vy: a.vy + 0.5 });
+              } else if (Math.random() < 0.16) {
+                drops.push({ x: a.x, y: a.y, t: Math.random() < 0.5 ? 'rapid' : 'shield' });
+              }
+              roids.splice(j, 1);
+              document.getElementById('ast-sc').textContent = score;
+              break;
+            }
+          }
+        }
+
+        // Boss Cruiser
+        if (boss) {
+          boss.x += boss.vx;
+          if (boss.x < 70 || boss.x > 650) boss.vx *= -1;
+          ctx.fillStyle = '#e11d48'; ctx.fillRect(boss.x - 44, boss.y - 16, 88, 32);
+          ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.5; ctx.strokeRect(boss.x - 44, boss.y - 16, 88, 32);
+          ctx.fillStyle = '#34d399'; ctx.fillRect(boss.x - 40, boss.y - 24, 80 * (boss.hp / boss.maxHp), 5);
+        }
+
+        // Asteroids
+        ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2.5;
+        for (let i = roids.length - 1; i >= 0; i--) {
+          const a = roids[i];
+          if (!over) { a.x += a.vx; a.y += a.vy; }
+          if (a.x < a.r || a.x > 720 - a.r) a.vx *= -1;
+          ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.stroke();
+          if (a.y > 410 && Math.abs(a.x - shipX) < a.r + 18) {
+            roids.splice(i, 1); hp -= 1; SFX.err();
+            document.getElementById('ast-hp').textContent = Math.max(0, hp);
+            if (hp <= 0) {
+              over = true;
+              if (score > state.arcade.asteroidsHigh) { state.arcade.asteroidsHigh = score; saveState(false); document.getElementById('ast-hi').textContent = score; }
+            }
+          } else if (a.y > 470) {
+            a.y = -20; a.x = 40 + Math.random() * 640;
+          }
+        }
+
+        // Drops
+        for (let i = drops.length - 1; i >= 0; i--) {
+          const d = drops[i]; d.y += 2.2;
+          ctx.fillStyle = d.t === 'rapid' ? '#fbbf24' : '#34d399';
+          ctx.beginPath(); ctx.arc(d.x, d.y, 10, 0, Math.PI * 2); ctx.fill();
+          if (Math.hypot(d.x - shipX, d.y - 406) < 28) {
+            SFX.ok();
+            if (d.t === 'rapid') rapid = 240;
+            else { hp = Math.min(5, hp + 1); document.getElementById('ast-hp').textContent = hp; }
+            drops.splice(i, 1);
+          } else if (d.y > 460) drops.splice(i, 1);
+        }
+
+        // Ship
+        ctx.fillStyle = '#22d3ee';
+        ctx.beginPath(); ctx.moveTo(shipX, 386); ctx.lineTo(shipX - 18, 422); ctx.lineTo(shipX + 18, 422); ctx.closePath(); ctx.fill();
+
+        if (over) {
+          ctx.fillStyle = 'rgba(7,11,20,0.78)'; ctx.fillRect(0, 0, 720, 450);
+          ctx.fillStyle = '#fb7185'; ctx.font = 'bold 30px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(`GAME OVER — SCORE: ${score}`, 360, 225);
+        }
+        activeRaf = requestAnimationFrame(loop);
+      }
+      activeCleanup = () => { window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); };
+      loop();
+    }
+
+    // =========================================================================
+    // GAME 2: ⚡ CIRCUIT LIGHTS-OUT (100% SOLVABLE DETERMINISTIC LEVELS)
+    // =========================================================================
+    const LO_LEVELS = [
+      { id:1, n:5, taps:[[2,2],[0,0],[4,4]] },
+      { id:2, n:5, taps:[[1,1],[1,3],[3,1],[3,3]] },
+      { id:3, n:5, taps:[[0,2],[2,0],[2,4],[4,2]] },
+      { id:4, n:5, taps:[[0,1],[1,3],[2,2],[3,1],[4,3]] },
+      { id:5, n:5, taps:[[0,0],[0,4],[2,2],[4,0],[4,4]] },
+      { id:6, n:5, taps:[[1,0],[1,2],[2,3],[3,1],[3,4],[4,2]] },
+      { id:7, n:5, taps:[[0,2],[1,1],[1,3],[2,2],[3,0],[4,4]] },
+      { id:8, n:5, taps:[[0,1],[0,3],[2,0],[2,2],[2,4],[4,1],[4,3]] },
+      // Overdrive 6x6 Levels 9-12
+      { id:9, n:6, od:true, taps:[[1,1],[1,4],[4,1],[4,4],[2,2]] },
+      { id:10, n:6, od:true, taps:[[0,2],[1,3],[2,1],[3,4],[4,2],[5,3]] },
+      { id:11, n:6, od:true, taps:[[0,0],[0,5],[2,2],[3,3],[5,0],[5,5]] },
+      { id:12, n:6, od:true, taps:[[0,1],[1,4],[2,2],[3,1],[3,5],[4,3],[5,0]] }
+    ];
+
+    function initLightsOut(overdrive) {
+      let curIdx = 0, board = [], moves = 0, history = [];
+
+      function toggleAt(b, n, r, c) {
+        [[0,0],[-1,0],[1,0],[0,-1],[0,1]].forEach(([dr, dc]) => {
+          const nr = r + dr, nc = c + dc;
+          if (nr >= 0 && nr < n && nc >= 0 && nc < n) b[nr][nc] = !b[nr][nc];
+        });
+      }
+
+      function loadLevel(idx) {
+        curIdx = idx;
+        const lv = LO_LEVELS[idx];
+        board = Array.from({ length: lv.n }, () => Array(lv.n).fill(false));
+        lv.taps.forEach(([r, c]) => toggleAt(board, lv.n, r, c));
+        moves = 0; history = [];
+        renderLO();
+      }
+
+      function renderLO() {
+        const lv = LO_LEVELS[curIdx];
+        const maxLv = overdrive ? 12 : 8;
+        const body = document.getElementById('gs-body');
+        body.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <span class="mono" style="font-weight:900;color:var(--cyan);">Level ${lv.id} (${lv.n}×${lv.n}) • Par: ${lv.taps.length} • Moves: ${moves}</span>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-slate btn-sm" id="lo-undo" ${history.length ? '' : 'disabled'}>↩️ Undo</button>
+              <button class="btn btn-slate btn-sm" id="lo-reset">🔄 Reset</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;" id="lo-lvs"></div>
+          <div class="lo-grid" id="lo-grid" style="grid-template-columns:repeat(${lv.n}, 1fr);"></div>
+        `;
+        const lvBar = document.getElementById('lo-lvs');
+        for (let i = 0; i < maxLv; i++) {
+          const b = document.createElement('button');
+          const cl = state.arcade.lightsOutCleared.includes(i + 1);
+          b.className = `btn btn-sm ${i === curIdx ? 'btn-cyan' : (cl ? 'btn-emerald' : 'btn-slate')}`;
+          b.textContent = `${i + 1}`;
+          b.onclick = () => { SFX.click(); loadLevel(i); };
+          lvBar.appendChild(b);
+        }
+        document.getElementById('lo-undo').onclick = () => {
+          if (!history.length) return;
+          SFX.click();
+          const [r, c] = history.pop();
+          toggleAt(board, lv.n, r, c); moves -= 1; renderLO();
+        };
+        document.getElementById('lo-reset').onclick = () => { SFX.click(); loadLevel(curIdx); };
+
+        const grid = document.getElementById('lo-grid');
+        for (let r = 0; r < lv.n; r++) {
+          for (let c = 0; c < lv.n; c++) {
+            const cell = document.createElement('button');
+            cell.className = `lo-cell ${board[r][c] ? 'on' : ''}`;
+            cell.onclick = () => {
+              SFX.click();
+              toggleAt(board, lv.n, r, c);
+              moves += 1; history.push([r, c]);
+              const allOff = board.every(row => row.every(v => !v));
+              if (allOff) {
+                SFX.fanfare();
+                if (!state.arcade.lightsOutCleared.includes(lv.id)) {
+                  state.arcade.lightsOutCleared.push(lv.id);
+                  saveState(false);
+                }
+                showToast(`⚡ Circuit Level ${lv.id} Cleared in ${moves} moves (Par ${lv.taps.length})!`);
+              }
+              renderLO();
+            };
+            grid.appendChild(cell);
+          }
+        }
+      }
+      loadLevel(0);
+    }
+
+    // =========================================================================
+    // GAME 3: 🐍 CYBER-GRID SNAKE
+    // =========================================================================
+    function initSnake(overdrive) {
+      const body = document.getElementById('gs-body');
+      body.innerHTML = `
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-weight:900;font-family:var(--mono);font-size:0.88rem;">
+          <span>SCORE: <strong id="sn-sc" style="color:var(--cyan);">0</strong></span>
+          <span>BEST: <strong id="sn-hi" style="color:var(--violet);">${state.arcade.snakeHigh}</strong></span>
+          <button class="btn btn-cyan btn-sm" onclick="initSnake(${overdrive})">🔄 Restart</button>
+        </div>
+        <div class="canvas-box" style="aspect-ratio:1/1;max-width:440px;"><canvas id="sn-cv" width="400" height="400"></canvas></div>
+        <div class="dpad">
+          <div></div><button class="dpad-btn" id="sn-u">▲</button><div></div>
+          <button class="dpad-btn" id="sn-l">◀</button><button class="dpad-btn" id="sn-d">▼</button><button class="dpad-btn" id="sn-r">▶</button>
+        </div>
+      `;
+      const cv = document.getElementById('sn-cv'), ctx = cv.getContext('2d');
+      const N = 20, SZ = 20;
+      let snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
+      let dir = { x: 1, y: 0 }, nextDir = { x: 1, y: 0 }, score = 0, over = false;
+      const portals = overdrive ? [{ x: 4, y: 4 }, { x: 15, y: 15 }] : [];
+      let food = { x: 14, y: 10, gold: false };
+
+      function spawnFood() {
+        let fx, fy;
+        do {
+          fx = Math.floor(Math.random() * N); fy = Math.floor(Math.random() * N);
+        } while (snake.some(s => s.x === fx && s.y === fy) || portals.some(p => p.x === fx && p.y === fy));
+        food = { x: fx, y: fy, gold: overdrive && Math.random() < 0.25 };
+      }
+
+      const setDir = (dx, dy) => { if (dir.x !== -dx || dir.y !== -dy) nextDir = { x: dx, y: dy }; };
+      const kd = (e) => {
+        if (e.key === 'ArrowUp' || e.key === 'w') { e.preventDefault(); setDir(0, -1); }
+        if (e.key === 'ArrowDown' || e.key === 's') { e.preventDefault(); setDir(0, 1); }
+        if (e.key === 'ArrowLeft' || e.key === 'a') { e.preventDefault(); setDir(-1, 0); }
+        if (e.key === 'ArrowRight' || e.key === 'd') { e.preventDefault(); setDir(1, 0); }
+      };
+      window.addEventListener('keydown', kd);
+      document.getElementById('sn-u').onclick = () => setDir(0, -1);
+      document.getElementById('sn-d').onclick = () => setDir(0, 1);
+      document.getElementById('sn-l').onclick = () => setDir(-1, 0);
+      document.getElementById('sn-r').onclick = () => setDir(1, 0);
+
+      let tx = 0, ty = 0;
+      cv.onpointerdown = (e) => { tx = e.clientX; ty = e.clientY; };
+      cv.onpointerup = (e) => {
+        const dx = e.clientX - tx, dy = e.clientY - ty;
+        if (Math.hypot(dx, dy) < 20) return;
+        if (Math.abs(dx) > Math.abs(dy)) setDir(dx > 0 ? 1 : -1, 0);
+        else setDir(0, dy > 0 ? 1 : -1);
+      };
+
+      function step() {
+        if (over) return;
+        dir = nextDir;
+        let nx = snake[0].x + dir.x, ny = snake[0].y + dir.y;
+        if (nx < 0 || nx >= N || ny < 0 || ny >= N || snake.some(s => s.x === nx && s.y === ny)) {
+          over = true; SFX.err();
+          if (score > state.arcade.snakeHigh) { state.arcade.snakeHigh = score; saveState(false); document.getElementById('sn-hi').textContent = score; }
+          draw(); return;
+        }
+        if (overdrive && portals.length === 2) {
+          if (nx === portals[0].x && ny === portals[0].y) { nx = portals[1].x + dir.x; ny = portals[1].y + dir.y; SFX.laser(); }
+          else if (nx === portals[1].x && ny === portals[1].y) { nx = portals[0].x + dir.x; ny = portals[0].y + dir.y; SFX.laser(); }
+        }
+        snake.unshift({ x: nx, y: ny });
+        if (nx === food.x && ny === food.y) {
+          SFX.ok();
+          score += food.gold ? 30 : 10;
+          document.getElementById('sn-sc').textContent = score;
+          spawnFood();
+        } else {
+          snake.pop();
+        }
+        draw();
+      }
+
+      function draw() {
+        ctx.fillStyle = '#050811'; ctx.fillRect(0, 0, 400, 400);
+        ctx.strokeStyle = 'rgba(35,51,84,0.35)';
+        for (let i = 0; i <= N; i++) {
+          ctx.beginPath(); ctx.moveTo(i * SZ, 0); ctx.lineTo(i * SZ, 400); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, i * SZ); ctx.lineTo(400, i * SZ); ctx.stroke();
+        }
+        portals.forEach(p => {
+          ctx.fillStyle = '#a78bfa'; ctx.beginPath(); ctx.arc(p.x * SZ + 10, p.y * SZ + 10, 8, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.fillStyle = food.gold ? '#fbbf24' : '#fb7185';
+        ctx.beginPath(); ctx.arc(food.x * SZ + 10, food.y * SZ + 10, 7, 0, Math.PI * 2); ctx.fill();
+        snake.forEach((s, i) => {
+          ctx.fillStyle = i === 0 ? '#22d3ee' : '#0ea5e9';
+          ctx.fillRect(s.x * SZ + 2, s.y * SZ + 2, SZ - 4, SZ - 4);
+        });
+        if (over) {
+          ctx.fillStyle = 'rgba(7,11,20,0.75)'; ctx.fillRect(0, 0, 400, 400);
+          ctx.fillStyle = '#fb7185'; ctx.font = 'bold 26px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(`GAME OVER • ${score}`, 200, 205);
+        }
+      }
+
+      draw();
+      activeIntervals.push(setInterval(step, 125));
+      activeCleanup = () => window.removeEventListener('keydown', kd);
+    }
+
+    // =========================================================================
+    // GAME 4: 🔢 LOGIC PICROSS / NONOGRAMS (VERIFIED PIXEL-ART PUZZLES)
+    // =========================================================================
+    const NONOGRAMS = [
+      { id:1, name:'Shield (6×6)', grid:['011110','111111','111111','111111','011110','001100'] },
+      { id:2, name:'Rocket (6×6)', grid:['001100','011110','011110','111111','101101','010010'] },
+      { id:3, name:'Lightning (6×6)', grid:['001110','011100','111110','001110','011000','110000'] },
+      { id:4, name:'Key (6×6)', grid:['011000','100100','011000','001000','001100','001100'] },
+      { id:5, name:'Crown (8×8)', grid:['00000000','10011001','11011011','11111111','11111111','01111110','01111110','00000000'] },
+      { id:6, name:'Alien (8×8)', grid:['00100100','00011000','00111100','01011010','11111111','10111101','10100101','00011000'] },
+      // Overdrive 10x10 Master Nonograms
+      { id:7, od:true, name:'Starfighter (10×10)', grid:['0000110000','0001111000','0001111000','0011111100','0111111110','1110110111','1100110011','0001111000','0011001100','0010000100'] },
+      { id:8, od:true, name:'Fortress (10×10)', grid:['1101111011','1111111111','0111111110','0110110110','0111111110','0111111110','0111001110','0111001110','1111001111','1111111111'] },
+      { id:9, od:true, name:'Cyber-Skull (10×10)', grid:['0011111100','0111111110','1111111111','1100110011','1100110011','1111111111','0111001110','0011111100','0010110100','0010110100'] }
+    ];
+
+    function calcClues(arr) {
+      const out = []; let run = 0;
+      arr.forEach(v => { if (v === 1) run++; else if (run) { out.push(run); run = 0; } });
+      if (run) out.push(run);
+      return out.length ? out : [0];
+    }
+
+    function initNonograms(overdrive) {
+      let curIdx = 0, mode = 'fill', user = [], wrongCells = new Set();
+
+      function loadNono(idx) {
+        curIdx = idx; wrongCells.clear();
+        const pz = NONOGRAMS[idx];
+        const n = pz.grid.length;
+        user = Array.from({ length: n }, () => Array(n).fill(0)); // 0 empty, 1 fill, 2 X
+        renderNono();
+      }
+
+      function renderNono() {
+        const pz = NONOGRAMS[curIdx];
+        const n = pz.grid.length;
+        const maxCount = overdrive ? 9 : 6;
+        const sol = pz.grid.map(row => row.split('').map(Number));
+        const rowClues = sol.map(calcClues);
+        const colClues = Array.from({ length: n }, (_, c) => calcClues(sol.map(r => r[c])));
+
+        const body = document.getElementById('gs-body');
+        let tbl = `<tr><th class="nono-clue"></th>${colClues.map((cl, c) => {
+          const uCl = calcClues(user.map(r => r[c] === 1 ? 1 : 0));
+          const ok = JSON.stringify(uCl) === JSON.stringify(cl);
+          return `<th class="nono-clue ${ok ? 'done' : ''}">${cl.join('<br>')}</th>`;
+        }).join('')}</tr>`;
+
+        for (let r = 0; r < n; r++) {
+          const uCl = calcClues(user[r].map(v => v === 1 ? 1 : 0));
+          const ok = JSON.stringify(uCl) === JSON.stringify(rowClues[r]);
+          tbl += `<tr><th class="nono-clue ${ok ? 'done' : ''}">${rowClues[r].join(' ')}</th>`;
+          for (let c = 0; c < n; c++) {
+            const v = user[r][c];
+            const w = wrongCells.has(`${r}_${c}`);
+            tbl += `<td><button class="nono-btn ${v === 1 ? 'filled' : ''} ${w ? 'wrong' : ''}" data-r="${r}" data-c="${c}">${v === 2 ? '✕' : ''}</button></td>`;
+          }
+          tbl += '</tr>';
+        }
+
+        body.innerHTML = `
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;" id="nn-lvs"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm ${mode === 'fill' ? 'btn-cyan' : 'btn-slate'}" id="nn-m-fill">🟦 Fill</button>
+              <button class="btn btn-sm ${mode === 'mark' ? 'btn-crimson' : 'btn-slate'}" id="nn-m-mark">✕ Mark</button>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-amber btn-sm" id="nn-chk">🔍 Check Mistakes</button>
+              <button class="btn btn-slate btn-sm" id="nn-rst">🔄 Reset</button>
+            </div>
+          </div>
+          <div class="nono-scroll"><table class="nono-table">${tbl}</table></div>
+        `;
+
+        const lvBar = document.getElementById('nn-lvs');
+        for (let i = 0; i < maxCount; i++) {
+          const b = document.createElement('button');
+          const cl = state.arcade.nonoSolved.includes(NONOGRAMS[i].id);
+          b.className = `btn btn-sm ${i === curIdx ? 'btn-cyan' : (cl ? 'btn-emerald' : 'btn-slate')}`;
+          b.textContent = NONOGRAMS[i].name;
+          b.onclick = () => { SFX.click(); loadNono(i); };
+          lvBar.appendChild(b);
+        }
+
+        document.getElementById('nn-m-fill').onclick = () => { SFX.click(); mode = 'fill'; renderNono(); };
+        document.getElementById('nn-m-mark').onclick = () => { SFX.click(); mode = 'mark'; renderNono(); };
+        document.getElementById('nn-rst').onclick = () => { SFX.click(); loadNono(curIdx); };
+        document.getElementById('nn-chk').onclick = () => {
+          wrongCells.clear();
+          for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+            if (user[r][c] === 1 && sol[r][c] === 0) wrongCells.add(`${r}_${c}`);
+          }
+          showToast(wrongCells.size ? `Highlighted ${wrongCells.size} incorrect fill(s)!` : 'Zero mistakes so far!');
+          renderNono();
+        };
+
+        body.querySelectorAll('.nono-btn').forEach(btn => {
+          const r = +btn.dataset.r, c = +btn.dataset.c;
+          const act = (m) => {
+            SFX.click(); wrongCells.delete(`${r}_${c}`);
+            const targetVal = m === 'fill' ? 1 : 2;
+            user[r][c] = user[r][c] === targetVal ? 0 : targetVal;
+            const solved = sol.every((row, ri) => row.every((val, ci) => (user[ri][ci] === 1 ? 1 : 0) === val));
+            if (solved) {
+              SFX.fanfare();
+              if (!state.arcade.nonoSolved.includes(pz.id)) { state.arcade.nonoSolved.push(pz.id); saveState(false); }
+              showToast(`🔢 Nonogram Solved: ${pz.name}!`);
+            }
+            renderNono();
+          };
+          btn.onclick = () => act(mode);
+          btn.oncontextmenu = (e) => { e.preventDefault(); act('mark'); };
+        });
+      }
+      loadNono(0);
+    }
+
+    // =========================================================================
+    // GAME 5: 🧱 LASER BRICK-BREAKER
+    // =========================================================================
+    function initBrickBreaker(overdrive) {
+      const body = document.getElementById('gs-body');
+      body.innerHTML = `
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-weight:900;font-family:var(--mono);font-size:0.88rem;">
+          <span>SCORE: <strong id="bb-sc" style="color:var(--cyan);">0</strong></span>
+          <span>LIVES: <strong id="bb-lv" style="color:var(--emerald);">3</strong></span>
+          <span>BEST: <strong id="bb-hi" style="color:var(--violet);">${state.arcade.brickHigh}</strong></span>
+          <button class="btn btn-cyan btn-sm" onclick="initBrickBreaker(${overdrive})">🔄 Restart</button>
+        </div>
+        <div class="canvas-box"><canvas id="bb-cv" width="720" height="450"></canvas></div>
+      `;
+      const cv = document.getElementById('bb-cv'), ctx = cv.getContext('2d');
+      let score = 0, lives = 3, over = false, tick = 0;
+      let padX = 360, padW = 112;
+      let balls = [{ x: 360, y: 360, vx: 4.2, vy: -4.6 }];
+      let lasers = [], bricks = [];
+
+      function buildBricks() {
+        bricks = [];
+        const rows = overdrive ? 6 : 5, cols = 9;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            bricks.push({ x: 36 + c * 74, y: 42 + r * 28, w: 66, h: 20, hp: r < 2 ? 2 : 1 });
+          }
+        }
+      }
+      buildBricks();
+
+      const movePad = (cx) => {
+        const r = cv.getBoundingClientRect();
+        padX = Math.max(padW / 2, Math.min(720 - padW / 2, ((cx - r.left) / r.width) * 720));
+      };
+      cv.onpointermove = (e) => movePad(e.clientX);
+      cv.onpointerdown = (e) => { movePad(e.clientX); if (overdrive && !over) { SFX.laser(); lasers.push({ x: padX - 30, y: 404 }, { x: padX + 30, y: 404 }); } };
+
+      function loop() {
+        tick++;
+        ctx.fillStyle = '#050811'; ctx.fillRect(0, 0, 720, 450);
+
+        if (!over && overdrive && tick % 45 === 0) {
+          lasers.push({ x: padX - 30, y: 404 }, { x: padX + 30, y: 404 });
+        }
+
+        // Lasers
+        ctx.fillStyle = '#fbbf24';
+        for (let i = lasers.length - 1; i >= 0; i--) {
+          const l = lasers[i]; l.y -= 8;
+          ctx.fillRect(l.x - 2, l.y - 8, 4, 12);
+          if (l.y < 0) { lasers.splice(i, 1); continue; }
+          for (let j = bricks.length - 1; j >= 0; j--) {
+            const b = bricks[j];
+            if (l.x > b.x && l.x < b.x + b.w && l.y > b.y && l.y < b.y + b.h) {
+              lasers.splice(i, 1); b.hp -= 1; score += 15;
+              if (b.hp <= 0) bricks.splice(j, 1);
+              document.getElementById('bb-sc').textContent = score;
+              break;
+            }
+          }
+        }
+
+        // Bricks
+        bricks.forEach(b => {
+          ctx.fillStyle = b.hp === 2 ? '#a78bfa' : '#22d3ee';
+          ctx.fillRect(b.x, b.y, b.w, b.h);
+        });
+        if (bricks.length === 0) { SFX.fanfare(); score += 200; buildBricks(); }
+
+        // Balls
+        for (let i = balls.length - 1; i >= 0; i--) {
+          const bl = balls[i];
+          if (!over) { bl.x += bl.vx; bl.y += bl.vy; }
+          if (bl.x < 8 || bl.x > 712) bl.vx *= -1;
+          if (bl.y < 8) bl.vy *= -1;
+          if (bl.y > 400 && bl.y < 420 && Math.abs(bl.x - padX) < padW / 2 + 8 && bl.vy > 0) {
+            bl.vy = -Math.abs(bl.vy);
+            bl.vx = ((bl.x - padX) / (padW / 2)) * 6;
+            SFX.click();
+          }
+          for (let j = bricks.length - 1; j >= 0; j--) {
+            const b = bricks[j];
+            if (bl.x > b.x - 6 && bl.x < b.x + b.w + 6 && bl.y > b.y - 6 && bl.y < b.y + b.h + 6) {
+              bl.vy *= -1; b.hp -= 1; score += 20; SFX.ok();
+              if (b.hp <= 0) bricks.splice(j, 1);
+              document.getElementById('bb-sc').textContent = score;
+              break;
+            }
+          }
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(bl.x, bl.y, 7, 0, Math.PI * 2); ctx.fill();
+          if (bl.y > 460) {
+            balls.splice(i, 1);
+            if (balls.length === 0) {
+              lives -= 1; document.getElementById('bb-lv').textContent = lives; SFX.err();
+              if (lives <= 0) {
+                over = true;
+                if (score > state.arcade.brickHigh) { state.arcade.brickHigh = score; saveState(false); document.getElementById('bb-hi').textContent = score; }
+              } else {
+                balls.push({ x: padX, y: 380, vx: 4, vy: -4.6 });
+              }
+            }
+          }
+        }
+
+        // Paddle
+        ctx.fillStyle = overdrive ? '#fbbf24' : '#34d399';
+        ctx.fillRect(padX - padW / 2, 408, padW, 14);
+
+        if (over) {
+          ctx.fillStyle = 'rgba(7,11,20,0.75)'; ctx.fillRect(0, 0, 720, 450);
+          ctx.fillStyle = '#fb7185'; ctx.font = 'bold 28px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(`GAME OVER • SCORE: ${score}`, 360, 225);
+        }
+        activeRaf = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    // =========================================================================
+    // GAME 6: 💣 TACTICAL MINESWEEPER (GUARANTEED SAFE FIRST CLICK!)
+    // =========================================================================
+    function initMinesweeper(overdrive) {
+      let proMode = false;
+      let N = 9, MINES = 10, firstClick = true, over = false, flagMode = false, sec = 0;
+      let cells = [];
+
+      function startMine(isPro) {
+        stopActiveGame();
+        proMode = isPro;
+        N = proMode ? 12 : 9;
+        MINES = proMode ? 24 : 10;
+        firstClick = true; over = false; sec = 0;
+        cells = Array.from({ length: N }, () => Array.from({ length: N }, () => ({ m: false, r: false, f: false, n: 0 })));
+        activeIntervals.push(setInterval(() => {
+          if (!firstClick && !over) { sec += 1; const t = document.getElementById('ms-tm'); if (t) t.textContent = `${sec}s`; }
+        }, 1000));
+        renderMS();
+      }
+
+      function placeMines(safeR, safeC) {
+        let placed = 0;
+        while (placed < MINES) {
+          const r = Math.floor(Math.random() * N), c = Math.floor(Math.random() * N);
+          if (cells[r][c].m) continue;
+          if (Math.abs(r - safeR) <= 1 && Math.abs(c - safeC) <= 1) continue;
+          cells[r][c].m = true; placed++;
+        }
+        for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+          if (cells[r][c].m) continue;
+          let cnt = 0;
+          for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+            const nr = r + dr, nc = c + dc;
+            if (nr >= 0 && nr < N && nc >= 0 && nc < N && cells[nr][nc].m) cnt++;
+          }
+          cells[r][c].n = cnt;
+        }
+      }
+
+      function reveal(r, c) {
+        if (over || cells[r][c].r || cells[r][c].f) return;
+        if (firstClick) { firstClick = false; placeMines(r, c); }
+        cells[r][c].r = true;
+        if (cells[r][c].m) {
+          over = true; SFX.err();
+          cells.forEach(row => row.forEach(x => { if (x.m) x.r = true; }));
+          showToast('💥 Mine detonated! Tap Restart to sweep again.');
+          renderMS(); return;
+        }
+        SFX.click();
+        if (cells[r][c].n === 0) {
+          for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+            const nr = r + dr, nc = c + dc;
+            if (nr >= 0 && nr < N && nc >= 0 && nc < N && !cells[nr][nc].r) reveal(nr, nc);
+          }
+        }
+        const unrev = cells.flat().filter(x => !x.r).length;
+        if (unrev === MINES) {
+          over = true; SFX.fanfare();
+          const k = proMode ? 'mineBestPro' : 'mineBestStd';
+          if (state.arcade[k] === null || sec < state.arcade[k]) { state.arcade[k] = sec; saveState(false); }
+          showToast(`🏆 Sector Cleared in ${sec}s!`);
+        }
+        renderMS();
+      }
+
+      function renderMS() {
+        const flags = cells.flat().filter(x => x.f).length;
+        const body = document.getElementById('gs-body');
+        const numCol = ['','#22d3ee','#34d399','#fb7185','#a78bfa','#fbbf24','#f472b6','#fff','#94a3b8'];
+
+        body.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm ${!flagMode ? 'btn-cyan' : 'btn-slate'}" id="ms-m-rev">⛏️ Reveal</button>
+              <button class="btn btn-sm ${flagMode ? 'btn-amber' : 'btn-slate'}" id="ms-m-flg">🚩 Flag</button>
+            </div>
+            <span class="mono" style="font-weight:900;font-size:0.86rem;">💣 ${MINES - flags} &nbsp;•&nbsp; ⏱ <span id="ms-tm">${sec}s</span></span>
+            <div style="display:flex;gap:6px;">
+              ${overdrive ? `<button class="btn btn-sm ${proMode ? 'btn-amber' : 'btn-slate'}" id="ms-pro">⚡ ${proMode ? '12×12 Pro' : '9×9 Std'}</button>` : ''}
+              <button class="btn btn-slate btn-sm" id="ms-rst">🔄 Restart</button>
+            </div>
+          </div>
+          <div class="ms-grid" id="ms-grid" style="grid-template-columns:repeat(${N}, auto);"></div>
+        `;
+        document.getElementById('ms-m-rev').onclick = () => { flagMode = false; renderMS(); };
+        document.getElementById('ms-m-flg').onclick = () => { flagMode = true; renderMS(); };
+        document.getElementById('ms-rst').onclick = () => startMine(proMode);
+        if (overdrive) document.getElementById('ms-pro').onclick = () => startMine(!proMode);
+
+        const grid = document.getElementById('ms-grid');
+        for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+          const x = cells[r][c];
+          const b = document.createElement('button');
+          b.className = `ms-cell ${x.r ? (x.m ? 'mine' : 'rev') : ''}`;
+          if (x.r) {
+            b.textContent = x.m ? '💣' : (x.n > 0 ? x.n : '');
+            if (!x.m && x.n > 0) b.style.color = numCol[x.n];
+          } else if (x.f) {
+            b.textContent = '🚩';
+          }
+          b.onclick = () => {
+            if (flagMode && !x.r) { x.f = !x.f; SFX.click(); renderMS(); }
+            else reveal(r, c);
+          };
+          b.oncontextmenu = (e) => { e.preventDefault(); if (!x.r) { x.f = !x.f; SFX.click(); renderMS(); } };
+          grid.appendChild(b);
+        }
+      }
+      startMine(false);
+    }
+
+    // =========================================================================
+    // 8. TAB 3: 4-SUB-TAB PARENT PEEK DASHBOARD
+    // =========================================================================
+    function renderParentTab(tab) {
+      ['overview', 'skills', 'boss', 'log'].forEach(t => {
+        document.getElementById(`ptab-${t}`).classList.toggle('active', t === tab);
+      });
+      const body = document.getElementById('parent-body');
+
+      if (tab === 'overview') {
+        const cl = SECTORS.filter(s => state.sectors[s.id].cleared).length;
+        const sr = SECTORS.filter(s => state.sectors[s.id].sRank).length;
+        body.innerHTML = `
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px;">
+            <div style="background:#0b1120;border:1.5px solid var(--border);border-radius:14px;padding:12px;">
+              <div class="mono" style="font-size:0.72rem;color:var(--muted);">SECTORS CLEARED</div>
+              <div class="mono" style="font-size:1.5rem;font-weight:900;color:var(--cyan);">${cl} / 6</div>
+            </div>
+            <div style="background:#0b1120;border:1.5px solid var(--border);border-radius:14px;padding:12px;">
+              <div class="mono" style="font-size:0.72rem;color:var(--muted);">S-RANKS (6/6 NO SCANNER)</div>
+              <div class="mono" style="font-size:1.5rem;font-weight:900;color:var(--amber);">${sr} / 6</div>
+            </div>
+            <div style="background:#0b1120;border:1.5px solid var(--border);border-radius:14px;padding:12px;">
+              <div class="mono" style="font-size:0.72rem;color:var(--muted);">BOSS RESPONSES</div>
+              <div class="mono" style="font-size:1.5rem;font-weight:900;color:var(--violet);">${state.bossResponses.length}</div>
+            </div>
+          </div>
+          <table class="p-table">
+            <tr><th>Sector</th><th>TEKS</th><th>Best Score</th><th>Rank</th><th>Runs</th></tr>
+            ${SECTORS.map(s => {
+              const ss = state.sectors[s.id];
+              return `<tr><td>${s.num}. ${s.name}</td><td class="mono" style="font-size:0.76rem;color:var(--violet);">${s.teks}</td><td>${ss.bestScore}/6</td><td style="color:var(--amber);">${ss.rank || '—'}</td><td>${ss.runs}</td></tr>`;
+            }).join('')}
+          </table>
+        `;
+      } else if (tab === 'skills') {
+        const entries = Object.entries(state.skills);
+        body.innerHTML = entries.length === 0
+          ? '<p style="color:var(--muted);text-align:center;padding:24px;">No skill data recorded yet.</p>'
+          : `<table class="p-table"><tr><th>TEKS Skill</th><th>Correct / Total</th><th>Accuracy</th></tr>${entries.map(([k, v]) => `<tr><td>${k}</td><td>${v.right} / ${v.total}</td><td style="color:${v.right/v.total>=0.8?'var(--emerald)':'var(--amber)'};">${Math.round((v.right/v.total)*100)}%</td></tr>`).join('')}</table>`;
+      } else if (tab === 'boss') {
+        body.innerHTML = state.bossResponses.length === 0
+          ? '<p style="color:var(--muted);text-align:center;padding:24px;">No Boss Free-Response answers submitted yet.</p>'
+          : state.bossResponses.map(b => `
+            <div style="background:#0b1120;border:1.5px solid ${b.passed ? 'var(--emerald)' : 'var(--amber)'};border-radius:14px;padding:12px;margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;font-size:0.74rem;font-weight:900;color:var(--cyan);margin-bottom:4px;">
+                <span>${b.sector} • Checkpoints: ${b.hits} (${b.passed ? 'PASS' : 'REVIEW'})</span><span>${b.time}</span>
+              </div>
+              <div style="font-size:0.86rem;color:#fff;font-weight:700;white-space:pre-wrap;">"${b.text}"</div>
+            </div>
+          `).join('');
+      } else {
+        body.innerHTML = `
+          <label style="display:flex;align-items:center;gap:10px;background:#0b1120;border:1.5px solid var(--amber);border-radius:14px;padding:12px;margin-bottom:14px;cursor:pointer;font-weight:800;font-size:0.86rem;">
+            <input type="checkbox" ${state.previewAllGames ? 'checked' : ''} onchange="state.previewAllGames=this.checked;saveState(true);showToast(this.checked?'All 6 Arcade Games & Overdrive Preview ON':'Preview OFF');" />
+            🔓 Preview / Unlock All Arcade Games &amp; Overdrive Modes (Parent Test Toggle)
+          </label>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+            <span style="font-size:0.82rem;color:var(--muted);font-weight:700;">Timestamped Miss Log:</span>
+            <div style="display:flex;gap:8px;">
+              ${state.missLog.length ? '<button class="btn btn-slate btn-sm" onclick="state.missLog=[];saveState(false);renderParentTab(\'log\');">Clear Log</button>' : ''}
+              <button class="btn btn-crimson btn-sm" onclick="confirmResetAll()">🔄 Reset All Progress</button>
+            </div>
+          </div>
+          ${state.missLog.length === 0 ? '<p style="color:var(--muted);text-align:center;padding:20px;">No misses logged yet!</p>' : state.missLog.map(m => `
+            <div style="background:#1c1122;border:1px solid #6b1d3a;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:0.82rem;">
+              <div style="display:flex;justify-content:space-between;color:var(--crimson);font-weight:900;font-size:0.72rem;"><span>${m.sector} • ${m.skill}</span><span>${m.time}</span></div>
+              <div style="color:#fff;font-weight:700;margin:2px 0;">${m.prompt}</div>
+              <div style="color:var(--muted);">Picked: "${m.picked}" • Correct: <span style="color:var(--emerald);">${m.correct}</span></div>
+            </div>
+          `).join('')}
+        `;
+      }
+    }
+
+    function confirmResetAll() {
+      const box = document.getElementById('modal-box');
+      box.innerHTML = `
+        <div style="font-size:2.4rem;margin-bottom:6px;">⚠️</div>
+        <h3 style="margin-bottom:8px;">Reset All Nexus Protocol Progress?</h3>
+        <p style="font-size:0.86rem;color:var(--muted);margin-bottom:18px;">This clears all sector ranks, S-Ranks, Boss responses, miss logs, and Arcade Vault high scores.</p>
+        <div style="display:flex;justify-content:center;gap:10px;">
+          <button class="btn btn-slate" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-crimson" onclick="localStorage.removeItem('${STORE_KEY}');location.reload();">Yes, Reset Everything</button>
+        </div>
+      `;
+      document.getElementById('modal-bg').classList.remove('hidden');
+    }
+
+    window.onload = function () {
+      loadState();
+      updateHUD();
+      renderSectorsHub();
+    };
+  </script>
+</body>
+</html>
